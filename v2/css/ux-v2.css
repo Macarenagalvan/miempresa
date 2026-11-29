@@ -303,3 +303,7 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .day-mid .mid-note{margin-top:10px}.day-mid .mid-note textarea{width:100%}
 .day-mid .mid-summary{font-size:15px;margin:8px 0 0}
 .day-mid .row-actions{margin-top:14px}
+
+.hoy-review-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin:16px 0}
+.hoy-review-row>.panel{margin:0!important}
+@media(max-width:900px){.hoy-review-row{grid-template-columns:1fr}}
