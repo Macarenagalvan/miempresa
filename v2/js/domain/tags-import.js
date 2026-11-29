@@ -44,6 +44,7 @@ export function parseTagsFile(text) {
 /**
  * Busca el trade de cada ficha. Si la ficha trae entrada, manda el precio: mismo activo y dirección,
  * entrada igual (tolerancia 0,02%) y apertura dentro de ±36 h (cubre cualquier zona horaria de broker).
+ * Si ningún trade coincide por precio y hay UNO solo del mismo activo y dirección en ±36 h, se usa ese.
  * Sin entrada, se usa la hora: apertura a ±5 minutos. Si quedan varios, gana el más cercano en hora.
  */
 export function matchTags(trades, items, windowMinutes = MATCH_WINDOW_MINUTES) {
@@ -55,6 +56,12 @@ export function matchTags(trades, items, windowMinutes = MATCH_WINDOW_MINUTES) {
     if (item.entry != null) {
       const tol = Math.max(item.entry * 0.0002, 1e-9);
       found = same.filter((t) => Math.abs(Number(t.entry) - item.entry) <= tol && dt(t) <= 36 * 3_600_000);
+      // Si el precio no coincide (spread del broker, precio leído del gráfico), vale el único trade
+      // del mismo activo y dirección dentro de ±36 h.
+      if (!found.length) {
+        const near = same.filter((t) => dt(t) <= 36 * 3_600_000);
+        if (near.length === 1) return { item, trade: near[0], status: "MATCH", approx: true, replaces: Boolean(near[0].tags) };
+      }
     } else {
       found = same.filter((t) => dt(t) <= windowMinutes * 60_000);
     }
