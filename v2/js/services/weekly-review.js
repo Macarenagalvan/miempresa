@@ -6,6 +6,9 @@ import { listStageAccounts } from "../domain/account.js";
 import { realizedR } from "../domain/stats.js";
 import { isTestRecord } from "../domain/test-record.js";
 import { FAMILIES, CONFLUENCES, EMOTIONS, PLAN, ERRORS, labelOf } from "../domain/process.js";
+import { getAllPrep } from "../domain/day-prep.js";
+import { getAllMid, MOODS, MID_FLAGS } from "../domain/day-mid.js";
+import { getAllClose, FELT, LEAVE_MOODS } from "../domain/day-close.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -80,6 +83,21 @@ export async function buildWeeklyReview(stageId, monday = mondayOf()) {
   for (const r of real) perDay[ymd(r.d)] = (perDay[ymd(r.d)] || 0) + 1;
   const overtradeDays = Object.entries(perDay).filter(([, n]) => n > 2);
 
+  // Mis días: preparación, mitad del día y cierre.
+  const [prepAll, midAll, closeAll] = await Promise.all([getAllPrep(), getAllMid(), getAllClose()]);
+  const weekDays = [...Array(7)].map((_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); return ymd(d); });
+  const prepDays = weekDays.filter((d) => prepAll[d]), midDays = weekDays.filter((d) => midAll[d]), closeDays = weekDays.filter((d) => closeAll[d]);
+  const countOf = (days, src, fn) => days.filter((d) => fn(src[d])).length;
+  const tally = (days, src, key, list) => { const c = {}; for (const d of days) for (const k of [].concat(src[d][key] || [])) if (k) c[k] = (c[k] || 0) + 1; return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${labelOf(list, k)} ${n}`).join(", ") || "—"; };
+  const daily = {
+    prep: prepDays.length, slept: countOf(prepDays, prepAll, (r) => r.slept), calm: countOf(prepDays, prepAll, (r) => r.calm),
+    yoga: countOf(prepDays, prepAll, (r) => r.yoga), meditation: countOf(prepDays, prepAll, (r) => r.meditation),
+    chart: countOf(prepDays, prepAll, (r) => r.levels && r.scenarios && r.alarms),
+    mid: midDays.length, midPlan: countOf(midDays, midAll, (r) => r.plan === "YES"), midMoods: tally(midDays, midAll, "mood", MOODS), midFlags: tally(midDays, midAll, "flags", MID_FLAGS),
+    close: closeDays.length, closePlan: countOf(closeDays, closeAll, (r) => r.plan === "YES"), felt: tally(closeDays, closeAll, "felt", FELT), leave: tally(closeDays, closeAll, "leave", LEAVE_MOODS),
+  };
+  const yn = (v) => (v ? "sí" : "no");
+
   const endShown = new Date(end); endShown.setDate(endShown.getDate() - 1);
   const range = `${dmy(ymd(start))} al ${dmy(ymd(endShown))}`;
   const md = [];
@@ -89,7 +107,7 @@ export async function buildWeeklyReview(stageId, monday = mondayOf()) {
   md.push("Sos mi coach de trading. Abajo está mi semana sacada de mi journal (RGM). Explicámela en español rioplatense, en criollo y BREVE (máximo 12 líneas):");
   md.push("1. Qué pasó en una frase.");
   md.push("2. Resultado vs. proceso por separado: una ganadora fuera de plan NO es buena ejecución; una perdedora siguiendo el plan puede estar bien.");
-  md.push("3. El patrón más claro que veas (emociones, errores, horarios, tipo de setup), solo si los datos lo muestran.");
+  md.push("3. El patrón más claro que veas (emociones, errores, horarios, tipo de setup, y cómo llegué y me fui de cada día según \"Mis días\"), solo si los datos lo muestran.");
   md.push("4. Cerrá con 1 cosa para mantener y 1 cosa concreta para corregir la semana que viene.");
   md.push("Reglas: no inventes datos ni niveles; si la muestra es chica, decilo y no saques conclusiones fuertes; no me felicites por compromiso. Si falta info para opinar, escribí NO CONFIRMADO.");
   md.push("");
@@ -102,6 +120,25 @@ export async function buildWeeklyReview(stageId, monday = mondayOf()) {
   md.push(`- **Trades abiertos después de las 20:00 (regla personal):** ${late.length}`);
   md.push(`- **Días con más de 2 trades:** ${overtradeDays.length ? overtradeDays.map(([d, n]) => `${dmy(d)} (${n})`).join(", ") : "ninguno"}`);
   md.push(`- **Registros con proceso completado:** ${withProcess.length} de ${all.length}`);
+  md.push("");
+  md.push("## Mis días (preparación, mitad del día y cierre)");
+  md.push(`- **Días con chequeo de preparación:** ${daily.prep} · dormí bien ${daily.slept} · tranquila ${daily.calm} · yoga ${daily.yoga} · meditación ${daily.meditation} · gráfico preparado completo ${daily.chart}`);
+  md.push(`- **Revisiones de mitad del día:** ${daily.mid} · venía respetando el plan ${daily.midPlan} de ${daily.mid} · cómo estaba: ${daily.midMoods} · marqué: ${daily.midFlags}`);
+  md.push(`- **Cierres del día:** ${daily.close} · respeté el plan todo el día ${daily.closePlan} de ${daily.close} · sentí: ${daily.felt} · me fui: ${daily.leave}`);
+  const dayRows = weekDays.filter((d) => prepAll[d] || midAll[d] || closeAll[d] || perDay[d]);
+  if (dayRows.length) {
+    md.push("");
+    md.push("| Día | Trades | Neto | Dormí bien | Tranquila | Gráfico listo | Mitad del día | Cierre | Qué hice (si no respeté el plan) |");
+    md.push("|---|---|---|---|---|---|---|---|---|");
+    for (const d of dayRows) {
+      const pr = prepAll[d], mi = midAll[d], cl = closeAll[d];
+      const net = real.filter((r) => ymd(r.d) === d && r.net != null && r.result).reduce((a, r) => a + Number(r.net), 0);
+      const midTxt = mi ? [labelOf(MOODS, mi.mood), mi.plan ? (mi.plan === "YES" ? "plan sí" : "plan no") : "", ...(mi.flags || []).map((f) => labelOf(MID_FLAGS, f))].filter(Boolean).join(", ") : "—";
+      const closeTxt = cl ? [cl.plan ? (cl.plan === "YES" ? "plan sí" : "plan no") : "", ...(cl.felt || []).map((f) => labelOf(FELT, f)), cl.leave ? "me fui " + labelOf(LEAVE_MOODS, cl.leave).toLowerCase() : ""].filter(Boolean).join(", ") : "—";
+      const notes = [mi?.planNote, cl?.planNote].filter(Boolean).join(" / ").replace(/\s+/g, " ").replace(/\|/g, "/").slice(0, 200) || "—";
+      md.push(`| ${WEEKDAYS[new Date(d + "T12:00:00").getDay()]} ${dmy(d)} | ${perDay[d] || 0} | ${perDay[d] ? net.toFixed(2) : "—"} | ${pr ? yn(pr.slept) : "—"} | ${pr ? yn(pr.calm) : "—"} | ${pr ? yn(pr.levels && pr.scenarios && pr.alarms) : "—"} | ${midTxt || "—"} | ${closeTxt || "—"} | ${notes} |`);
+    }
+  }
   md.push("");
   md.push("## Proceso");
   md.push(breakdown("¿Seguí el plan? (trades y backtests)", all.filter((r) => r.p.plan), (r) => r.p.plan, PLAN) || "\nSin datos de plan esta semana.\n");
@@ -128,6 +165,6 @@ export async function buildWeeklyReview(stageId, monday = mondayOf()) {
   return {
     markdown: md.join("\n"),
     filename: `RGM-revision-semanal-${ymd(start)}.md`,
-    summary: { range, real: sReal, bt: sBt, noTrade: studies.length, late: late.length, withProcess: withProcess.length, total: all.length },
+    summary: { range, daily, real: sReal, bt: sBt, noTrade: studies.length, late: late.length, withProcess: withProcess.length, total: all.length },
   };
 }

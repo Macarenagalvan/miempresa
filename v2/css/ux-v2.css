@@ -307,3 +307,6 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .hoy-review-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin:16px 0}
 .hoy-review-row>.panel{margin:0!important}
 @media(max-width:900px){.hoy-review-row{grid-template-columns:1fr}}
+
+.review-days{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--elev)}
+.review-days p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
