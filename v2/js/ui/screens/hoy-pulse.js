@@ -10,6 +10,9 @@ import { getMeta } from "../../storage/repos/meta.js";
 import { downloadExport } from "../../services/backup.js";
 import { buildWeeklyReview, mondayOf } from "../../services/weekly-review.js";
 import { toast } from "../feedback.js";
+import { listStageAccounts } from "../../domain/account.js";
+import { listTradeImages } from "../../storage/repos/attachments.js";
+import { shortName } from "../account-name.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -59,22 +62,37 @@ export async function hoyPulse(ctx) {
     ]);
   }));
 
-  const latest = records.slice().sort((a, b) => String((b.t || b.o).createdAt).localeCompare(String((a.t || a.o).createdAt))).slice(0, 5);
-  const latestList = latest.length
-    ? el("div", { className: "pulse-latest" }, latest.map((r) => {
-      const item = r.t || r.o;
-      const result = r.kind === "nt" ? "NO TRADE" : (item.result || (item.isDraft ? "Borrador" : item.lifecycle === "OPEN" ? "Abierta" : "—"));
-      const rv = r.t && r.t.lifecycle === "CLOSED" ? realizedR(r.t) : null;
-      const tone = result === "WIN" ? "is-win" : result === "LOSS" ? "is-loss" : result === "BE" ? "is-be" : "";
-      return el("button", { type: "button", className: "pulse-row", onclick: () => go(r.t ? "trade/" + item.id : "observacion/" + item.id) }, [
-        el("span", { className: "pulse-kind", text: r.kind === "bt" ? "Backtest" : r.kind === "nt" ? "Estudio" : "Trade" }),
-        el("strong", { text: item.asset || "—" }),
-        el("span", { text: item.direction || item.bias || "" }),
-        el("span", { className: "pulse-res " + tone, text: result }),
-        el("span", { className: "pulse-r num", text: rv == null ? "" : (rv > 0 ? "+" : "") + Number(rv).toFixed(2) + "R" }),
+  // Para completar: operaciones reales de los últimos 14 días a las que les falta info para las estadísticas.
+  const accById = Object.fromEntries((await listStageAccounts(ctx.stage.id, { includeArchived: true })).map((a) => [a.id, a]));
+  const since = Date.now() - 14 * 864e5;
+  const recent = trades.filter((t) => t.context !== "BACKTEST" && !t.isDraft && t.lifecycle === "CLOSED" && Date.parse(t.openedAt || t.createdAt) >= since)
+    .sort((a, b) => String(b.openedAt || b.createdAt).localeCompare(String(a.openedAt || a.createdAt)));
+  const pending = [];
+  for (const t of recent) {
+    const miss = [];
+    if (!t.process?.emotion) miss.push("cómo estabas");
+    if (!t.process?.plan) miss.push("plan");
+    try { if (!(await listTradeImages(t.id)).length) miss.push("captura"); } catch {}
+    if (miss.length) pending.push({ t, miss });
+  }
+  const fmtMoney = (v, cur) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", ",") + " " + (cur || "");
+  const todoList = pending.length ? el("div", { className: "todo-list" }, [
+    ...pending.slice(0, 6).map(({ t, miss }) => {
+      const d = new Date(t.openedAt || t.createdAt);
+      const acc = accById[t.accountId];
+      const net = Number(t.netPnl);
+      return el("button", { type: "button", className: "todo-row", onclick: () => go("trade/" + t.id) }, [
+        el("span", { className: "todo-when", text: `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}` }),
+        el("span", { className: "todo-what" }, [
+          el("strong", { text: `${t.asset || "—"} ${t.direction === "LONG" ? "long" : t.direction === "SHORT" ? "short" : ""}` }),
+          el("small", { text: acc ? shortName(acc.name) : "" }),
+        ]),
+        el("span", { className: "todo-pnl " + (net > 0 ? "is-win" : net < 0 ? "is-loss" : ""), text: Number.isFinite(net) ? fmtMoney(net, acc?.currency) : "—" }),
+        el("span", { className: "todo-miss", text: "Falta: " + miss.join(", ") }),
       ]);
-    }))
-    : el("p", { className: "empty", text: "Todavía no hay registros." });
+    }),
+    pending.length > 6 ? el("p", { className: "meta", text: `y ${pending.length - 6} más en Historial.` }) : null,
+  ]) : null;
 
   const message = doneToday
     ? "Hoy ya registraste. Así se construye el sistema."
@@ -127,8 +145,9 @@ export async function hoyPulse(ctx) {
         ]),
       ]),
       el("div", { className: "pulse-box" }, [
-        el("h2", { text: "Últimos registros" }),
-        latestList,
+        pending.length ? el("h2", { text: `Para completar (${pending.length})` }) : null,
+        pending.length ? el("p", { className: "meta todo-hint", text: "Completarlas alimenta tus estadísticas." }) : null,
+        todoList,
         reviewBtn,
       ]),
     ]),
