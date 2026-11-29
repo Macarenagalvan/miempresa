@@ -422,34 +422,35 @@ export async function renderHoy(ctx, mode = "hoy") {
   // Mi escritorio: tareas, notas, calendario, ideas y el parte del Nasdaq (pantalla propia).
   if (mode === "escritorio") {
     if (ctx.route?.query?.accesos) { const raw = ctx.route.query.accesos; setTimeout(() => applyShortcutsLink(raw), 50); }
+    const ident = el("section", { className: "panel identity-band hoy-ident" }, [
+      el("p", { className: "kicker", text: "Trading Office" }),
+      el("p", { className: "meta", text: longDate() + " · Etapa " + stageName }),
+      accountBlock,
+      summaryCards,
+    ]);
+    const actions = el("section", { className: "panel hoy-actions" }, [
+      el("h2", { className: "hoy-col-title", text: "Registrar" }),
+      el("div", { className: "choice-grid hoy-capture" }, [
+        choice("Nota", "Algo que vi o aprendí.", "nuevo/observacion", ICONS.note),
+        choice("Idea", "Una oportunidad que estoy siguiendo.", "nuevo/setup", ICONS.idea),
+        choice("Operación", "Un trade que ejecuté o quiero registrar.", "nuevo/trade", ICONS.trade),
+      ]),
+    ]);
+    // Solo aparece si hay algo: abiertas, cierres de hoy o ideas en seguimiento.
+    const activity = open.length || closedToday.length || ideas.length ? el("section", { className: "panel hoy-trading" }, [
+      el("h2", { className: "hoy-col-title", text: "Actividad operativa" }),
+      ...tradingBlocks,
+    ]) : null;
+    // Orden: accesos arriba (barra), parte + Google Calendar, y abajo registrar / tareas y notas.
     return [
-      await partePanel(ctx),
-      el("div", { className: "hoy-desk" }, [
-        el("section", { className: "panel identity-band hoy-ident" }, [
-          el("p", { className: "kicker", text: "Trading Office" }),
-          el("p", { className: "meta", text: longDate() + " · Etapa " + stageName }),
-          accountBlock,
-          summaryCards,
-        ]),
-        el("section", { className: "panel hoy-actions" }, [
-          el("h2", { className: "hoy-col-title", text: "Registrar" }),
-          el("div", { className: "choice-grid hoy-capture" }, [
-            choice("Nota", "Algo que vi o aprendí.", "nuevo/observacion", ICONS.note),
-            choice("Idea", "Una oportunidad que estoy siguiendo.", "nuevo/setup", ICONS.idea),
-            choice("Operación", "Un trade que ejecuté o quiero registrar.", "nuevo/trade", ICONS.trade),
-          ]),
-        ]),
-        // Solo aparece si hay algo: abiertas, cierres de hoy o ideas en seguimiento.
-        open.length || closedToday.length || ideas.length ? el("section", { className: "panel hoy-trading" }, [
-          el("h2", { className: "hoy-col-title", text: "Actividad operativa" }),
-          ...tradingBlocks,
-        ]) : null,
-        el("div", { className: "hoy-day" }, [
+      await buildShortcutsBar(),
+      el("div", { className: "desk-top" }, [await partePanel(ctx), await buildGcalCard()]),
+      el("div", { className: "desk-bottom" }, [
+        el("div", { className: "desk-col" }, [actions, activity, ident]),
+        el("div", { className: "desk-col hoy-day" }, [
           el("h2", { className: "hoy-col-title day-label", text: "Mi Día" }),
           await buildTasksCard(ctx),
           await buildNotesCard(ctx),
-          await buildGcalCard(),
-          await buildShortcutsCard(ctx),
         ]),
       ]),
     ];
@@ -517,4 +518,15 @@ async function applyShortcutsLink(raw) {
   history.replaceState(null, "", "#/escritorio");
   window.dispatchEvent(new HashChangeEvent("hashchange"));
   toast("Accesos agregados.", { tone: "ok", timeout: 2500 });
+}
+
+// Barra de accesos rápidos arriba de Mi escritorio.
+async function buildShortcutsBar() {
+  const items = await listHoyShortcuts();
+  const configure = el("button", { type: "button", className: "ghost task-mini shortcut-config", text: items.length ? "Editar" : "Configurar accesos rápidos" });
+  configure.addEventListener("click", () => go("sistema"));
+  return el("section", { className: "desk-shortcuts office-shortcuts", "aria-label": "Accesos rápidos" }, [
+    items.length ? el("div", { className: "shortcut-row" }, items.map(shortcutChip)) : null,
+    configure,
+  ]);
 }

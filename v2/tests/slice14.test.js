@@ -22,7 +22,7 @@ async function run() {
   const text = host.textContent || "";
   const greet = greetingLine(seed.meta);
 
-  assert("Hoy renderiza escritorio", Boolean(host.querySelector(".hoy-desk")) && Boolean(host.querySelector(".hoy-ident")) && Boolean(host.querySelector(".hoy-day")));
+  assert("Hoy renderiza escritorio", Boolean(host.querySelector(".desk-top")) && Boolean(host.querySelector(".hoy-ident")) && Boolean(host.querySelector(".hoy-day")));
   assert("kicker Trading Office", Boolean(host.querySelector(".identity-band .kicker") && host.querySelector(".identity-band .kicker").textContent === "Trading Office"));
   const hoyText = (await renderHoyReal(seed)).filter(Boolean).map((n) => n.textContent).join(" ");
   assert("saludo contextual (en Hoy)", hoyText.includes(greet) && /Buen( día|as tardes|as noches)/.test(greet));
@@ -36,7 +36,7 @@ async function run() {
   assert("no pinta señales ficticias", !text.includes("Señales de hoy"));
   assert("tareas vacías", text.includes("No tenés tareas pendientes."));
   assert("no olvidar vacío", text.includes("Nada anotado por ahora."));
-  assert("accesos vacíos", text.includes("Todavía no configuraste accesos rápidos."));
+  assert("accesos vacíos", text.includes("Configurar accesos rápidos"));
   assert("tarjeta de Google Calendar", Boolean(host.querySelector(".gcal-card")));
   const choices = [...host.querySelectorAll("button.choice")];
   const labels = choices.map((b) => (b.querySelector("strong") || {}).textContent);

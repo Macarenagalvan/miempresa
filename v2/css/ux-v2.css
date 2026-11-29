@@ -383,3 +383,17 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .gcal-card .gcal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
 .gcal-card .gcal-foot a{color:#d9ac52;font-size:13px}
 .gcal-card input{width:100%;margin:8px 0}
+
+/* Mi escritorio: accesos arriba, parte + calendario, y abajo registrar / Mi Día */
+.desk-shortcuts{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.desk-shortcuts .shortcut-row{display:flex;flex-wrap:wrap;gap:8px}
+.desk-shortcuts .shortcut-chip{padding:9px 14px;font-size:14px}
+.desk-top{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:18px;align-items:start;margin-bottom:18px}
+.desk-top>*{margin:0!important;min-width:0}
+.desk-top .parte-holder>.panel{margin:0}
+.desk-top .gcal-card .gcal-frame{height:460px}
+.desk-bottom{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:18px;align-items:start}
+.desk-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.desk-col>.panel{margin:0}
+@media(max-width:1000px){.desk-top,.desk-bottom{grid-template-columns:1fr}}
+.desk-bottom>.desk-col,.desk-bottom .hoy-day,.desk-col>.panel{grid-area:auto!important}
