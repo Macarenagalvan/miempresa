@@ -13,6 +13,9 @@ import { toast } from "../feedback.js";
 import { listStageAccounts } from "../../domain/account.js";
 import { listTradeImages } from "../../storage/repos/attachments.js";
 import { shortName } from "../account-name.js";
+import { getAllPrep } from "../../domain/day-prep.js";
+import { getAllMid } from "../../domain/day-mid.js";
+import { getAllClose } from "../../domain/day-close.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -61,6 +64,41 @@ export async function hoyPulse(ctx) {
       el("span", { className: "pulse-dot", text: n ? String(n) : "" }),
     ]);
   }));
+
+  // Tu semana en %: por tipo de cuenta, sobre el capital de las cuentas que operaste. Y la rutina de cada día.
+  const accAll = await listStageAccounts(ctx.stage.id, { includeArchived: true });
+  const accMap = Object.fromEntries(accAll.map((a) => [a.id, a]));
+  const [prepAll, midAll, closeAll] = await Promise.all([getAllPrep(), getAllMid(), getAllClose()]);
+  const TYPES = [["FUNDED", "Fondeadas", "Fond."], ["PROP_CHALLENGE", "Challenges", "Chall."], ["LIVE", "Propia", "Propia"], ["DEMO", "Demo", "Demo"]];
+  const lab = (full, short) => [el("span", { className: "l-full", text: full }), el("span", { className: "l-short", text: short })];
+  const realWeek = trades.filter((t) => t.context !== "BACKTEST" && !t.isDraft && t.lifecycle === "CLOSED" && Number.isFinite(Number(t.netPnl)) && weekDays.has(dayOf(t.openedAt || t.createdAt)) && accMap[t.accountId]);
+  const weekend = realWeek.some((t) => { const g = new Date(t.openedAt || t.createdAt).getDay(); return g === 0 || g === 6; });
+  const cols = week.filter((d) => weekend || (d.getDay() !== 0 && d.getDay() !== 6));
+  // Base fija por tipo: capital inicial de las cuentas activas de ese tipo (+ las archivadas que operaron esta semana). Así los días suman la semana.
+  const baseOf = (k) => accAll.filter((a) => a.context === k && (a.status !== "ARCHIVED" || realWeek.some((t) => t.accountId === a.id))).reduce((x, a) => x + (Number(a.initialAmount) || 0), 0);
+  const pctOf = (list, base) => {
+    if (!list.length || !(base > 0)) return null;
+    return (list.reduce((a, t) => a + Number(t.netPnl), 0) / base) * 100;
+  };
+  const pctTxt = (v) => (v == null ? "" : (v > 0.049 ? "+" : v < -0.049 ? "−" : "") + Math.abs(v).toFixed(1).replace(".", ",") + "%");
+  const cell = (v, cls = "") => el("td", { className: cls + (v == null ? " is-empty" : v > 0.049 ? " is-up" : v < -0.049 ? " is-down" : ""), text: v == null ? "·" : pctTxt(v) });
+  const LET = ["D", "L", "M", "M", "J", "V", "S"];
+  const rows = TYPES.map(([k, label, short]) => {
+    const mine = realWeek.filter((t) => accMap[t.accountId].context === k);
+    if (!mine.length) return null;
+    const base = baseOf(k);
+    return el("tr", {}, [el("th", {}, lab(label, short)), ...cols.map((d) => cell(pctOf(mine.filter((t) => dayOf(t.openedAt || t.createdAt) === ymd(d)), base))), cell(pctOf(mine, base), "wk-total")]);
+  }).filter(Boolean);
+  const dot = (on, what) => el("span", { className: "wk-dot" + (on ? " is-on" : ""), title: what + (on ? ": hecho" : ": no") });
+  const routineRow = el("tr", { className: "wk-routine" }, [el("th", { text: "Rutina" }), ...cols.map((d) => {
+    const k = ymd(d), future = d > today && k !== ymd(today);
+    return el("td", {}, future ? [] : [dot(prepAll[k], "Preparación"), dot(midAll[k], "Mitad del día"), dot(closeAll[k], "Cierre")]);
+  }), el("td", {})]);
+  const weekTable = el("table", { className: "wk-table" }, [
+    el("thead", {}, [el("tr", {}, [el("th", {}), ...cols.map((d) => el("th", { className: ymd(d) === ymd(today) ? "is-today" : "", text: LET[d.getDay()] })), el("th", {}, lab("Semana", "Sem."))])]),
+    el("tbody", {}, [...rows, routineRow]),
+  ]);
+  const weekHint = rows.length ? "% sobre el capital total de cada tipo de cuenta · Rutina: preparación, mitad del día, cierre" : "Todavía no operaste esta semana · Rutina: preparación, mitad del día, cierre";
 
   // Para completar: operaciones reales de los últimos 14 días a las que les falta info para las estadísticas.
   const accById = Object.fromEntries((await listStageAccounts(ctx.stage.id, { includeArchived: true })).map((a) => [a.id, a]));
@@ -139,14 +177,9 @@ export async function hoyPulse(ctx) {
     ]),
     el("div", { className: "pulse-grid" }, [
       el("div", { className: "pulse-box" }, [
-        el("h2", { text: "Esta semana" }),
-        strip,
-        el("div", { className: "pulse-counts" }, [
-          el("div", {}, [el("strong", { text: String(count("trade")) }), el("span", { text: "trades" })]),
-          el("div", {}, [el("strong", { text: String(count("bt")) }), el("span", { text: "backtests" })]),
-          el("div", {}, [el("strong", { text: String(count("nt")) }), el("span", { text: "no trade" })]),
-          el("div", {}, [el("strong", { className: sumR > 0 ? "is-win" : sumR < 0 ? "is-loss" : "", text: weekR.length ? (sumR > 0 ? "+" : "") + sumR.toFixed(1) + "R" : "—" }), el("span", { text: "R backtests" })]),
-        ]),
+        el("h2", { text: "Tu semana" }),
+        el("div", { className: "wk-wrap" }, [weekTable]),
+        el("p", { className: "meta wk-hint", text: weekHint }),
       ]),
       el("div", { className: "pulse-box" }, [
         pending.length ? el("h2", { text: `Para completar (${pending.length})` }) : null,
