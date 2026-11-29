@@ -446,7 +446,7 @@ export async function renderHoy(ctx, mode = "hoy") {
       await buildShortcutsBar(),
       el("div", { className: "desk-top" }, [await partePanel(ctx), await buildGcalCard()]),
       el("div", { className: "desk-bottom" }, [
-        el("div", { className: "desk-col" }, [actions, activity, ident]),
+        el("div", { className: "desk-col" }, [activity, ident]),
         el("div", { className: "desk-col hoy-day" }, [
           el("h2", { className: "hoy-col-title day-label", text: "Mi Día" }),
           await buildTasksCard(ctx),

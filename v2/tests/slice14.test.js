@@ -39,18 +39,7 @@ async function run() {
   assert("accesos vacíos", text.includes("Configurar accesos rápidos"));
   assert("tarjeta de Google Calendar", Boolean(host.querySelector(".gcal-card")));
   const choices = [...host.querySelectorAll("button.choice")];
-  const labels = choices.map((b) => (b.querySelector("strong") || {}).textContent);
-  assert("atajos Nota Idea Operación", labels.includes("Nota") && labels.includes("Idea") && labels.includes("Operación"));
-  const orig = location.hash;
-  const clicks = [];
-  choices.forEach((btn) => {
-    btn.click();
-    clicks.push(location.hash);
-  });
-  location.hash = orig;
-  assert("Nota abre nuevo/observacion", clicks.includes("#/nuevo/observacion"));
-  assert("Idea abre nuevo/setup", clicks.includes("#/nuevo/setup"));
-  assert("Operación abre nuevo/trade", clicks.includes("#/nuevo/trade"));
+  assert("sin bloque Registrar (duplicaba + Trade)", !host.querySelector(".hoy-actions"));
   assert("resto de Mi Día sin CRUD", host.querySelectorAll(".hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal):not(.gcal-card) input, .hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal):not(.gcal-card) textarea, .hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal):not(.gcal-card) select").length === 0);
   assert("No olvidar tiene composer", Boolean(host.querySelector(".office-notes .note-input")));
   assert("Google Calendar pide el Gmail o muestra el calendario", Boolean(host.querySelector(".gcal-card input[name=gcal-id], .gcal-card iframe")));
