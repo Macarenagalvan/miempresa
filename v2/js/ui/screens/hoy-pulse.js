@@ -6,7 +6,7 @@ import { listStageTrades } from "../../domain/trade.js";
 import { listActiveObservations } from "../../domain/observation.js";
 import { realizedR } from "../../domain/stats.js";
 import { isTestRecord } from "../../domain/test-record.js";
-import { getMeta } from "../../storage/repos/meta.js";
+import { getMeta, putMeta } from "../../storage/repos/meta.js";
 import { downloadExport } from "../../services/backup.js";
 import { buildWeeklyReview, mondayOf } from "../../services/weekly-review.js";
 import { toast } from "../feedback.js";
@@ -64,8 +64,12 @@ export async function hoyPulse(ctx) {
 
   // Para completar: operaciones reales de los últimos 14 días a las que les falta info para las estadísticas.
   const accById = Object.fromEntries((await listStageAccounts(ctx.stage.id, { includeArchived: true })).map((a) => [a.id, a]));
+  // Solo cuenta lo que se carga o importa desde que existe esta lista (no lo viejo).
+  let meta0 = await getMeta();
+  if (!meta0?.todoSince) { meta0 = { ...(meta0 || {}), todoSince: new Date().toISOString() }; await putMeta(meta0); }
+  const fromMs = Date.parse(meta0.todoSince);
   const since = Date.now() - 14 * 864e5;
-  const recent = trades.filter((t) => t.context !== "BACKTEST" && !t.isDraft && t.lifecycle === "CLOSED" && Date.parse(t.openedAt || t.createdAt) >= since)
+  const recent = trades.filter((t) => t.context !== "BACKTEST" && !t.isDraft && t.lifecycle === "CLOSED" && Date.parse(t.createdAt) >= fromMs && Date.parse(t.openedAt || t.createdAt) >= since)
     .sort((a, b) => String(b.openedAt || b.createdAt).localeCompare(String(a.openedAt || a.createdAt)));
   const pending = [];
   for (const t of recent) {
