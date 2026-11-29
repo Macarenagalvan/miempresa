@@ -28,6 +28,7 @@ import { planTodayPanel } from "../plan-status.js";
 import { partePanel } from "../parte-panel.js";
 import { dayPrepPanel } from "../day-prep.js";
 import { dayMidPanel } from "../day-mid.js";
+import { dayClosePanel } from "../day-close.js";
 
 const FOLLOW_STATUSES = [SetupStatus.WATCHING, SetupStatus.WAITING_CONFIRMATION];
 
@@ -460,7 +461,7 @@ export async function renderHoy(ctx, mode = "hoy") {
   return [
     pulse,
     el("div", { className: "hoy-prep-row" }, [await dayPrepPanel(), await planTodayPanel(ctx)]),
-    await dayMidPanel(),
+    el("div", { className: "hoy-review-row" }, [await dayMidPanel(), await dayClosePanel()]),
     week ? el("section", { className: "panel hoy-week" }, [week]) : null,
     await accountOverview(ctx, true),
   ];
