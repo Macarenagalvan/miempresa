@@ -348,3 +348,25 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .todo-pnl{grid-area:pnl;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .todo-pnl.is-win{color:var(--win)}.todo-pnl.is-loss{color:var(--loss)}
 .todo-miss{grid-area:miss;font-size:12px;color:#e2b85c}
+
+/* Hoy: Tu semana en % */
+.wk-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.wk-table th,.wk-table td{padding:9px 6px;text-align:center;font-size:14px;border-bottom:1px solid var(--line)}
+.wk-table thead th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;border-bottom:1px solid var(--line-strong)}
+.wk-table thead th.is-today{color:#d9ac52}
+.wk-table tbody th{text-align:left;font-weight:500;font-size:13.5px;color:var(--text);white-space:nowrap}
+.wk-table td.is-up{color:var(--win)}.wk-table td.is-down{color:var(--loss)}.wk-table td.is-empty{color:var(--line-strong)}
+.wk-table td.wk-total{font-weight:700;border-left:1px solid var(--line)}
+.wk-table tr.wk-routine th,.wk-table tr.wk-routine td{border-bottom:0;color:var(--muted)}
+.wk-dot{display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid var(--line-strong);margin:0 1.5px}
+.wk-dot.is-on{background:#d9ac52;border-color:transparent}
+.wk-hint{font-size:12px;margin:10px 0 0}
+.hoy-week .pulse-grid{align-items:start}
+
+.wk-wrap{overflow-x:auto;max-width:100%}
+.wk-table tr.wk-routine td{white-space:nowrap}
+.hoy-week .pulse-box{min-width:0}
+@media(max-width:700px){.wk-table th,.wk-table td{padding:8px 3px;font-size:12px}.wk-table tbody th{font-size:12px}.wk-dot{width:6px;height:6px;margin:0 1px}}
+
+.wk-table .l-short{display:none}
+@media(max-width:700px){.wk-table .l-full{display:none}.wk-table .l-short{display:inline}}
