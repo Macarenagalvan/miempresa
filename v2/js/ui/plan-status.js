@@ -1,13 +1,13 @@
 // Panel "Reglas de hoy" (en Hoy) y aviso corto (al registrar un trade).
 import { el } from "./render.js";
 import { go } from "./router.js";
-import { SIGNALS, loadDayStatus, setDaySignal } from "../domain/plan-rules.js";
+import { shortName } from "./account-name.js";
+import { loadDayStatus } from "../domain/plan-rules.js";
 
 const money = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2).replace(/\.00$/, "");
 
-function chip(label, text, state) {
-  return el("div", { className: "plan-chip is-" + state }, [el("span", { text: label }), el("strong", { text })]);
-}
+const REASON = { "Stop diario": "stop del día · hasta mañana", "Techo diario": "techo del día · hasta mañana", "Stop semanal": "stop semanal · hasta el lunes", "Techo semanal": "techo semanal · hasta el lunes" };
+const NEAR = { "Stop diario": "stop del día", "Techo diario": "techo del día", "Stop semanal": "stop semanal", "Techo semanal": "techo semanal" };
 
 export async function planTodayPanel(ctx) {
   const box = el("section", { className: "panel plan-today", "aria-label": "Reglas de hoy" });
@@ -22,31 +22,32 @@ export async function planTodayPanel(ctx) {
     }
     const head = el("div", { className: "plan-head" }, [el("h2", { text: "Reglas de hoy" }), el("button", { type: "button", className: "link-btn", text: "Editar reglas", onclick: () => go("practica") })]);
     box.append(head);
-    if (s.closed) {
-      box.append(el("div", { className: "plan-closed", role: "alert" }, [
-        el("strong", { text: "Día cerrado. Mirá el gráfico, no operes." }),
-        el("ul", {}, s.stops.map((w) => el("li", { text: w }))),
-      ]));
-    }
-    const chips = s.checks.map((c) => chip(c.label, `${c.value}/${c.limit}`, c.state));
-    for (const a of s.accounts) {
-      const worst = a.checks.some((c) => c.state === "stop") ? "stop" : a.checks.some((c) => c.state === "warn") ? "warn" : "ok";
-      chips.push(chip(a.account.name, `hoy ${money(a.day)} · semana ${money(a.week)}${a.risk != null ? ` · riesgo $${a.risk}` : ""}`, worst));
-    }
-    if (chips.length) box.append(el("div", { className: "plan-chips" }, chips));
-    const funded = s.accounts.filter((a) => a.riskNote);
-    for (const a of funded) box.append(el("p", { className: "meta", text: `${a.account.name}: ${a.riskNote}.` }));
-    if (s.rules.signalsLimit != null) {
-      const list = el("div", { className: "plan-signals" }, SIGNALS.map(([key, label]) => {
-        const auto = s.auto.includes(key);
-        const box2 = el("input", { type: "checkbox" });
-        box2.checked = s.signals.includes(key);
-        box2.disabled = auto;
-        box2.addEventListener("change", async () => { box2.disabled = true; await setDaySignal(key, box2.checked); await paint(); });
-        return el("label", { className: "journal-confirm" }, [box2, el("span", { text: label + (auto ? " (marcado en un trade)" : "") })]);
-      }));
-      box.append(el("h3", { text: `Señales de que no estoy apta · ${s.signals.length}/${s.rules.signalsLimit}` }), list);
-    }
+    // 1) Límites del día (valen para todas las cuentas).
+    const globalStops = s.checks.filter((c) => c.state === "stop");
+    // 2) Cada cuenta: puede operar o no.
+    const order = { FUNDED: 0, PROP_CHALLENGE: 1, LIVE: 2 };
+    const accs = [...s.accounts].sort((x, y) => (order[x.account.context] ?? 3) - (order[y.account.context] ?? 3) || x.account.name.localeCompare(y.account.name));
+    const open = accs.filter((a) => !a.checks.some((c) => c.state === "stop"));
+    const shut = accs.filter((a) => a.checks.some((c) => c.state === "stop"));
+    const dayOff = globalStops.length > 0 || (accs.length > 0 && !open.length);
+    box.append(el("div", { className: "rt-status " + (dayOff ? "is-stop" : "is-ok"), role: dayOff ? "alert" : "status" }, [
+      el("strong", { text: dayOff ? "Hoy no operes" : "Podés operar" }),
+      el("span", { text: dayOff ? (globalStops.length ? globalStops[0].why : "Todas tus cuentas llegaron a un límite.") : `En ${open.length} ${open.length === 1 ? "cuenta" : "cuentas"}, con el riesgo indicado.` }),
+    ]));
+    const row = (a, isShut) => {
+      const hit = a.checks.find((c) => c.state === "stop");
+      const near = a.checks.find((c) => c.state === "warn");
+      const right = isShut ? REASON[hit.label] || hit.label : a.risk != null ? `riesgo $${a.risk}` : "";
+      const sub = isShut ? null : near ? "cuidado: cerca del " + (NEAR[near.label] || near.label.toLowerCase()) : a.riskNote ? a.riskNote : null;
+      return el("li", { className: "rt-row" + (near && !isShut ? " is-warn" : "") }, [
+        el("span", { className: "rt-name" }, [el("span", { text: shortName(a.account.name) }), sub ? el("small", { text: sub }) : null]),
+        el("span", { className: "rt-right", text: right }),
+      ]);
+    };
+    if (!globalStops.length && open.length) box.append(el("h3", { className: "rt-title", text: "Podés operar en" }), el("ul", { className: "rt-list" }, open.map((a) => row(a, false))));
+    if (shut.length) box.append(el("h3", { className: "rt-title", text: "No operes en" }), el("ul", { className: "rt-list is-shut" }, shut.map((a) => row(a, true))));
+    const counters = s.checks.filter((c) => c.label !== "Señales");
+    if (counters.length) box.append(el("p", { className: "rt-counters", text: "Hoy: " + counters.map((c) => `${c.value} de ${c.limit} ${c.label.toLowerCase()}`).join(" · ") }));
   };
   await paint();
   return box;

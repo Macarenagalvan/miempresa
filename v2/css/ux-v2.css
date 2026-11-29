@@ -274,3 +274,21 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .acct-archived[open] summary{margin-bottom:12px}
 .acct-archived .acct-card{opacity:.6;--tone:#5b6472}
 @media(max-width:700px){.acct-grid{grid-template-columns:1fr}.acct-card-bal{font-size:21px}}
+
+/* Reglas de hoy: simple y fácil de leer */
+.plan-today .rt-status{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;margin:12px 0 18px;border:1px solid}
+.plan-today .rt-status strong{font-size:19px}
+.plan-today .rt-status span{font-size:14px;color:var(--muted)}
+.plan-today .rt-status.is-ok{border-color:#3fa66b55;background:#3fa66b12}.plan-today .rt-status.is-ok strong{color:var(--win)}
+.plan-today .rt-status.is-stop{border-color:#d9534f88;background:#d9534f14}.plan-today .rt-status.is-stop strong{color:var(--loss)}
+.plan-today .rt-title{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 0 6px}
+.plan-today .rt-list{list-style:none;margin:0;padding:0}
+.plan-today .rt-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.plan-today .rt-row:last-child{border-bottom:0}
+.plan-today .rt-name{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:500}
+.plan-today .rt-name small{font-size:12px;font-weight:400;color:var(--muted)}
+.plan-today .rt-row.is-warn .rt-name small{color:#e2b85c}
+.plan-today .rt-right{font-size:14px;color:var(--text);white-space:nowrap}
+.plan-today .rt-list.is-shut .rt-name,.plan-today .rt-list.is-shut .rt-right{color:var(--muted)}
+.plan-today .rt-list.is-shut .rt-right{font-size:13px}
+.plan-today .rt-counters{font-size:13px;color:var(--muted);margin:14px 0 0}
