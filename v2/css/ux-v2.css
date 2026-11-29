@@ -375,3 +375,5 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .parte-acc .pa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .parte-acc .pa-cell{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .parte-acc .pa-cell strong{font-size:22px}.parte-acc .pa-cell small{font-size:12px;color:var(--muted)}
+
+.hoy-summary{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}

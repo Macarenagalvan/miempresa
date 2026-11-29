@@ -392,11 +392,11 @@ export async function renderHoy(ctx, mode = "hoy") {
   ], "setup/" + s.id));
 
   const summaryCards = el("div", { className: "hoy-summary", "aria-label": "Resumen operativo de la etapa" }, [
-    el("div", { className: "hoy-stat" }, [
+    open.length ? el("div", { className: "hoy-stat" }, [
       el("span", { className: "stat-label", text: "Operaciones abiertas" }),
       el("strong", { text: String(open.length) }),
       el("span", { className: "stat-note", text: "Contextos reales y fondeados" }),
-    ]),
+    ]) : null,
     el("div", { className: "hoy-stat" }, [
       el("span", { className: "stat-label", text: "Cerradas hoy" }),
       el("strong", { text: String(closedToday.length) }),
@@ -410,8 +410,8 @@ export async function renderHoy(ctx, mode = "hoy") {
   ]);
 
   const tradingBlocks = [
-    el("h2", { text: "Abiertas" }),
-    el("div", { className: "list table-wrap" }, openList),
+    open.length ? el("h2", { text: "Abiertas" }) : null,
+    open.length ? el("div", { className: "list table-wrap" }, openList) : null,
     closedToday.length ? el("h2", { text: "Cierres de hoy" }) : null,
     closedToday.length ? el("div", { className: "list table-wrap" }, closedList) : null,
     ideas.length ? el("h2", { text: "Ideas en seguimiento" }) : null,
@@ -437,10 +437,11 @@ export async function renderHoy(ctx, mode = "hoy") {
             choice("Operación", "Un trade que ejecuté o quiero registrar.", "nuevo/trade", ICONS.trade),
           ]),
         ]),
-        el("section", { className: "panel hoy-trading" }, [
+        // Solo aparece si hay algo: abiertas, cierres de hoy o ideas en seguimiento.
+        open.length || closedToday.length || ideas.length ? el("section", { className: "panel hoy-trading" }, [
           el("h2", { className: "hoy-col-title", text: "Actividad operativa" }),
           ...tradingBlocks,
-        ]),
+        ]) : null,
         el("div", { className: "hoy-day" }, [
           el("h2", { className: "hoy-col-title day-label", text: "Mi Día" }),
           await buildTasksCard(ctx),
