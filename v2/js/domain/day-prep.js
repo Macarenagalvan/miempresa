@@ -8,6 +8,8 @@ export const PREP_ITEMS = [
   ["alarms", "Alarmas puestas"],
   ["yoga", "Hice yoga"],
   ["meditation", "Medité"],
+  ["slept", "Dormí bien"],
+  ["calm", "Estoy tranquila (sin enojo ni ansiedad)"],
 ];
 export const BIAS_OPTIONS = [["", "—"], ["BULL", "Alcista"], ["BEAR", "Bajista"], ["RANGE", "Rango"]];
 const KEYS = new Set(PREP_ITEMS.map(([k]) => k));
@@ -22,6 +24,7 @@ export function prepDay(now = new Date()) {
 function clean(rec = {}) {
   const out = { bias: BIAS_OPTIONS.some(([k]) => k === rec.bias) ? rec.bias : "", note: typeof rec.note === "string" ? rec.note.slice(0, 1000) : "" };
   for (const k of KEYS) out[k] = rec[k] === true;
+  out.done = rec.done === true; // completó el chequeo (aunque no haya tildado nada)
   return out;
 }
 
@@ -39,7 +42,7 @@ export async function savePrep(day, patch) {
   const meta = (await getMeta()) || {};
   const all = { ...(meta.dayPrep || {}) };
   const rec = clean({ ...all[day], ...patch });
-  const empty = !rec.bias && !rec.note && ![...KEYS].some((k) => rec[k]);
+  const empty = !rec.done && !rec.bias && !rec.note && ![...KEYS].some((k) => rec[k]);
   if (empty) delete all[day]; else all[day] = rec;
   const cutoff = ymd(new Date(Date.now() - 730 * 864e5));
   for (const d of Object.keys(all)) if (d < cutoff) delete all[d];

@@ -9,7 +9,11 @@ export async function dayPrepPanel() {
   const rec = await getPrep(day);
   const count = el("span", { className: "meta" });
   const refresh = () => { const done = PREP_ITEMS.filter(([k]) => rec[k]).length + (rec.bias ? 1 : 0); count.textContent = `${done}/${PREP_ITEMS.length + 1}`; };
-  const save = async (patch) => { Object.assign(rec, patch); refresh(); await savePrep(day, patch); };
+  const doneBtn = el("button", { type: "button", className: "ghost prep-done" });
+  const paintDone = () => { doneBtn.textContent = rec.done ? "Chequeo guardado ✓" : "Listo, guardar el chequeo"; doneBtn.classList.toggle("is-done", rec.done); };
+  const save = async (patch) => { Object.assign(rec, patch, { done: true }); refresh(); paintDone(); await savePrep(day, { ...patch, done: true }); };
+  doneBtn.addEventListener("click", () => save({}));
+  paintDone();
   const bias = el("select", { className: "input", name: "prep-bias", "aria-label": "Sesgo de temporalidad alta" }, BIAS_OPTIONS.map(([v, t]) => el("option", { value: v, text: t })));
   bias.value = rec.bias;
   bias.addEventListener("change", () => save({ bias: bias.value }));
@@ -29,5 +33,6 @@ export async function dayPrepPanel() {
     el("label", { className: "prep-bias" }, [el("span", { text: "Sesgo W / D / 4h" }), bias]),
     el("div", { className: "plan-signals" }, boxes),
     note,
+    el("div", { className: "prep-done-row" }, [doneBtn, el("span", { className: "meta", text: "Si hoy no tildás nada, tocá igual: así el día cuenta en Estadísticas." })]),
   ]);
 }
