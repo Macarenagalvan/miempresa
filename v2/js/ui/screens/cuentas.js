@@ -33,23 +33,7 @@ export async function renderCuentas(ctx) {
   const active = await getActiveAccount();
   const movements = await listMovements();
   const trades = await listTrades();
-  const list = rows.length
-    ? rows.map((a) => {
-      const bal = accountBalance(a, movements, trades);
-      const isOn = active && active.id === a.id;
-      const item = el("button", { type: "button", className: "row hist" }, [
-        el("strong", { text: a.name }),
-        el("span", { text: label(a.context) }),
-        el("span", { text: a.currency }),
-        el("span", { className: "num", text: money(bal, a.currency) }),
-        el("span", { text: a.status==='ARCHIVED' ? 'Archivada' : isOn ? "Activa" : "" }),
-      ]);
-      item.addEventListener("click", () => go("cuenta/" + a.id));
-      const mov = el("button", { type: "button", className: "ghost acct-mov", text: "Depósito / retiro", title: "Cargar un depósito, retiro, comisión o ajuste" });
-      mov.addEventListener("click", () => go("cuenta/" + a.id + "?mov=1"));
-      return el('div', { className: 'deletable-row' }, [item, a.status === 'ARCHIVED' ? null : mov, deleteButton('account', a, 'cuentas')]);
-    })
-    : [el("div", { className: "empty-block" }, [
+  const list = rows.length ? accountGroups(rows, active, movements, trades) : [el("div", { className: "empty-block" }, [
       el("p", { className: "empty", text: "Todavía no agregaste una cuenta." }),
       el("p", { className: "hint", text: "Usá el capital inicial, antes de las operaciones que vas a importar." }),
       el("button", { type: "button", className: "ghost", text: "Nueva cuenta", onclick: () => go("cuentas/nueva") }),
@@ -60,7 +44,7 @@ export async function renderCuentas(ctx) {
         el("h1", { text: "Cuentas" }),
         el("button", { type: "button", className: "ghost", text: "Nueva cuenta", onclick: () => go("cuentas/nueva") }),
       ]),
-      el("div", { className: "list table-wrap" }, list),
+      el("div", { className: "acct-groups" }, list),
     ]),
     await accountOverview(ctx),
     el("section", { className: "panel" }, [el("h2", {text:"Traer operaciones del broker"}), link("Importar operaciones", "importar")]),
@@ -109,4 +93,63 @@ function renderNueva(ctx) {
       ]),
     ]),
   ];
+}
+
+// Nombre corto para las cuentas de Lucid: LFE…004 → "Flex 004".
+const SHORT = [[/^LFE\d*?(\d{3})$/, "Flex"], [/^LFF\d*?(\d{3})$/, "Fondeada"], [/^LDE\d*?(\d{3})$/, "Daily"], [/^LPE\d*?(\d{3})$/, "Pro"], [/^LPF\d*?(\d{3})$/, "Pro fondeada"]];
+function shortName(name) {
+  for (const [re, label] of SHORT) { const m = re.exec(name); if (m) return label + " " + m[1]; }
+  return name;
+}
+
+const GROUPS = [
+  { key: "FUNDED", title: "Fondeadas", tone: "funded" },
+  { key: "PROP_CHALLENGE", title: "Challenges", tone: "challenge" },
+  { key: "LIVE", title: "Capital propio", tone: "live" },
+  { key: "DEMO", title: "Demo", tone: "demo" },
+];
+
+function accountCard(a, active, movements, trades) {
+  const bal = Number(accountBalance(a, movements, trades));
+  const showDelta = a.context === "FUNDED" || a.context === "PROP_CHALLENGE";
+  const delta = Math.round((bal - Number(a.initialAmount)) * 100) / 100;
+  const short = shortName(a.name);
+  const isOn = active && active.id === a.id;
+  const open = el("button", { type: "button", className: "acct-card-main", title: "Ver la cuenta" }, [
+    el("span", { className: "acct-card-name", text: short }),
+    short !== a.name ? el("span", { className: "acct-card-id", text: a.name }) : null,
+    el("span", { className: "acct-card-bal num", text: money(bal, a.currency) }),
+    showDelta ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: (delta > 0 ? "+" : "") + money(delta, a.currency) + " desde el inicio" }) : null,
+  ]);
+  open.addEventListener("click", () => go("cuenta/" + a.id));
+  const mov = el("button", { type: "button", className: "acct-card-act", text: "Depósito / retiro", title: "Cargar un depósito, retiro, comisión o ajuste" });
+  mov.addEventListener("click", () => go("cuenta/" + a.id + "?mov=1"));
+  const del = deleteButton("account", a, "cuentas");
+  del.classList.add("acct-card-del"); del.textContent = "Borrar";
+  return el("div", { className: "acct-card" + (isOn ? " is-active" : "") }, [
+    isOn ? el("span", { className: "acct-card-badge", text: "Activa" }) : null,
+    open,
+    el("div", { className: "acct-card-actions" }, a.status === "ARCHIVED" ? [del] : [mov, del]),
+  ]);
+}
+
+function accountGroups(rows, active, movements, trades) {
+  const live = rows.filter((a) => a.status !== "ARCHIVED");
+  const archived = rows.filter((a) => a.status === "ARCHIVED");
+  const out = [];
+  for (const g of GROUPS) {
+    const items = live.filter((a) => a.context === g.key).sort((x, y) => x.name.localeCompare(y.name));
+    if (!items.length) continue;
+    out.push(el("div", { className: "acct-group tone-" + g.tone }, [
+      el("h2", { className: "acct-group-title" }, [el("span", { text: g.title }), el("small", { text: String(items.length) })]),
+      el("div", { className: "acct-grid" }, items.map((a) => accountCard(a, active, movements, trades))),
+    ]));
+  }
+  const others = live.filter((a) => !GROUPS.some((g) => g.key === a.context));
+  if (others.length) out.push(el("div", { className: "acct-group tone-demo" }, [el("h2", { className: "acct-group-title" }, [el("span", { text: "Otras" })]), el("div", { className: "acct-grid" }, others.map((a) => accountCard(a, active, movements, trades)))]));
+  if (archived.length) out.push(el("details", { className: "acct-archived" }, [
+    el("summary", { text: `Archivadas (${archived.length})` }),
+    el("div", { className: "acct-grid" }, archived.map((a) => accountCard(a, active, movements, trades))),
+  ]));
+  return out;
 }
