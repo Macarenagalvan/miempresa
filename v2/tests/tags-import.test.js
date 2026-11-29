@@ -48,6 +48,12 @@ export async function run() {
   assert(rows[5].status === "MATCH" && rows[5].trade.id === a.id, "Con entrada debería encontrarlo aunque la hora esté corrida 6 h");
   assert(rows[6].status === "NOT_FOUND", "Una entrada distinta no debería coincidir");
 
+  // Precio distinto (spread del broker) pero un único trade de ese activo y dirección en ±36 h → se usa ese.
+  const solo = "TAGS" + stamp.slice(-5).toUpperCase();
+  const c = await importBacktest(JSON.stringify({ format: "maca-backtest", version: 1, importId: `ti-${stamp}-c`, backtest: { ...base, asset: solo, openedAt: "2026-11-26T22:58:00+01:00", closedAt: "2026-11-26T23:30:00+01:00", entry: 60880, initialSL: 61005, tp: 60522, exit: 61005 } }), stage.id);
+  const soloRows = matchTags(await listTrades(), parseTagsFile(file([{ ...ok, asset: solo, openedAt: "2026-11-26T16:58:00-05:00", entry: 60851.37 }])));
+  assert(soloRows[0].status === "MATCH" && soloRows[0].approx && soloRows[0].trade.id === c.id, "Con un solo trade del activo en ±36 h debería encontrarlo aunque el precio difiera");
+
   const saved = await applyTags(rows);
   assert(saved === 3, "Debería guardar 3, guardó " + saved);
   const stored = await getTrade(a.id);

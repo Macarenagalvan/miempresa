@@ -57,7 +57,7 @@ function tagsImporter(trades) {
       const t = el("table", { className: "journal-table" });
       t.append(el("tr", {}, ["Ficha", "Activo", "Apertura", "Estado"].map((text) => el("th", { text }))));
       for (const r of rows) {
-        const state = STATUS_TEXT[r.status] + (r.status === "MATCH" && r.replaces ? " · reemplaza etiquetas" : "");
+        const state = STATUS_TEXT[r.status] + (r.approx ? ` (único ${r.trade.asset} ${r.trade.direction} de ese día · entrada ${r.trade.entry})` : "") + (r.status === "MATCH" && r.replaces ? " · reemplaza etiquetas" : "");
         t.append(el("tr", {}, [r.item.label || "—", r.item.asset + " " + r.item.direction, r.item.openedAt, state].map((text) => el("td", { text }))));
       }
       const ok = rows.filter((r) => r.status === "MATCH").length;
