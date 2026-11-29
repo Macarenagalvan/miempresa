@@ -37,7 +37,7 @@ async function run() {
   assert("tareas vacías", text.includes("No tenés tareas pendientes."));
   assert("no olvidar vacío", text.includes("Nada anotado por ahora."));
   assert("accesos vacíos", text.includes("Todavía no configuraste accesos rápidos."));
-  assert("mini calendario del mes", Boolean(host.querySelector(".cal-grid")) && host.querySelectorAll(".cal-day.is-today").length === 1);
+  assert("tarjeta de Google Calendar", Boolean(host.querySelector(".gcal-card")));
   const choices = [...host.querySelectorAll("button.choice")];
   const labels = choices.map((b) => (b.querySelector("strong") || {}).textContent);
   assert("atajos Nota Idea Operación", labels.includes("Nota") && labels.includes("Idea") && labels.includes("Operación"));
@@ -51,10 +51,10 @@ async function run() {
   assert("Nota abre nuevo/observacion", clicks.includes("#/nuevo/observacion"));
   assert("Idea abre nuevo/setup", clicks.includes("#/nuevo/setup"));
   assert("Operación abre nuevo/trade", clicks.includes("#/nuevo/trade"));
-  assert("resto de Mi Día sin CRUD", host.querySelectorAll(".hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal) input, .hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal) textarea, .hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal) select").length === 0);
+  assert("resto de Mi Día sin CRUD", host.querySelectorAll(".hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal):not(.gcal-card) input, .hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal):not(.gcal-card) textarea, .hoy-day .office-card:not(.office-tasks):not(.office-notes):not(.office-cal):not(.gcal-card) select").length === 0);
   assert("No olvidar tiene composer", Boolean(host.querySelector(".office-notes .note-input")));
-  assert("calendario tiene días clicables", host.querySelectorAll("button.cal-day[data-ymd]").length > 0);
-  assert("Calendario tiene alta rápida", Boolean(host.querySelector(".office-cal .cal-title-input")));
+  assert("Google Calendar pide el Gmail o muestra el calendario", Boolean(host.querySelector(".gcal-card input[name=gcal-id], .gcal-card iframe")));
+  assert("sin calendario viejo", !host.querySelector(".office-cal"));
   assert("Tareas tiene alta rápida", Boolean(host.querySelector(".office-tasks .task-input")));
   assert("Accesos apunta a Sistema", Boolean(host.querySelector(".office-shortcuts .shortcut-config")));
 
