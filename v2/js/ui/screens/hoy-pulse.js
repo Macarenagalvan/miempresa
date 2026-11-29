@@ -160,6 +160,12 @@ async function openWeeklyReview(ctx) {
           kpi(s.noTrade, "no trade", ""),
           kpi(`${s.withProcess}/${s.total}`, "con proceso", s.total && s.withProcess < s.total ? "Completalo para un mejor análisis" : ""),
         ]),
+        el("div", { className: "review-days" }, [
+          el("strong", { text: "Mis días" }),
+          el("p", { text: `Preparación: ${s.daily.prep} días · dormí bien ${s.daily.slept} · tranquila ${s.daily.calm} · yoga ${s.daily.yoga} · meditación ${s.daily.meditation}` }),
+          el("p", { text: `Mitad del día: ${s.daily.mid} revisiones · venía respetando el plan ${s.daily.midPlan} de ${s.daily.mid}${s.daily.mid ? " · marqué: " + s.daily.midFlags : ""}` }),
+          el("p", { text: `Cierre: ${s.daily.close} días · respeté el plan ${s.daily.closePlan} de ${s.daily.close}${s.daily.close ? " · sentí: " + s.daily.felt : ""}` }),
+        ]),
         el("p", { className: "hint", text: "El archivo trae tus datos y un pedido listo para la IA: explicación en criollo, breve, separando resultado de proceso. Descargalo y subilo a Claude o ChatGPT, o copialo y pegalo directo en el chat." }),
       );
     } catch (e) { err.textContent = e.message; }
