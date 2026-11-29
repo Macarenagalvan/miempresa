@@ -292,3 +292,6 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .plan-today .rt-list.is-shut .rt-name,.plan-today .rt-list.is-shut .rt-right{color:var(--muted)}
 .plan-today .rt-list.is-shut .rt-right{font-size:13px}
 .plan-today .rt-counters{font-size:13px;color:var(--muted);margin:14px 0 0}
+
+.day-prep .prep-done-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.day-prep .prep-done.is-done{color:var(--win);border-color:#3fa66b66}
