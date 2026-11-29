@@ -284,14 +284,12 @@ const PLAN_NOTE = "Mi plan de trading\n";
 const ROUTINE_NOTE = /^Mi rutina · /;
 function planShortcuts(all) {
   const plan = all.find((n) => String(n.text || "").startsWith(PLAN_NOTE));
-  const routine = all.some((n) => ROUTINE_NOTE.test(String(n.text || "")));
-  if (!plan && !routine) return null;
+  if (!plan) return null;
   const btn = (title, line) => el("button", { type: "button", className: "plan-link", onclick: () => go("practica") }, [
     el("strong", { text: title }), el("span", { text: line }),
   ]);
   return el("div", { className: "plan-links" }, [
     plan ? btn("Mi plan de trading", "Abrir y leer completo →") : null,
-    routine ? btn("Mi rutina de hoy", "Ver checklist y reflexión →") : null,
   ]);
 }
 

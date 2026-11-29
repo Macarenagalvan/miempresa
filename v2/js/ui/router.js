@@ -85,7 +85,7 @@ export async function paint(ctx) {
   } else if (parsed.name === "importar") {
     title = "Importar operaciones"; nav = "historial"; nodes = await renderImportar(viewCtx);
   } else if (parsed.name === "practica") {
-    title = "Mi plan y rutina"; nodes = await renderPractice(viewCtx);
+    title = "Mi plan"; nodes = await renderPractice(viewCtx);
   } else if (parsed.name === "nuevo") {
     title = parsed.rest === "trade" && parsed.query.context === "BACKTEST" ? "Nuevo backtest" : "Registrar";
     if (parsed.rest === "trade" && parsed.query.context === "BACKTEST") nav = "backtesting";
