@@ -21,7 +21,7 @@ import {
   archiveOfficeNote,
   listHoyNotes,
 } from "../../domain/office-note.js";
-import { buildCalCard } from "./hoy-cal.js";
+import { buildGcalCard } from "../gcal-card.js";
 import { listHoyShortcuts, addOfficeShortcut } from "../../domain/office-shortcut.js";
 import { confirmDialog, toast } from "../feedback.js";
 import { hoyPulse } from "./hoy-pulse.js";
@@ -448,7 +448,7 @@ export async function renderHoy(ctx, mode = "hoy") {
           el("h2", { className: "hoy-col-title day-label", text: "Mi Día" }),
           await buildTasksCard(ctx),
           await buildNotesCard(ctx),
-          await buildCalCard(ctx),
+          await buildGcalCard(),
           await buildShortcutsCard(ctx),
         ]),
       ]),

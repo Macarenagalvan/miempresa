@@ -144,9 +144,8 @@ async function run() {
   const seeded = await ensureJournalSeed();
   const host = document.createElement("div");
   host.append(...[].concat(await renderHoy(seeded)).filter(Boolean));
-  assert("Hoy muestra calendario", Boolean(host.querySelector(".office-cal .cal-grid")));
-  assert("composer título", host.querySelector(".cal-title-input") && host.querySelector(".cal-title-input").getAttribute("placeholder") === "Qué / título");
-  assert("nav mes", Boolean(host.querySelector(".cal-nav-btn")));
+  // El calendario propio se reemplazó por Google Calendar; los eventos viejos siguen en la base y en el respaldo.
+  assert("Mi escritorio muestra Google Calendar", Boolean(host.querySelector(".gcal-card")));
 
   const failed = results.filter((r) => !r.ok);
   const hostOut = document.getElementById("out");
