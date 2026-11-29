@@ -145,5 +145,5 @@ export async function renderPractice(ctx) {
  const reader=hasPlan?planReadView(planText.value):null;
  const toggle=el('button',{type:'button',className:'ghost',text:'Editar plan',hidden:!hasPlan,onclick:()=>{editBox.hidden=false;toggle.hidden=true;if(reader)reader.hidden=true;planText.focus();}});
  const planSection=el('section',{className:'panel plan-section'},[el('div',{className:'screen-head'},[el('h2',{text:'Mi plan de trading'}),toggle]),reader,editBox]);
- return [rulesSummary(rules),el('section',{className:'panel routine-section'},[el('h2',{text:'Rutina · '+day}),el('div',{className:'routine-grid'},[el('div',{},boxes.map(({text,box})=>el('label',{className:'journal-confirm'},[box,el('span',{text})]))),el('div',{},[field('Reflexión del día',journal),saveRoutine,routineStatus])])]),planSection,rulesPanel(rules),err];
+ return [rulesSummary(rules),planSection,rulesPanel(rules),err];
 }
