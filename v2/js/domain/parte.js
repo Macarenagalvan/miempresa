@@ -5,7 +5,7 @@ export const PARTE_URL = "https://raw.githubusercontent.com/macarenagalvan/miemp
 const str = (v, max = 400) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const url = (v) => { const s = str(v, 600); return /^https:\/\/[^\s"'<>]+$/.test(s) ? s : ""; };
 const list = (v, n) => (Array.isArray(v) ? v.slice(0, n) : []);
-const BIAS = { A_FAVOR: "Viento a favor", EN_CONTRA: "Viento en contra", NEUTRO: "Neutro" };
+const BIAS = { A_FAVOR: "Sesgo alcista", EN_CONTRA: "Sesgo bajista", NEUTRO: "Sesgo neutro" };
 
 /** Valida y limpia el parte. Todo queda como texto; los links solo https. Devuelve null si no sirve. */
 export function normalizeParte(raw) {
@@ -52,4 +52,47 @@ export function personalAlerts(parte, status) {
     if (status?.accounts?.some((a) => a.account.context === "FUNDED" && a.day >= 100)) out.push("La fondeada ya hizo +$100 hoy: con el dato no hace falta arriesgarla.");
   }
   return out;
+}
+
+// ---- Conteo de aciertos ----
+export const SCORES_URL = PARTE_URL.replace("latest.json", "scores.json");
+export const SLOT_LABEL = { asia: "Antes de Asia", am: "Antes de Londres", pm: "Antes de NY" };
+
+export function normalizeScores(raw) {
+  const list = Array.isArray(raw?.scores) ? raw.scores.slice(-400) : [];
+  return list.map((x) => ({
+    date: str(x?.date, 10), slot: ["asia", "am", "pm"].includes(x?.slot) ? x.slot : "",
+    bias: BIAS[x?.bias] ? x.bias : "NEUTRO",
+    start: Date.parse(x?.start), end: Date.parse(x?.end),
+    outcome: ["UP", "DOWN", "FLAT"].includes(x?.outcome) ? x.outcome : "SIN_DATO",
+    movePct: Number.isFinite(Number(x?.movePct)) && x?.movePct !== null ? Number(x.movePct) : null,
+    hit: x?.hit === true ? true : x?.hit === false ? false : null,
+  })).filter((x) => x.slot && Number.isFinite(x.start) && Number.isFinite(x.end));
+}
+
+export async function fetchScores(fetchImpl = fetch) {
+  const res = await fetchImpl(SCORES_URL + "?t=" + Math.floor(Date.now() / 300000), { cache: "no-store" });
+  if (!res.ok) throw new Error("No se pudo leer el conteo");
+  return normalizeScores(await res.json());
+}
+
+/** Aciertos por franja: solo cuentan los partes ya corregidos (con dato del mercado). */
+export function accuracy(scores) {
+  const out = {};
+  for (const slot of ["asia", "am", "pm"]) {
+    const graded = scores.filter((s) => s.slot === slot && s.hit !== null);
+    out[slot] = { n: graded.length, hits: graded.filter((s) => s.hit).length };
+  }
+  return out;
+}
+
+/** Qué sesgo tenía el parte cuando abriste el trade: "FAVOR", "CONTRA", "NEUTRO" o null si no había parte. */
+export function tradeVsBias(trade, scores) {
+  const t = Date.parse(trade.openedAt || "");
+  if (!Number.isFinite(t) || !trade.direction) return null;
+  const s = scores.find((x) => t >= x.start && t < x.end);
+  if (!s) return null;
+  if (s.bias === "NEUTRO") return "NEUTRO";
+  const up = s.bias === "A_FAVOR";
+  return (trade.direction === "LONG") === up ? "FAVOR" : "CONTRA";
 }
