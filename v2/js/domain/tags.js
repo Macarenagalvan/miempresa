@@ -24,6 +24,8 @@ export const TAG_DICTIONARY = Object.freeze([
   t("tpVsLiquidity", "TP respecto de la liquidez", "Gestión", [["BEFORE", "Antes de la liquidez"], ["AT", "En la liquidez"], ["HTF_LINE", "En una línea HTF"]]),
   t("breakEven", "Break even", "Gestión", [["YES", "Sí"], ["NO", "No"]]),
   t("newsNearby", "Noticia cerca", "Filtro", [["YES", "Sí"], ["NO", "No"]]),
+  // Vela enorme de 15m (2–3× lo normal) que rompe el mínimo de 10 velas / máximo de 20 velas: el día suele seguir en esa dirección.
+  t("bigCandle15m", "Vela enorme de 15m", "Filtro", [["FOR", "A favor de mi trade"], ["AGAINST", "En contra de mi trade"], ["NONE", "No hubo"]]),
   Object.freeze({ key: "runAfterTpR", label: "Recorrido después del TP (R)", group: "Gestión", multi: false, type: "number", min: 0, max: 100 }),
 ]);
 
