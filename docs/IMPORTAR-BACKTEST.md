@@ -65,6 +65,7 @@ Todos los campos de `backtest` pueden omitirse o tener `null` si se desconocen. 
 | `tpVsLiquidity` | `BEFORE`, `AT`, `HTF_LINE` |
 | `breakEven` | `YES`, `NO` |
 | `newsNearby` | `YES`, `NO` |
+| `bigCandle15m` | `FOR`, `AGAINST`, `NONE` (vela de 15m de 2–3× lo normal que rompe el mínimo de 10 velas o el máximo de 20 ese día) |
 | `runAfterTpR` | Número de 0 a 100 (R que recorrió el precio después del TP) |
 
 Si falta cualquiera de activo, dirección, ambas fechas, entrada, SL, TP, salida, PnL, estrategia clasificada o resultado, se guarda **BORRADOR**. Un archivo completo también puede guardarse como borrador marcando la opción. Los borradores no computan como operaciones cerradas; se completan y cierran desde el registro existente.
