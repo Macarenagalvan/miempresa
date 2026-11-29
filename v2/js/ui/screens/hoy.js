@@ -22,7 +22,8 @@ import {
   listHoyNotes,
 } from "../../domain/office-note.js";
 import { buildCalCard } from "./hoy-cal.js";
-import { listHoyShortcuts } from "../../domain/office-shortcut.js";
+import { listHoyShortcuts, addOfficeShortcut } from "../../domain/office-shortcut.js";
+import { confirmDialog, toast } from "../feedback.js";
 import { hoyPulse } from "./hoy-pulse.js";
 import { planTodayPanel } from "../plan-status.js";
 import { partePanel } from "../parte-panel.js";
@@ -420,6 +421,7 @@ export async function renderHoy(ctx, mode = "hoy") {
 
   // Mi escritorio: tareas, notas, calendario, ideas y el parte del Nasdaq (pantalla propia).
   if (mode === "escritorio") {
+    if (ctx.route?.query?.accesos) { const raw = ctx.route.query.accesos; setTimeout(() => applyShortcutsLink(raw), 50); }
     return [
       await partePanel(ctx),
       el("div", { className: "hoy-desk" }, [
@@ -494,4 +496,25 @@ async function buildShortcutsCard() {
     chips,
     configure,
   ]), "office-shortcuts");
+}
+
+// Link para cargar accesos rápidos: #/escritorio?accesos=<base64url de [{label,url}]>. Pide confirmación y no duplica.
+async function applyShortcutsLink(raw) {
+  let list;
+  try {
+    const b64 = String(raw).replace(/-/g, "+").replace(/_/g, "/");
+    const json = new TextDecoder().decode(Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0)));
+    list = JSON.parse(json);
+    if (!Array.isArray(list) || !list.length || list.length > 12) throw new Error();
+    list = list.map((x) => ({ label: String(x.label || "").slice(0, 40), url: String(x.url || "") })).filter((x) => x.label && /^https:\/\//.test(x.url));
+  } catch { toast("El link de accesos no es válido.", { tone: "error" }); return; }
+  const have = await listHoyShortcuts();
+  const fresh = list.filter((x) => !have.some((h) => h.url === x.url));
+  const body = list.map((x) => (fresh.includes(x) ? "Nuevo: " : "Ya está: ") + x.label);
+  if (!fresh.length) { await confirmDialog({ title: "Ya están cargados", body, confirmText: "Listo", cancelText: "Cerrar" }); return; }
+  if (!(await confirmDialog({ title: "¿Agregar estos accesos?", body, confirmText: "Sí, agregar" }))) return;
+  for (const x of fresh) await addOfficeShortcut(x);
+  history.replaceState(null, "", "#/escritorio");
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  toast("Accesos agregados.", { tone: "ok", timeout: 2500 });
 }
