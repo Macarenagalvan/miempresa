@@ -310,3 +310,29 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 
 .review-days{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--elev)}
 .review-days p{margin:6px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* Parte del Nasdaq: más aire, menos ruido */
+.parte-v2 .pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.parte-v2 .pv-kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.parte-v2 .pv-title{font-size:22px!important;margin:4px 0 0}
+.parte-v2 .pv-bias{font-size:14px;padding:6px 14px;white-space:nowrap}
+.parte-v2 .pv-lead{font-size:17px;line-height:1.5;margin:16px 0 4px;color:var(--text);font-weight:500}
+.parte-v2 .pv-rest{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 6px}
+.parte-v2 .pv-alerts{list-style:none;margin:14px 0;padding:12px 14px;border-radius:10px;background:#d4a94a12;border:1px solid #d4a94a55}
+.parte-v2 .pv-alerts li{font-size:14px;line-height:1.5;padding-left:18px;position:relative}
+.parte-v2 .pv-alerts li+li{margin-top:6px}
+.parte-v2 .pv-alerts li::before{content:"!";position:absolute;left:0;color:#e2b85c;font-weight:700}
+.parte-v2 .pv-sub{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:20px 0 6px}
+.parte-v2 .pv-times{list-style:none;margin:0;padding:0}
+.parte-v2 .pv-times li{display:flex;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.parte-v2 .pv-times li:last-child{border-bottom:0}
+.parte-v2 .pv-time{min-width:52px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
+.parte-v2 .pv-co{min-width:90px}
+.parte-v2 .pv-what a{color:var(--text);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+.parte-v2 .pv-what a:hover{color:var(--gold,#d4a94a)}
+.parte-v2 li.is-high .pv-time{color:var(--loss)}
+.parte-v2 .pv-tag{margin-left:8px;font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid #d9534f88;color:var(--loss)}
+.parte-v2 .pv-gauges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.parte-v2 .pv-gauge{font-size:13px;padding:6px 10px;border-radius:8px;background:var(--elev);border:1px solid var(--line)}
+.parte-v2 .pv-gauge small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.parte-v2 .pv-more{margin-top:14px}.parte-v2 .pv-more summary{cursor:pointer;color:var(--muted);font-size:13px}

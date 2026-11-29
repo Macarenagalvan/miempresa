@@ -14,7 +14,7 @@ export function normalizeParte(raw) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   return {
     date,
-    slot: raw.slot === "pm" ? "pm" : "am",
+    slot: raw.slot === "pm" || raw.slot === "asia" ? raw.slot : "am",
     createdAt: str(raw.createdAt, 40),
     bias: BIAS[raw.bias] ? raw.bias : "NEUTRO",
     biasLabel: BIAS[raw.bias] || BIAS.NEUTRO,
@@ -42,7 +42,9 @@ export async function fetchParte(fetchImpl = fetch) {
 export function personalAlerts(parte, status) {
   const out = [];
   const high = parte.events.filter((e) => e.impact === "high");
-  if (status?.closed) out.push("Día cerrado según tu plan: hoy el parte es solo para mirar.");
+  const stop = (c) => c.state === "stop";
+  const allOff = status?.closed && ((status.checks || []).some(stop) || !(status.accounts || []).length || status.accounts.every((a) => (a.checks || []).some(stop)));
+  if (allOff) out.push("Día cerrado según tu plan: hoy el parte es solo para mirar.");
   if (high.length) {
     const when = high.map((e) => (e.time ? e.time + " " : "") + e.title).join(" · ");
     out.push(`Dato fuerte: ${when}. Esperá la reacción, no operes el dato.`);

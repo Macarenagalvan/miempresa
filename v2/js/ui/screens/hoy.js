@@ -423,6 +423,7 @@ export async function renderHoy(ctx, mode = "hoy") {
   // Mi escritorio: tareas, notas, calendario, ideas y el parte del Nasdaq (pantalla propia).
   if (mode === "escritorio") {
     return [
+      await partePanel(ctx),
       el("div", { className: "hoy-desk" }, [
         el("section", { className: "panel identity-band hoy-ident" }, [
           el("p", { className: "kicker", text: "Trading Office" }),
@@ -450,7 +451,6 @@ export async function renderHoy(ctx, mode = "hoy") {
           await buildShortcutsCard(ctx),
         ]),
       ]),
-      await partePanel(ctx),
     ];
   }
 

@@ -17,8 +17,8 @@ export async function run() {
   check(personalAlerts({ ...p, events: [] }, { closed: true, accounts: [] }).length === 1, "día cerrado sin datos");
   const node = parteNode(p, status, "2026-11-19");
   check(!node.querySelector("img") && node.textContent.includes("CPI <img"), "el parte se muestra como texto");
-  check(node.textContent.includes("antes de Londres") && node.textContent.includes("(sin confirmar)"), "encabezado y sin confirmar");
-  check(parteNode(p, null, "2026-11-20").textContent.includes("del 19/11/2026"), "parte viejo marcado");
+  check(node.textContent.includes("Antes de Londres") && node.textContent.includes("(sin confirmar)"), "encabezado y sin confirmar");
+  check(parteNode(p, null, "2026-11-20").textContent.includes("19/11/2026"), "parte viejo marcado");
   const fake = async () => ({ ok: true, json: async () => raw });
   check((await fetchParte(fake)).bias === "EN_CONTRA", "lee el parte");
   document.getElementById("out").textContent += `\nRGM parte: ${n} tests OK\n`;
