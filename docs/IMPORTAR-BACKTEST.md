@@ -60,7 +60,7 @@ Todos los campos de `backtest` pueden omitirse o tener `null` si se desconocen. 
 | `rsi15` | `FOR` (venta con RSI 15m < 40 o compra con > 60), `NEUTRAL` (entre 40 y 60), `AGAINST`, `NOT_VISIBLE` |
 | `po3Phase` | `ACCUMULATION`, `MANIPULATION`, `DISTRIBUTION` |
 | `sweep` (múltiple) | `ASIA_H`, `ASIA_L`, `LONDON_H`, `LONDON_L`, `NY_H`, `NY_L`, `TF_LINE`, `EQUAL_HL`, `NONE` |
-| `trigger` | `CHOCH_FVG`, `CHOCH_BREAK`, `PULLBACK` |
+| `trigger` | `CHOCH_FVG`, `CHOCH_BREAK`, `PULLBACK`, `IFVG` (rotura con cuerpo, en la 4.ª–6.ª vela, después de tomar liquidez dentro de un FVG) |
 | `execTf` | `M1`, `M2`, `M3`, `M5` |
 | `tpVsLiquidity` | `BEFORE`, `AT`, `HTF_LINE` |
 | `breakEven` | `YES`, `NO` |
