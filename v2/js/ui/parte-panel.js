@@ -1,6 +1,6 @@
 // Panel "Parte del día" en Hoy. Todo se pinta como texto (textContent); nada del parte se ejecuta.
 import { el } from "./render.js";
-import { fetchParte, personalAlerts } from "../domain/parte.js";
+import { fetchParte, fetchScores, accuracy, personalAlerts } from "../domain/parte.js";
 import { loadDayStatus, ymd } from "../domain/plan-rules.js";
 
 const ext = (text, href) => (href ? el("a", { href, target: "_blank", rel: "noopener noreferrer", text }) : el("span", { text }));
@@ -20,7 +20,7 @@ function splitLead(text) {
   return m ? [m[1], m[2]] : [text || "", ""];
 }
 
-export function parteNode(p, status, today = ymd(new Date())) {
+export function parteNode(p, status, today = ymd(new Date()), scores = null) {
   const fresh = isFresh(p, today);
   const title = fresh ? SLOT[p.slot] || "Parte" : `Último parte · ${p.date.split("-").reverse().join("/")}`;
   const box = el("section", { className: "panel parte parte-v2", "aria-label": "Parte del Nasdaq" });
@@ -29,6 +29,10 @@ export function parteNode(p, status, today = ymd(new Date())) {
     el("span", { className: "parte-bias pv-bias is-" + p.bias.toLowerCase(), text: p.biasLabel }),
   ]));
   if (!fresh) box.append(el("p", { className: "meta", text: `Todavía no hay parte nuevo. Este es el último (${(SLOT[p.slot] || "parte").toLowerCase()}).` }));
+  if (scores) {
+    const a = accuracy(scores)[p.slot];
+    box.append(el("p", { className: "pv-score", text: a && a.n ? `Este parte acertó ${a.hits} de ${a.n} veces (${Math.round((a.hits / a.n) * 100)}%)` : "Acierto de este parte: todavía sin datos (se empieza a medir esta semana)" }));
+  }
   const [lead, rest] = splitLead(p.biasNote);
   if (lead) box.append(el("p", { className: "pv-lead", text: lead }));
   if (rest) box.append(el("p", { className: "pv-rest", text: rest }));
@@ -56,8 +60,8 @@ export function parteNode(p, status, today = ymd(new Date())) {
 export async function partePanel(ctx) {
   const holder = el("div", { className: "parte-holder" });
   // No bloquea Hoy: carga en segundo plano y aparece cuando llega.
-  Promise.all([fetchParte(), loadDayStatus(ctx.stage.id).catch(() => null)])
-    .then(([p, status]) => { if (p) holder.replaceChildren(parteNode(p, status)); })
+  Promise.all([fetchParte(), loadDayStatus(ctx.stage.id).catch(() => null), fetchScores().catch(() => null)])
+    .then(([p, status, scores]) => { if (p) holder.replaceChildren(parteNode(p, status, ymd(new Date()), scores)); })
     .catch(() => {});
   return holder;
 }

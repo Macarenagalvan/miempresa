@@ -5,6 +5,7 @@ import { resultCharts, label } from "../journal-insights.js";
 import { getAllPrep } from "../../domain/day-prep.js";
 import { getAllMid } from "../../domain/day-mid.js";
 import { getAllClose } from "../../domain/day-close.js";
+import { fetchScores, accuracy, SLOT_LABEL } from "../../domain/parte.js";
 import { el } from "../render.js";
 import { listTrades } from "../../storage/repos/trades.js";
 import { listSignals } from "../../storage/repos/signals.js";
@@ -145,6 +146,17 @@ export async function renderNumeros(ctx) {
     }));
   }
   [uni, accountSel, ctxSel, asset, strategy, variant, direction, session, from, to].forEach((n) => n.addEventListener("change", apply));
+  const partScores = await fetchScores().catch(() => null);
+  const acc = partScores ? accuracy(partScores) : null;
+  const parteBox = acc ? el("section", { className: "panel parte-acc" }, [
+    el("h2", { text: "¿Acierta el parte del Nasdaq?" }),
+    el("div", { className: "pa-grid" }, ["asia", "am", "pm"].map((k) => el("div", { className: "pa-cell" }, [
+      el("span", { className: "meta", text: SLOT_LABEL[k] }),
+      el("strong", { text: acc[k].n ? Math.round((acc[k].hits / acc[k].n) * 100) + "%" : "—" }),
+      el("small", { text: acc[k].n ? `${acc[k].hits} de ${acc[k].n}` : "sin datos todavía" }),
+    ]))),
+    el("p", { className: "meta", text: "Cada parte se corrige solo con lo que hizo el NQ después: sube más de 0,25% = alcista, baja más de 0,25% = bajista, si no, neutro. Con 20 o más partes el número ya dice algo." }),
+  ]) : null;
   return [
     el("section", { className: "panel" }, [
       el("p", { className: "kicker", text: universe === "BACKTEST" ? "Pruebas históricas" : "Tus operaciones ejecutadas" }),
@@ -170,7 +182,8 @@ export async function renderNumeros(ctx) {
         metric("Máx. ganadas seguidas", stats.maxConsecWins),
         metric("Máx. perdidas seguidas", stats.maxConsecLosses),
       ]),
-      !mixed ? resultCharts(allTrades, filters, currency, await getAllPrep(), await getAllMid(), await getAllClose()) : null,
+      !mixed ? resultCharts(allTrades, filters, currency, await getAllPrep(), await getAllMid(), await getAllClose(), partScores) : null,
+      parteBox,
       el("p", { className: "hint", text: "R mide el resultado respecto del riesgo inicial. Si falta ese dato, se muestra —; no impide calcular el saldo ni el resultado neto." }),
     ]),
   ];
