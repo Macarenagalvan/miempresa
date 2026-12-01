@@ -397,3 +397,19 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .desk-col>.panel{margin:0}
 @media(max-width:1000px){.desk-top,.desk-bottom{grid-template-columns:1fr}}
 .desk-bottom>.desk-col,.desk-bottom .hoy-day,.desk-col>.panel{grid-area:auto!important}
+
+/* Importar backtest: botón arriba, resumen en una línea, miniaturas chicas. */
+.bt-import-bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding: 10px 0; background: var(--panel);
+}
+.bt-import-bar h3 { margin: 0; flex: 1 1 auto; }
+.bt-import-bar button { min-height: 40px; }
+.bt-import-card { border-top: 1px solid var(--line); padding: 10px 0; }
+.bt-import-summary { margin: 0; font-weight: 600; }
+.bt-import-card .meta { margin: 2px 0 6px; }
+.bt-import-thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.bt-import-thumbs .thumb { height: 56px; width: auto; max-width: 110px; object-fit: cover; border-radius: 4px; }
+.bt-import-detail summary { cursor: pointer; margin-top: 6px; }
+.bt-import-state:empty { display: none; }
