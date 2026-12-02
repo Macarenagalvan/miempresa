@@ -1,1 +1,103 @@
-{"date": "2026-12-02", "slot": "pm", "createdAt": "2026-12-02T13:52:33Z", "bias": "EN_CONTRA", "biasNote": "El NQ recorta pero sigue en rojo (~−0,5% a las 14:01) con el 10Y arriba del 5%. ADP salió en línea (76 mil vs. 75 mil esp.), sin sorpresa que cambie la suba de la Fed descontada para el 9/12. Chips pesan (Marvell −8%, Nvidia −2% en premarket). Después del cierre, Salesforce y Snowflake. Día normal en EE. UU. Contexto, no señal.", "events": [{"time": "14:15", "title": "ADP nov: 76 mil vs. 75 mil esp.; oct revisado a 67 mil", "impact": "medium", "confirmed": true, "url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November"}, {"time": "15:30", "title": "Apertura de Nueva York", "impact": "medium", "confirmed": true, "url": "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"}, {"time": "16:30", "title": "Inventarios de crudo EIA", "impact": "medium", "confirmed": false, "url": "https://www.icmarkets.com.au/blog/u-s-futures-steady-as-ai-stocks-drive-market-gains-2nd-december-2026-ic-markets/"}, {"time": "—", "title": "Fed en blackout; NFP vie 4/12 14:30, FOMC 8-9/12", "impact": "medium", "confirmed": true, "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"}], "earnings": [{"company": "Salesforce (CRM) y Snowflake (SNOW)", "when": "hoy después del cierre (~22:05)", "note": "Software/IA; termómetro de demanda de IA.", "url": "https://www.moomoo.com/community/feed/the-capital-breakdown-wednesday-december-2-2026-117716352630789"}, {"company": "Marvell (MRVL)", "when": "anoche", "note": "~−8% en premarket por guía floja; arrastra chips.", "url": "https://www.moomoo.com/community/feed/the-capital-breakdown-wednesday-december-2-2026-117716352630789"}], "overnight": ["NQ ~−0,5% a las 14:01 (Italia), recortando desde ~−1% de la mañana.", "Dow futuros en verde: rotación fuera de tech.", "Nvidia ~−2% premarket; GitLab ~+29%, MongoDB ~−12%.", "Brent ~96 USD, sigue firme por tensión en Ormuz."], "gauges": [{"name": "US10Y", "value": "~5,05%", "note": "sobre 5%, presiona"}, {"name": "DXY", "value": "~104,7", "note": "firme"}, {"name": "VIX", "value": "~19,7", "note": "subiendo, moderado"}], "alerts": ["10Y sobre 5%: tech sensible a tasas.", "Jue 3/12 Huang declara en el Senado; vie NFP."], "sources": [{"title": "ADP - Reporte de empleo nov 2026", "url": "https://mediacenter.adp.com/2026-12-02-ADP-National-Employment-Report-Private-Sector-Employment-Increased-by-76,000-Jobs-in-November"}, {"title": "StockAnalysis - ADP nov vs. estimado", "url": "https://stockanalysis.com/news/adp-private-payrolls-november-2026/"}, {"title": "JournalArta - Futuros antes de la apertura", "url": "https://journalarta.com/en/2026/12/02/stock-market-today-dow-futures-rise-as-nasdaq-contracts-fall/"}, {"title": "Moomoo - Capital Breakdown 2/12", "url": "https://www.moomoo.com/community/feed/the-capital-breakdown-wednesday-december-2-2026-117716352630789"}, {"title": "NY Fed - Calendario dic 2026", "url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"}]}
+{
+ "date": "2026-12-02",
+ "slot": "asia",
+ "createdAt": "2026-12-02T22:43:09Z",
+ "bias": "EN_CONTRA",
+ "biasNote": "Tech sigue pesada: Salesforce −10% after hours y 10Y en 5,08%. Nasdaq cerró −0,45% con rotación a defensivas; Nvidia −3% por la lupa sobre exportaciones a China y Huang declara mañana en el Senado. Fed: ~90% de suba de 25 pb el 9/12. Mañana día normal en EE. UU. Contexto, no señal.",
+ "events": [
+  {
+   "time": "02:45",
+   "title": "China PMI servicios RatingDog nov",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/0b6944414ea4486ab332689585cd77b6"
+  },
+  {
+   "time": "14:30",
+   "title": "mañana Pedidos de desempleo (esp. ~195 mil)",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://www.financecalendar.com/events/month/2026-12/"
+  },
+  {
+   "time": "16:00",
+   "title": "mañana ISM servicios nov (esp. ~54,6)",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://www.financecalendar.com/events/month/2026-12/"
+  },
+  {
+   "time": "—",
+   "title": "mañana Huang (Nvidia) en audiencia pública del Senado",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://vistapglobal.com/dow-hits-51257-as-healthcare-and-defensives-lead-tech-slips-on-nvidia-scrutiny-and-salesforce-sinks-after-the-bell-wednesday-december-2-2026-ant-crm-eprx-evr-googl-ibb-ko-lly-modd/"
+  },
+  {
+   "time": "—",
+   "title": "NFP vie 4/12 14:30; FOMC mié 9/12 20:00",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://www.financecalendar.com/events/month/2026-12/"
+  }
+ ],
+ "earnings": [
+  {
+   "company": "Salesforce (CRM)",
+   "when": "hoy después del cierre",
+   "note": "Bate EPS (4,14 vs 3,44) pero guía Q4 floja: ~−10% after hours.",
+   "url": "https://vistapglobal.com/dow-hits-51257-as-healthcare-and-defensives-lead-tech-slips-on-nvidia-scrutiny-and-salesforce-sinks-after-the-bell-wednesday-december-2-2026-ant-crm-eprx-evr-googl-ibb-ko-lly-modd/"
+  },
+  {
+   "company": "Snowflake (SNOW)",
+   "when": "hoy después del cierre",
+   "note": "Reportó; reacción after hours sin confirmar.",
+   "url": "https://journalarta.com/en/2026/12/03/stock-market-today-dow-rises-as-nasdaq-falls-at-the-close/"
+  }
+ ],
+ "overnight": [
+  "Nasdaq −0,45% (24.689), S&P −0,04%, Dow +0,63% (51.257): rotación de tech a salud/defensivas.",
+  "Nvidia −3% por escrutinio de chips desviados a China; MongoDB −17,6%.",
+  "ADP 76 mil vs 75 mil esp.; mercado descuenta ~90% suba de la Fed el 9/12.",
+  "Oro +1,6% y WTI +1,2% (tensión en Ormuz); yen ~160,7."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "5,08%",
+   "note": "sobre 5%, presiona"
+  },
+  {
+   "name": "DXY",
+   "value": "~104,8",
+   "note": "cerca de máximos"
+  },
+  {
+   "name": "VIX",
+   "value": "18,4",
+   "note": "bajó, moderado"
+  }
+ ],
+ "alerts": [
+  "10Y sobre 5%: tech sensible a tasas.",
+  "Software/IA golpeado post-resultados: ojo gaps en apertura asiática."
+ ],
+ "sources": [
+  {
+   "title": "Vista Partners - Cierre 2/12/2026",
+   "url": "https://vistapglobal.com/dow-hits-51257-as-healthcare-and-defensives-lead-tech-slips-on-nvidia-scrutiny-and-salesforce-sinks-after-the-bell-wednesday-december-2-2026-ant-crm-eprx-evr-googl-ibb-ko-lly-modd/"
+  },
+  {
+   "title": "JournalArta - Cierre Wall Street 2/12",
+   "url": "https://journalarta.com/en/2026/12/03/stock-market-today-dow-rises-as-nasdaq-falls-at-the-close/"
+  },
+  {
+   "title": "Finance Calendar - Diciembre 2026",
+   "url": "https://www.financecalendar.com/events/month/2026-12/"
+  },
+  {
+   "title": "Motley Fool - Mercado 2/12",
+   "url": "https://fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-dow-surges-while-nasdaq-slides-as-investors-flee-tech-stocks"
+  }
+ ]
+}
