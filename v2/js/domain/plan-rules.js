@@ -5,6 +5,7 @@ import { listStageTrades } from "./trade.js";
 import { listStageAccounts } from "./account.js";
 import { isTestRecord } from "./test-record.js";
 import { listChallengePayouts } from "./payout.js";
+import { realizedR } from "./stats.js";
 
 export const SIGNALS = [
   ["MOVED_SL", "Moví el stop"],
@@ -128,6 +129,14 @@ export function evaluateDay({ trades, accounts, rules, signals = [], now = new D
   for (const acc of accounts) {
     const sum = (list) => list.filter((t) => t.accountId === acc.id).map(pnlOf).filter((v) => v != null).reduce((s, v) => s + v, 0);
     const day = sum(dayTrades), week = sum(weekTrades);
+    // Semana en R: suma de la R de cada trade cerrado que tiene stop; cuenta cuántos no la tienen.
+    const weekOwn = weekTrades.filter((t) => t.accountId === acc.id);
+    const rs = weekOwn.map(realizedR).filter((v) => v != null && Number.isFinite(Number(v))).map(Number);
+    const weekR = rs.length ? rs.reduce((s2, v) => s2 + v, 0) : null;
+    const weekNoR = weekOwn.length - rs.length;
+    const base = Number(acc.initialAmount) > 0 ? Number(acc.initialAmount) : null;
+    const weekPct = base ? (week / base) * 100 : null;
+    let weekStopPct = null, weekCapPct = null;
     const rows = [];
     let risk = null, riskNote = "";
     if (isProp(acc)) {
@@ -144,17 +153,18 @@ export function evaluateDay({ trades, accounts, rules, signals = [], now = new D
       const funded = acc.context === "FUNDED";
       const wStop = funded && rules.funded.weeklyStop != null ? rules.funded.weeklyStop : p.weeklyStop;
       const wCap = funded && rules.funded.weeklyCap != null ? rules.funded.weeklyCap : p.weeklyCap;
+      if (base) { weekStopPct = wStop != null ? (wStop / base) * 100 : null; weekCapPct = wCap != null ? (wCap / base) * 100 : null; }
       if (wStop != null) rows.push({ label: "Stop semanal", value: week, limit: -wStop, state: week <= -wStop ? "stop" : week <= -wStop * 0.5 ? "warn" : "ok", why: `${acc.name}: stop semanal (−$${wStop}). El resto de la semana, solo backtest.` });
       if (wCap != null) rows.push({ label: "Techo semanal", value: week, limit: wCap, state: week >= wCap ? "stop" : week >= wCap * 0.8 ? "warn" : "ok", why: `${acc.name}: llegaste al techo semanal (+$${wCap}). El resto de la semana, solo backtest.` });
     } else if (isOwn(acc)) {
       risk = rules.own.risk;
       if (rules.own.dailyStop != null) rows.push({ label: "Stop diario", value: day, limit: -rules.own.dailyStop, state: day <= -rules.own.dailyStop ? "stop" : day <= -rules.own.dailyStop * 0.5 ? "warn" : "ok", why: `${acc.name}: tocaste el stop diario (−$${rules.own.dailyStop}).` });
-      const base = Number(acc.initialAmount) || 0;
+      weekStopPct = rules.own.weeklyStopPct; weekCapPct = rules.own.weeklyCapPct;
       const money2 = (v) => "$" + v.toFixed(2).replace(/\.00$/, "");
-      if (base > 0 && rules.own.weeklyStopPct != null) { const lim = base * rules.own.weeklyStopPct / 100; rows.push({ label: "Stop semanal", value: week, limit: -lim, state: week <= -lim ? "stop" : week <= -lim * 0.5 ? "warn" : "ok", why: `${acc.name}: stop semanal (−${rules.own.weeklyStopPct}% ≈ −${money2(lim)}). El resto de la semana, solo backtest.` }); }
-      if (base > 0 && rules.own.weeklyCapPct != null) { const lim = base * rules.own.weeklyCapPct / 100; rows.push({ label: "Techo semanal", value: week, limit: lim, state: week >= lim ? "stop" : week >= lim * 0.8 ? "warn" : "ok", why: `${acc.name}: techo semanal (+${rules.own.weeklyCapPct}% ≈ +${money2(lim)}). El resto de la semana, solo backtest.` }); }
+      if (base && rules.own.weeklyStopPct != null) { const lim = base * rules.own.weeklyStopPct / 100; rows.push({ label: "Stop semanal", value: week, limit: -lim, state: week <= -lim ? "stop" : week <= -lim * 0.5 ? "warn" : "ok", why: `${acc.name}: stop semanal (−${rules.own.weeklyStopPct}% ≈ −${money2(lim)}). El resto de la semana, solo backtest.` }); }
+      if (base && rules.own.weeklyCapPct != null) { const lim = base * rules.own.weeklyCapPct / 100; rows.push({ label: "Techo semanal", value: week, limit: lim, state: week >= lim ? "stop" : week >= lim * 0.8 ? "warn" : "ok", why: `${acc.name}: techo semanal (+${rules.own.weeklyCapPct}% ≈ +${money2(lim)}). El resto de la semana, solo backtest.` }); }
     } else continue;
-    accRows.push({ account: acc, day, week, risk, riskNote, checks: rows });
+    accRows.push({ account: acc, day, week, weekPct, weekR, weekNoR, weekStopPct, weekCapPct, risk, riskNote, checks: rows });
   }
   const stops = [...checks, ...accRows.flatMap((a) => a.checks)].filter((c) => c.state === "stop").map((c) => c.why);
   return { today, ideas, losses, checks, accounts: accRows, stops, closed: stops.length > 0 };
