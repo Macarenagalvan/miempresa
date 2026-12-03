@@ -1,103 +1,109 @@
 {
- "date": "2026-12-02",
- "slot": "asia",
- "createdAt": "2026-12-02T22:43:09Z",
- "bias": "EN_CONTRA",
- "biasNote": "Tech sigue pesada: Salesforce −10% after hours y 10Y en 5,08%. Nasdaq cerró −0,45% con rotación a defensivas; Nvidia −3% por la lupa sobre exportaciones a China y Huang declara mañana en el Senado. Fed: ~90% de suba de 25 pb el 9/12. Mañana día normal en EE. UU. Contexto, no señal.",
+ "date": "2026-12-03",
+ "slot": "am",
+ "createdAt": "2026-12-03T06:55:00Z",
+ "bias": "NEUTRO",
+ "biasNote": "Rebote nocturno en futuros pero el fondo sigue pesado. NQ +0,6% en Asia con Snowflake +7,6%, aunque Salesforce −11% y el 10Y arriba de 5%. Hoy declara Huang en el Senado y mañana NFP; Fed en silencio con ~92% de suba el 9/12. Contexto, no señal.",
  "events": [
   {
-   "time": "02:45",
-   "title": "China PMI servicios RatingDog nov",
-   "impact": "medium",
-   "confirmed": false,
-   "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/0b6944414ea4486ab332689585cd77b6"
-  },
-  {
    "time": "14:30",
-   "title": "mañana Pedidos de desempleo (esp. ~195 mil)",
+   "title": "Pedidos iniciales de desempleo",
    "impact": "medium",
    "confirmed": true,
-   "url": "https://www.financecalendar.com/events/month/2026-12/"
+   "url": "https://www.icmarkets.com.au/blog/dow-extends-winning-streak-as-u-s-futures-retreat-3rd-december-2026-ic-markets/"
   },
   {
    "time": "16:00",
-   "title": "mañana ISM servicios nov (esp. ~54,6)",
+   "title": "ISM servicios nov",
    "impact": "medium",
    "confirmed": true,
-   "url": "https://www.financecalendar.com/events/month/2026-12/"
+   "url": "https://www.icmarkets.com.au/blog/dow-extends-winning-streak-as-u-s-futures-retreat-3rd-december-2026-ic-markets/"
   },
   {
    "time": "—",
-   "title": "mañana Huang (Nvidia) en audiencia pública del Senado",
+   "title": "Huang (Nvidia) en el Comité Bancario del Senado: control de exportaciones de IA",
    "impact": "medium",
    "confirmed": false,
-   "url": "https://vistapglobal.com/dow-hits-51257-as-healthcare-and-defensives-lead-tech-slips-on-nvidia-scrutiny-and-salesforce-sinks-after-the-bell-wednesday-december-2-2026-ant-crm-eprx-evr-googl-ibb-ko-lly-modd/"
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-climb-ai-rebound-112320824.html"
   },
   {
    "time": "—",
-   "title": "NFP vie 4/12 14:30; FOMC mié 9/12 20:00",
+   "title": "Fed en período de silencio pre-FOMC (sin discursos)",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-climb-ai-rebound-112320824.html"
+  },
+  {
+   "time": "—",
+   "title": "Mañana NFP 14:30 (esp. +92 mil, desempleo 4,1%); FOMC mié 9/12",
    "impact": "high",
    "confirmed": true,
-   "url": "https://www.financecalendar.com/events/month/2026-12/"
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
   }
  ],
  "earnings": [
   {
    "company": "Salesforce (CRM)",
-   "when": "hoy después del cierre",
-   "note": "Bate EPS (4,14 vs 3,44) pero guía Q4 floja: ~−10% after hours.",
-   "url": "https://vistapglobal.com/dow-hits-51257-as-healthcare-and-defensives-lead-tech-slips-on-nvidia-scrutiny-and-salesforce-sinks-after-the-bell-wednesday-december-2-2026-ant-crm-eprx-evr-googl-ibb-ko-lly-modd/"
+   "when": "anoche",
+   "note": "~−11%: guía de ingresos Q4 floja.",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
   },
   {
    "company": "Snowflake (SNOW)",
-   "when": "hoy después del cierre",
-   "note": "Reportó; reacción after hours sin confirmar.",
-   "url": "https://journalarta.com/en/2026/12/03/stock-market-today-dow-rises-as-nasdaq-falls-at-the-close/"
+   "when": "anoche",
+   "note": "~+7,6%: bate ingresos de producto.",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  },
+  {
+   "company": "Veeva (VEEV)",
+   "when": "hoy",
+   "note": "Reporta; peso chico en el NQ.",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
   }
  ],
  "overnight": [
-  "Nasdaq −0,45% (24.689), S&P −0,04%, Dow +0,63% (51.257): rotación de tech a salud/defensivas.",
-  "Nvidia −3% por escrutinio de chips desviados a China; MongoDB −17,6%.",
-  "ADP 76 mil vs 75 mil esp.; mercado descuenta ~90% suba de la Fed el 9/12.",
-  "Oro +1,6% y WTI +1,2% (tensión en Ormuz); yen ~160,7."
+  "Nasdaq 100 cerró −0,6% (27.368); semis −2,6%, Nvidia −3%.",
+  "Futuros NQ pasaron de −0,4% a ~+0,6% en la sesión asiática.",
+  "Asia mixta: Nikkei +1,8%, KOSPI +3,5%, Hang Seng −1,1%.",
+  "Yen ~160,9 (riesgo de intervención); Katayama y Bessent se reúnen hoy."
  ],
  "gauges": [
   {
    "name": "US10Y",
-   "value": "5,08%",
+   "value": "~5,05–5,08%",
    "note": "sobre 5%, presiona"
   },
   {
    "name": "DXY",
    "value": "~104,8",
-   "note": "cerca de máximos"
+   "note": "máximos desde abr-25"
   },
   {
    "name": "VIX",
-   "value": "18,4",
-   "note": "bajó, moderado"
+   "value": "~18",
+   "note": "moderado (cierre mié)"
   }
  ],
  "alerts": [
-  "10Y sobre 5%: tech sensible a tasas.",
-  "Software/IA golpeado post-resultados: ojo gaps en apertura asiática."
+  "Viernes: NFP a las 14:30.",
+  "10Y sobre 5%: tech sensible a tasas."
  ],
  "sources": [
   {
-   "title": "Vista Partners - Cierre 2/12/2026",
-   "url": "https://vistapglobal.com/dow-hits-51257-as-healthcare-and-defensives-lead-tech-slips-on-nvidia-scrutiny-and-salesforce-sinks-after-the-bell-wednesday-december-2-2026-ant-crm-eprx-evr-googl-ibb-ko-lly-modd/"
+   "title": "Saxo - Asia Market Quick Take 3/12/2026",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
   },
   {
-   "title": "JournalArta - Cierre Wall Street 2/12",
-   "url": "https://journalarta.com/en/2026/12/03/stock-market-today-dow-rises-as-nasdaq-falls-at-the-close/"
+   "title": "IC Markets - Dow extiende racha, futuros retroceden",
+   "url": "https://www.icmarkets.com.au/blog/dow-extends-winning-streak-as-u-s-futures-retreat-3rd-december-2026-ic-markets/"
   },
   {
-   "title": "Finance Calendar - Diciembre 2026",
-   "url": "https://www.financecalendar.com/events/month/2026-12/"
+   "title": "investingLive - Cierre sesión Asia-Pacífico",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-session-wrap-yen-intervention-risks-mount-as-markets-turn-to-us-jobs-data/"
   },
   {
-   "title": "Motley Fool - Mercado 2/12",
-   "url": "https://fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-dow-surges-while-nasdaq-slides-as-investors-flee-tech-stocks"
+   "title": "Barchart/Yahoo - Semana: datos y testimonio de Huang",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-climb-ai-rebound-112320824.html"
   }
  ]
 }

@@ -1,0 +1,109 @@
+{
+ "date": "2026-12-03",
+ "slot": "am",
+ "createdAt": "2026-12-03T06:55:00Z",
+ "bias": "NEUTRO",
+ "biasNote": "Rebote nocturno en futuros pero el fondo sigue pesado. NQ +0,6% en Asia con Snowflake +7,6%, aunque Salesforce −11% y el 10Y arriba de 5%. Hoy declara Huang en el Senado y mañana NFP; Fed en silencio con ~92% de suba el 9/12. Contexto, no señal.",
+ "events": [
+  {
+   "time": "14:30",
+   "title": "Pedidos iniciales de desempleo",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://www.icmarkets.com.au/blog/dow-extends-winning-streak-as-u-s-futures-retreat-3rd-december-2026-ic-markets/"
+  },
+  {
+   "time": "16:00",
+   "title": "ISM servicios nov",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://www.icmarkets.com.au/blog/dow-extends-winning-streak-as-u-s-futures-retreat-3rd-december-2026-ic-markets/"
+  },
+  {
+   "time": "—",
+   "title": "Huang (Nvidia) en el Comité Bancario del Senado: control de exportaciones de IA",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-climb-ai-rebound-112320824.html"
+  },
+  {
+   "time": "—",
+   "title": "Fed en período de silencio pre-FOMC (sin discursos)",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-climb-ai-rebound-112320824.html"
+  },
+  {
+   "time": "—",
+   "title": "Mañana NFP 14:30 (esp. +92 mil, desempleo 4,1%); FOMC mié 9/12",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  }
+ ],
+ "earnings": [
+  {
+   "company": "Salesforce (CRM)",
+   "when": "anoche",
+   "note": "~−11%: guía de ingresos Q4 floja.",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  },
+  {
+   "company": "Snowflake (SNOW)",
+   "when": "anoche",
+   "note": "~+7,6%: bate ingresos de producto.",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  },
+  {
+   "company": "Veeva (VEEV)",
+   "when": "hoy",
+   "note": "Reporta; peso chico en el NQ.",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  }
+ ],
+ "overnight": [
+  "Nasdaq 100 cerró −0,6% (27.368); semis −2,6%, Nvidia −3%.",
+  "Futuros NQ pasaron de −0,4% a ~+0,6% en la sesión asiática.",
+  "Asia mixta: Nikkei +1,8%, KOSPI +3,5%, Hang Seng −1,1%.",
+  "Yen ~160,9 (riesgo de intervención); Katayama y Bessent se reúnen hoy."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "~5,05–5,08%",
+   "note": "sobre 5%, presiona"
+  },
+  {
+   "name": "DXY",
+   "value": "~104,8",
+   "note": "máximos desde abr-25"
+  },
+  {
+   "name": "VIX",
+   "value": "~18",
+   "note": "moderado (cierre mié)"
+  }
+ ],
+ "alerts": [
+  "Viernes: NFP a las 14:30.",
+  "10Y sobre 5%: tech sensible a tasas."
+ ],
+ "sources": [
+  {
+   "title": "Saxo - Asia Market Quick Take 3/12/2026",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  },
+  {
+   "title": "IC Markets - Dow extiende racha, futuros retroceden",
+   "url": "https://www.icmarkets.com.au/blog/dow-extends-winning-streak-as-u-s-futures-retreat-3rd-december-2026-ic-markets/"
+  },
+  {
+   "title": "investingLive - Cierre sesión Asia-Pacífico",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-session-wrap-yen-intervention-risks-mount-as-markets-turn-to-us-jobs-data/"
+  },
+  {
+   "title": "Barchart/Yahoo - Semana: datos y testimonio de Huang",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-futures-climb-ai-rebound-112320824.html"
+  }
+ ]
+}
