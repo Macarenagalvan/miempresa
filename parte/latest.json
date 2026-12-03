@@ -1,58 +1,38 @@
 {
  "date": "2026-12-03",
- "slot": "pm",
- "createdAt": "2026-12-03T13:47:47Z",
- "bias": "EN_CONTRA",
- "biasNote": "Se dio vuelta el rebote: NQ ~−1,4% antes de la apertura. Miedo a que la IA rompa la criptografía, bitcoin −14% (~51 mil, mínimo desde ago-24), VIX a ~21,6 y 10Y en 5,08%. Pedidos de desempleo fuertes (181 mil) sostienen la suba de la Fed del 9/12. Huang declara a las 16:00. Contexto, no señal.",
+ "slot": "asia",
+ "createdAt": "2026-12-03T22:42:05Z",
+ "bias": "NEUTRO",
+ "biasNote": "Todo depende del NFP de mañana a las 14:30. El Nasdaq dio vuelta el −1,4% del premarket y cerró +0,34% (QQQ +0,9%), pero el 10Y sigue arriba del 5%, el dólar sube 6 días seguidos y el mercado descuenta suba de la Fed el 9/12. Asia sin datos fuertes. Mañana no es feriado en EE. UU. Contexto, no señal.",
  "events": [
   {
    "time": "14:30",
-   "title": "Pedidos de desempleo: 181 mil vs 195 mil esp. (mínimo del año)",
-   "impact": "medium",
+   "title": "mañana NFP noviembre (esp. ~80 mil; desempleo 4,1%; prev. 165 mil)",
+   "impact": "high",
    "confirmed": true,
-   "url": "https://tradingeconomics.com/united-states/jobless-claims"
-  },
-  {
-   "time": "16:00",
-   "title": "ISM servicios nov (esp. 54,7; prev. 54,5)",
-   "impact": "medium",
-   "confirmed": true,
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
-  },
-  {
-   "time": "16:00",
-   "title": "Huang (Nvidia) en el Comité Bancario del Senado: exportaciones de chips",
-   "impact": "medium",
-   "confirmed": true,
-   "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
   },
   {
    "time": "—",
-   "title": "Mañana NFP 14:30; FOMC mié 9/12",
-   "impact": "high",
+   "title": "mañana Fed en período de silencio; FOMC 8-9/12 con suba descontada",
+   "impact": "medium",
    "confirmed": true,
-   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+   "url": "https://www.axios.com/2026/11/30/november-jobs-economic-data-preview"
   }
  ],
  "earnings": [
   {
-   "company": "Salesforce (CRM)",
-   "when": "anoche",
-   "note": "Cae por guía Q4 floja.",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
-  },
-  {
-   "company": "Veeva, DocuSign, Ulta",
-   "when": "hoy",
-   "note": "Reportan; peso chico en el NQ.",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
+   "company": "SentinelOne (S)",
+   "when": "hoy después del cierre",
+   "note": "Ingresos +22% y sube guía; +12% after hours. Peso chico en el NQ.",
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
   }
  ],
  "overnight": [
-  "NQ pasó de ~+0,6% en Asia a ~−1,4% (27.023) en premarket.",
-  "Bitcoin −14%; cripto (COIN, MSTR) −12/15%, ciberseguridad (CRWD, PANW) +7/10%.",
-  "Nvidia débil antes de la audiencia de Huang.",
-  "Europa leve suba: DAX +0,4%, FTSE +0,3%."
+  "Cierre: Nasdaq +0,34% (24.773), S&P +0,06%, Dow −0,20%.",
+  "Bitcoin −9/10% (~53,6 mil) por alerta de la NSA sobre criptografía post-cuántica; cripto golpeadas, ciberseguridad e IBM arriba.",
+  "Nvidia −1% tras la audiencia de Huang en el Senado (admitió contrabando de chips).",
+  "Dólar sube por sexto día; oro +2/3%, petróleo −3%."
  ],
  "gauges": [
   {
@@ -62,35 +42,35 @@
   },
   {
    "name": "DXY",
-   "value": "~104,8",
-   "note": "firme (dato de la mañana)"
+   "value": "s/d",
+   "note": "sexto día de suba"
   },
   {
    "name": "VIX",
-   "value": "~21,6",
-   "note": "sube fuerte (+17%)"
+   "value": "18,46",
+   "note": "bajó del pico intradía"
   }
  ],
  "alerts": [
-  "16:00: ISM servicios y Huang juntos, volatilidad en semis.",
-  "Mañana NFP a las 14:30."
+  "NFP mañana 14:30: volatilidad fuerte en el NQ.",
+  "Cripto muy volátil puede contagiar a tech."
  ],
  "sources": [
   {
    "title": "Yahoo Finance - Stock market today 3/12",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html"
   },
   {
-   "title": "CoinCodex - Futuros caen antes de Huang",
-   "url": "https://coincodex.com/article/96374/stock-market-today-dow-sp-500-nasdaq-futures-fall-ahead-of-jensen-huang-hearing/"
+   "title": "Reuters (McGeever) - Trading Day: AI, tech doubts swirl",
+   "url": "https://krro.com/2026/12/03/trading-day-ai-tech-doubts-swirl/"
   },
   {
-   "title": "Trading Economics - Jobless claims",
-   "url": "https://tradingeconomics.com/united-states/jobless-claims"
+   "title": "StockTitan - Stock Market Today 3/12/2026",
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
   },
   {
-   "title": "Senate Banking - Audiencia export controls",
-   "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+   "title": "Axios - Preview jobs de noviembre",
+   "url": "https://www.axios.com/2026/11/30/november-jobs-economic-data-preview"
   }
  ]
 }

@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-03",
+ "slot": "asia",
+ "createdAt": "2026-12-03T22:42:05Z",
+ "bias": "NEUTRO",
+ "biasNote": "Todo depende del NFP de mañana a las 14:30. El Nasdaq dio vuelta el −1,4% del premarket y cerró +0,34% (QQQ +0,9%), pero el 10Y sigue arriba del 5%, el dólar sube 6 días seguidos y el mercado descuenta suba de la Fed el 9/12. Asia sin datos fuertes. Mañana no es feriado en EE. UU. Contexto, no señal.",
+ "events": [
+  {
+   "time": "14:30",
+   "title": "mañana NFP noviembre (esp. ~80 mil; desempleo 4,1%; prev. 165 mil)",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
+  },
+  {
+   "time": "—",
+   "title": "mañana Fed en período de silencio; FOMC 8-9/12 con suba descontada",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://www.axios.com/2026/11/30/november-jobs-economic-data-preview"
+  }
+ ],
+ "earnings": [
+  {
+   "company": "SentinelOne (S)",
+   "when": "hoy después del cierre",
+   "note": "Ingresos +22% y sube guía; +12% after hours. Peso chico en el NQ.",
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
+  }
+ ],
+ "overnight": [
+  "Cierre: Nasdaq +0,34% (24.773), S&P +0,06%, Dow −0,20%.",
+  "Bitcoin −9/10% (~53,6 mil) por alerta de la NSA sobre criptografía post-cuántica; cripto golpeadas, ciberseguridad e IBM arriba.",
+  "Nvidia −1% tras la audiencia de Huang en el Senado (admitió contrabando de chips).",
+  "Dólar sube por sexto día; oro +2/3%, petróleo −3%."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "~5,08%",
+   "note": "sobre 5%, presiona"
+  },
+  {
+   "name": "DXY",
+   "value": "s/d",
+   "note": "sexto día de suba"
+  },
+  {
+   "name": "VIX",
+   "value": "18,46",
+   "note": "bajó del pico intradía"
+  }
+ ],
+ "alerts": [
+  "NFP mañana 14:30: volatilidad fuerte en el NQ.",
+  "Cripto muy volátil puede contagiar a tech."
+ ],
+ "sources": [
+  {
+   "title": "Yahoo Finance - Stock market today 3/12",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-nvidia-ceo-jensen-huang-173424234.html"
+  },
+  {
+   "title": "Reuters (McGeever) - Trading Day: AI, tech doubts swirl",
+   "url": "https://krro.com/2026/12/03/trading-day-ai-tech-doubts-swirl/"
+  },
+  {
+   "title": "StockTitan - Stock Market Today 3/12/2026",
+   "url": "https://stocktitan.net/articles/stock-market-today-live-december-3-2026"
+  },
+  {
+   "title": "Axios - Preview jobs de noviembre",
+   "url": "https://www.axios.com/2026/11/30/november-jobs-economic-data-preview"
+  }
+ ]
+}
