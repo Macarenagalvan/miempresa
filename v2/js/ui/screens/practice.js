@@ -58,7 +58,10 @@ function rulesSummary(rules) {
   const v = (x, suf = '') => (x == null || x === '' ? null : String(x) + suf);
   const items = [
     ['Ideas máximas por día', v(r.maxIdeas)], ['Pérdidas que cierran el día', v(r.maxLosses)], ['Señales que cierran el día', v(r.signalsLimit)],
-    ['Riesgo por trade · challenge/fondeada', v(r.prop.risk)], ['Stop diario · challenge/fondeada', v(r.prop.dailyStop)],
+    ['Riesgo por trade · challenge', v(r.prop.risk)],
+    // La fondeada usa su escalera (sube con cada cobro); sin escalera, usa el riesgo de challenge.
+    ['Riesgo por trade · fondeada', r.funded.ladder.length ? r.funded.ladder.join(' → ') : v(r.prop.risk)],
+    ['Stop diario · challenge/fondeada', v(r.prop.dailyStop)],
     ['Riesgo por trade · capital propio', v(r.own.risk)], ['Stop diario · capital propio', v(r.own.dailyStop)],
   ].filter(([, val]) => val != null);
   return el('section', { className: 'panel rules-summary' }, [
