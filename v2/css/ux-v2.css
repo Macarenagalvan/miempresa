@@ -413,3 +413,20 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .bt-import-thumbs .thumb { height: 56px; width: auto; max-width: 110px; object-fit: cover; border-radius: 4px; }
 .bt-import-detail summary { cursor: pointer; margin-top: 6px; }
 .bt-import-state:empty { display: none; }
+
+/* Reglas de hoy: semana de cada cuenta en % y R */
+.plan-today .rt-item{border-bottom:1px solid var(--line)}
+.plan-today .rt-item:last-child{border-bottom:0}
+.plan-today .rt-item .rt-row{border-bottom:0;padding-bottom:4px}
+.plan-today .rt-week{display:flex;flex-direction:column;gap:6px;padding:0 2px 12px}
+.plan-today .rt-week-text{font-size:13px;color:var(--muted)}
+.plan-today .rt-week-text strong{color:var(--text);font-weight:600}
+.plan-today .rt-week-text strong.is-win{color:var(--win)}
+.plan-today .rt-week-text strong.is-loss{color:var(--loss)}
+.plan-today .rt-week-note{font-size:12px;color:var(--muted)}
+.plan-today .rt-bar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.plan-today .rt-bar-track{position:relative;flex:1;height:4px;border-radius:2px;background:var(--line)}
+.plan-today .rt-bar-zero{position:absolute;top:-3px;width:1px;height:10px;background:var(--muted)}
+.plan-today .rt-bar-dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);background:var(--text)}
+.plan-today .rt-bar-dot.is-win{background:var(--win)}
+.plan-today .rt-bar-dot.is-loss{background:var(--loss)}

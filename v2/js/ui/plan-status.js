@@ -6,6 +6,35 @@ import { loadDayStatus } from "../domain/plan-rules.js";
 
 const money = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2).replace(/\.00$/, "");
 
+const pct = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("es-AR", { maximumFractionDigits: 2 }) + "%";
+const rr = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("es-AR", { maximumFractionDigits: 1 }) + "R";
+
+// Semana de la cuenta en % y en R, con una barrita entre el stop y el techo semanal (sin dólares).
+function weekLine(a) {
+  if (a.weekPct == null && a.weekR == null) return null;
+  const parts = [];
+  if (a.weekPct != null) parts.push(pct(a.weekPct));
+  parts.push(a.weekR != null ? rr(a.weekR) : "R sin dato");
+  const tone = a.weekPct > 0 ? "is-win" : a.weekPct < 0 ? "is-loss" : "";
+  const kids = [el("span", { className: "rt-week-text" }, [el("span", { text: "Semana: " }), el("strong", { className: tone, text: parts.join(" · ") })])];
+  if (a.weekNoR > 0) kids.push(el("small", { className: "rt-week-note", text: a.weekNoR === 1 ? "1 trade sin stop cargado: no cuenta en la R" : `${a.weekNoR} trades sin stop cargado: no cuentan en la R` }));
+  const lo = a.weekStopPct, hi = a.weekCapPct;
+  if (a.weekPct != null && (lo != null || hi != null)) {
+    const min = lo != null ? -lo : Math.min(a.weekPct, 0), max = hi != null ? hi : Math.max(a.weekPct, 0);
+    const span = max - min || 1;
+    const at = (v) => Math.max(0, Math.min(100, ((v - min) / span) * 100));
+    kids.push(el("div", { className: "rt-bar", role: "img", "aria-label": `Semana ${pct(a.weekPct)}, entre ${lo != null ? pct(-lo) : "sin stop"} y ${hi != null ? pct(hi) : "sin techo"}` }, [
+      el("span", { className: "rt-bar-end", text: lo != null ? pct(-lo) : "" }),
+      el("span", { className: "rt-bar-track" }, [
+        el("span", { className: "rt-bar-zero", style: `left:${at(0)}%` }),
+        el("span", { className: "rt-bar-dot " + tone, style: `left:${at(a.weekPct)}%` }),
+      ]),
+      el("span", { className: "rt-bar-end", text: hi != null ? pct(hi) : "" }),
+    ]));
+  }
+  return el("div", { className: "rt-week" }, kids);
+}
+
 const REASON = { "Stop diario": "stop del día · hasta mañana", "Techo diario": "techo del día · hasta mañana", "Stop semanal": "stop semanal · hasta el lunes", "Techo semanal": "techo semanal · hasta el lunes" };
 const NEAR = { "Stop diario": "stop del día", "Techo diario": "techo del día", "Stop semanal": "stop semanal", "Techo semanal": "techo semanal" };
 
@@ -39,9 +68,12 @@ export async function planTodayPanel(ctx) {
       const near = a.checks.find((c) => c.state === "warn");
       const right = isShut ? REASON[hit.label] || hit.label : a.risk != null ? `riesgo $${a.risk}` : "";
       const sub = isShut ? null : near ? "cuidado: cerca del " + (NEAR[near.label] || near.label.toLowerCase()) : a.riskNote ? a.riskNote : null;
-      return el("li", { className: "rt-row" + (near && !isShut ? " is-warn" : "") }, [
-        el("span", { className: "rt-name" }, [el("span", { text: shortName(a.account.name) }), sub ? el("small", { text: sub }) : null]),
-        el("span", { className: "rt-right", text: right }),
+      return el("li", { className: "rt-item" + (near && !isShut ? " is-warn" : "") }, [
+        el("div", { className: "rt-row" + (near && !isShut ? " is-warn" : "") }, [
+          el("span", { className: "rt-name" }, [el("span", { text: shortName(a.account.name) }), sub ? el("small", { text: sub }) : null]),
+          el("span", { className: "rt-right", text: right }),
+        ]),
+        weekLine(a),
       ]);
     };
     if (!globalStops.length && open.length) box.append(el("h3", { className: "rt-title", text: "Podés operar en" }), el("ul", { className: "rt-list" }, open.map((a) => row(a, false))));

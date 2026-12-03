@@ -52,6 +52,14 @@ export async function run() {
   check(s.closed && s.stops[0].includes("+5%"), "techo semanal Vantage en %");
   s = evaluateDay({ trades: [tr("v", "NAS100", at(10, 0, 16), -29)], accounts: acc2, rules: r2, now });
   check(!s.closed, "Vantage −29 no llega al −5% de 600");
+  // Semana en % y en R (sin dólares en la vista)
+  const acc3 = [{ id: "f", name: "FD", context: "FUNDED", initialAmount: 25000 }];
+  const withR = (o) => ({ ...tr("f", "MNQZ6", at(10, 0, 16), o.pnl), entry: 100, initialSL: 90, exit: o.exit });
+  s = evaluateDay({ trades: [withR({ pnl: 150, exit: 120 }), withR({ pnl: -50, exit: 90 }), tr("f", "MNQZ6", at(10, 0, 17), 25)], accounts: acc3, rules: r2, now });
+  const fd = s.accounts[0];
+  check(Math.abs(fd.weekPct - 0.5) < 1e-9, "semana en % de la cuenta (+125 sobre 25.000 = +0,5%)");
+  check(fd.weekR != null && Math.abs(fd.weekR - 1) < 1e-9 && fd.weekNoR === 1, "semana en R (+2R −1R) y 1 trade sin stop");
+  check(Math.abs(fd.weekStopPct - 1.2) < 1e-9 && Math.abs(fd.weekCapPct - 2) < 1e-9, "stop y techo semanal en %");
   // Sin regla = apagada
   s = evaluateDay({ trades: two, accounts, rules: normalizeRules({}), now });
   check(!s.closed && s.checks.length === 0, "reglas vacías no evalúan");
