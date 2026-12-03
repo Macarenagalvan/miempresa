@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-03",
+ "slot": "pm",
+ "createdAt": "2026-12-03T13:47:47Z",
+ "bias": "EN_CONTRA",
+ "biasNote": "Se dio vuelta el rebote: NQ ~−1,4% antes de la apertura. Miedo a que la IA rompa la criptografía, bitcoin −14% (~51 mil, mínimo desde ago-24), VIX a ~21,6 y 10Y en 5,08%. Pedidos de desempleo fuertes (181 mil) sostienen la suba de la Fed del 9/12. Huang declara a las 16:00. Contexto, no señal.",
+ "events": [
+  {
+   "time": "14:30",
+   "title": "Pedidos de desempleo: 181 mil vs 195 mil esp. (mínimo del año)",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://tradingeconomics.com/united-states/jobless-claims"
+  },
+  {
+   "time": "16:00",
+   "title": "ISM servicios nov (esp. 54,7; prev. 54,5)",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
+  },
+  {
+   "time": "16:00",
+   "title": "Huang (Nvidia) en el Comité Bancario del Senado: exportaciones de chips",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+  },
+  {
+   "time": "—",
+   "title": "Mañana NFP 14:30; FOMC mié 9/12",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-3-december-2026-03122026"
+  }
+ ],
+ "earnings": [
+  {
+   "company": "Salesforce (CRM)",
+   "when": "anoche",
+   "note": "Cae por guía Q4 floja.",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
+  },
+  {
+   "company": "Veeva, DocuSign, Ulta",
+   "when": "hoy",
+   "note": "Reportan; peso chico en el NQ.",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
+  }
+ ],
+ "overnight": [
+  "NQ pasó de ~+0,6% en Asia a ~−1,4% (27.023) en premarket.",
+  "Bitcoin −14%; cripto (COIN, MSTR) −12/15%, ciberseguridad (CRWD, PANW) +7/10%.",
+  "Nvidia débil antes de la audiencia de Huang.",
+  "Europa leve suba: DAX +0,4%, FTSE +0,3%."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "~5,08%",
+   "note": "sobre 5%, presiona"
+  },
+  {
+   "name": "DXY",
+   "value": "~104,8",
+   "note": "firme (dato de la mañana)"
+  },
+  {
+   "name": "VIX",
+   "value": "~21,6",
+   "note": "sube fuerte (+17%)"
+  }
+ ],
+ "alerts": [
+  "16:00: ISM servicios y Huang juntos, volatilidad en semis.",
+  "Mañana NFP a las 14:30."
+ ],
+ "sources": [
+  {
+   "title": "Yahoo Finance - Stock market today 3/12",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-091840533.html"
+  },
+  {
+   "title": "CoinCodex - Futuros caen antes de Huang",
+   "url": "https://coincodex.com/article/96374/stock-market-today-dow-sp-500-nasdaq-futures-fall-ahead-of-jensen-huang-hearing/"
+  },
+  {
+   "title": "Trading Economics - Jobless claims",
+   "url": "https://tradingeconomics.com/united-states/jobless-claims"
+  },
+  {
+   "title": "Senate Banking - Audiencia export controls",
+   "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+  }
+ ]
+}
