@@ -24,6 +24,7 @@ EQUIPO = [
     ("Agente Operador demo + Riesgo (RGM)", "Operador + Riesgo", "Claude", "Revisa los robots de la demo y actualiza el edificio"),
     ("Agente Investigador (RGM)", "Investigador", "Claude", "Trae una estrategia publicada al buzón"),
     ("AUDITOR", "Auditor externo", "ChatGPT", "Revisa propuestas y backtests del buzón"),
+    ("Agente Datos (RGM)", "Datos", "Claude", "Revisa que los datos de NAS100 y MNQ estén al día"),
     ("Agente Backtester (RGM)", "Backtester", "Claude", "Prueba lo que aprobaste"),
     ("Noticias USD de carpeta roja en Google Calendar", "Noticias", "Claude", "Carga las noticias fuertes en tu calendario"),
     ("Agente Coordinador (RGM)", "Coordinador", "Claude", "Te manda el resumen del domingo"),
