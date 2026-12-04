@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-04",
+ "slot": "am",
+ "createdAt": "2026-12-04T06:47:58Z",
+ "bias": "NEUTRO",
+ "biasNote": "Todo pasa por el NFP de las 14:30. Asia sube fuerte con chips (Kospi +2,7%) y los futuros del Nasdaq están estables, pero el 10Y ronda 5,10%, el dólar está en máximos desde marzo 2025 y la suba de la Fed del 9/12 está descontada. Un dato fuerte presiona tasas y tech; uno flojo alivia. No es feriado en EE. UU. Contexto, no señal.",
+ "events": [
+  {
+   "time": "14:30",
+   "title": "NFP noviembre (esp. ~90 mil; prev. 165 mil; desempleo 4,1%; salarios +0,3% m/m)",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://features.financialjuice.com/2026/11/30/us-nfp-prep-december-4th/"
+  },
+  {
+   "time": "16:00",
+   "title": "Confianza U. de Michigan preliminar diciembre",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://www.schwab.com/learn/story/stock-market-update-open"
+  },
+  {
+   "time": "—",
+   "title": "Fed en período de silencio; FOMC 8-9/12 con suba de 25 pb descontada",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://finance.yahoo.com/markets/articles/asian-shares-rise-tech-rally-022321528.html"
+  }
+ ],
+ "earnings": [],
+ "overnight": [
+  "Ayer: Nasdaq +0,34% (24.773), S&P +0,07%, Dow −0,20%; ciberseguridad y AMD (+7%) arriba, Nvidia −0,8%.",
+  "Asia: Kospi +2,7%, Nikkei +0,7% (máximo de un mes); futuros Nasdaq estables, S&P −0,1%.",
+  "Bitcoin sigue cayendo (~52 mil, mínimo de 2 años) por el miedo a la IA contra la criptografía.",
+  "Pedidos de subsidio por desempleo en el mínimo desde 1969: mercado laboral firme."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "~5,10%",
+   "note": "arriba de 5%, presiona"
+  },
+  {
+   "name": "DXY",
+   "value": "~105,1",
+   "note": "máximo desde marzo 2025"
+  },
+  {
+   "name": "VIX",
+   "value": "~18,5",
+   "note": "tranquilo pre-NFP"
+  }
+ ],
+ "alerts": [
+  "Primer viernes: NFP 14:30, volatilidad fuerte en el NQ.",
+  "Cripto muy volátil puede contagiar a tech."
+ ],
+ "sources": [
+  {
+   "title": "Reuters vía Yahoo Finance - Asian shares rise on tech rally",
+   "url": "https://finance.yahoo.com/markets/articles/asian-shares-rise-tech-rally-022321528.html"
+  },
+  {
+   "title": "FinancialJuice - US NFP Prep (December 4th)",
+   "url": "https://features.financialjuice.com/2026/11/30/us-nfp-prep-december-4th/"
+  },
+  {
+   "title": "Motley Fool - Stock Market Today, Dec. 3",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-cybersecurity-stocks-soar-as-nvidia-faces-congress-and-the-dow-slips/"
+  },
+  {
+   "title": "Schwab - Market Update 3/12",
+   "url": "https://www.schwab.com/learn/story/stock-market-update-open"
+  }
+ ]
+}
