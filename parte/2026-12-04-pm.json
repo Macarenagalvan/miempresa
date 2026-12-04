@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-04",
+ "slot": "pm",
+ "createdAt": "2026-12-04T13:46:41Z",
+ "bias": "NEUTRO",
+ "biasNote": "Dos fuerzas opuestas: la IA golpeada vs. un NFP flojo que alivia tasas. El NQ cae ~1,6% premarket por el informe del WSJ de que OpenAI quedó ~20% debajo de su objetivo de ingresos (Nvidia, AMD, Broadcom, Oracle −4/−6%). El NFP salió −6 mil (esp. ~80-90 mil) y el QQQ rebotó ~0,3% tras el dato, pero la suba de la Fed del 9/12 sigue ~93% descontada y el 10Y ronda 5,08%. No es feriado en EE. UU. Contexto, no señal.",
+ "events": [
+  {
+   "time": "14:30",
+   "title": "NFP noviembre: −6 mil (esp. ~80-90 mil; prev. 165 mil); desempleo 4,0% (esp. 4,1%)",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://unusualwhales.com/news/november-jobs-report-payrolls-fall-below-forecast-2026-12-04"
+  },
+  {
+   "time": "16:00",
+   "title": "Confianza U. de Michigan preliminar diciembre (prev. 51,5; expectativas de inflación 1 año 3,7%)",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html"
+  },
+  {
+   "time": "—",
+   "title": "Fed en silencio; FOMC 8-9/12 con suba de 25 pb ~93% descontada; CPI el 10/12",
+   "impact": "medium",
+   "confirmed": true,
+   "url": "https://thecompanychronicle.com/story/before-the-bell-december-4-2026"
+  }
+ ],
+ "earnings": [],
+ "overnight": [
+  "OpenAI: WSJ dice que su ritmo de ingresos quedó en ~50 mil M anuales, plano y ~20% debajo de su objetivo; castiga a chips e IA.",
+  "Premarket: Nvidia −4%, AMD −6%, Oracle −6%, Broadcom −4%, Microsoft −2%; futuros Nasdaq −1,6/−1,8%, S&P −0,6%, Dow +0,1%.",
+  "Europa arriba: DAX +0,5%, CAC +0,3%, FTSE +0,7%.",
+  "Bitcoin ~51 mil (−3%), oro −2,5%, WTI ~82 (−2%)."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "~5,08%",
+   "note": "alto, puede aflojar post-NFP"
+  },
+  {
+   "name": "DXY",
+   "value": "~105,3",
+   "note": "firme, cerca de máximos"
+  },
+  {
+   "name": "VIX",
+   "value": "~20",
+   "note": "sube por IA"
+  }
+ ],
+ "alerts": [
+  "Semis e IA muy volátiles por el tema OpenAI: rebotes y caídas bruscas en el NQ.",
+  "Michigan 16:00 puede mover tasas; viernes previo a FOMC y CPI."
+ ],
+ "sources": [
+  {
+   "title": "Yahoo Finance - Stock market today, Dec. 4 (live)",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-jobs-090432413.html"
+  },
+  {
+   "title": "Unusual Whales - November payrolls −6,000",
+   "url": "https://unusualwhales.com/news/november-jobs-report-payrolls-fall-below-forecast-2026-12-04"
+  },
+  {
+   "title": "BNN Bloomberg / AP - US futures mixed ahead of jobs report",
+   "url": "https://www.bnnbloomberg.ca/markets/2026/12/04/us-futures-mixed-as-cryptocurrencies-extend-losses-ahead-of-november-jobs-report/"
+  },
+  {
+   "title": "The Company Chronicle - Before the bell, Dec. 4",
+   "url": "https://thecompanychronicle.com/story/before-the-bell-december-4-2026"
+  }
+ ]
+}
