@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-06",
+ "slot": "asia",
+ "createdAt": "2026-12-06T22:42:32Z",
+ "bias": "EN_CONTRA",
+ "biasNote": "La IA sigue golpeada y Nvidia sumó una mala noticia el viernes después del cierre: posterga su 10-Q. El Nasdaq-100 cayó 2,6% el viernes por el informe de OpenAI (ingresos planos en ~50 mil M) y el NQ arranca la semana con ese peso, con FOMC (suba de 25 pb descontada) el miércoles y CPI el jueves. Alivio parcial: el 10Y bajó a ~5% tras el NFP negativo. Mañana lunes no es feriado en EE. UU. Contexto, no señal.",
+ "events": [
+  {
+   "time": "00:50",
+   "title": "PIB Japón 3T (2ª preliminar)",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"
+  },
+  {
+   "time": "21:00",
+   "title": "mañana Crédito al consumo EE. UU. (sin otros datos fuertes el lunes)",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://finviz.com/news/429896/the-week-ahead-fed-meeting-broadcom-earnings"
+  },
+  {
+   "time": "20:00",
+   "title": "Mié 9/12: decisión FOMC (suba 25 pb a 4,00-4,25% esperada); conferencia de Warsh 20:30",
+   "impact": "high",
+   "confirmed": true,
+   "url": "https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"
+  },
+  {
+   "time": "14:30",
+   "title": "Jue 10/12: CPI noviembre EE. UU. (esp. 3,7% a/a; núcleo 2,9%)",
+   "impact": "high",
+   "confirmed": false,
+   "url": "https://tradingeconomics.com/articles/12042026175734.htm"
+  }
+ ],
+ "earnings": [
+  {
+   "company": "Broadcom y Adobe",
+   "when": "mié 9/12 después del cierre",
+   "note": "Broadcom clave para el tema IA/semis",
+   "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+  },
+  {
+   "company": "Costco",
+   "when": "jue 10/12 después del cierre",
+   "note": "esp. EPS 4,89",
+   "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+  }
+ ],
+ "overnight": [
+  "Viernes: Nasdaq-100 −2,6%, Nasdaq −2,4% (24.186), S&P −1,5% (7.297), Dow −0,8%; Nvidia −7,8%, Oracle −9,4%, CoreWeave −12%.",
+  "OpenAI: WSJ dice que sus ingresos anualizados quedaron planos en ~50 mil M; reavivó dudas sobre el retorno de la IA.",
+  "Tras el cierre, Nvidia avisó que demora su 10-Q ante la SEC; Anthropic entraría al Nasdaq-100 en el rebalanceo de diciembre.",
+  "NFP −6 mil (esp. +90 mil), desempleo 4,0%; bitcoin −9,7%, oro +1,4%, WTI 83,2."
+ ],
+ "gauges": [
+  {
+   "name": "US10Y",
+   "value": "~5,00%",
+   "note": "bajó 7 pb post-NFP"
+  }
+ ],
+ "alerts": [
+  "Futuros pueden abrir con gap por la noticia del 10-Q de Nvidia.",
+  "Semana de FOMC y CPI: liquidez cambiante y movimientos bruscos."
+ ],
+ "sources": [
+  {
+   "title": "Swissinfo/Bloomberg - Stocks fall as OpenAI report revives payoff fears",
+   "url": "https://www.swissinfo.ch/eng/stocks-fall-as-openai-report-revives-payoff-fears:-markets-wrap/92485213"
+  },
+  {
+   "title": "Kiplinger - Nasdaq drops 586 points as OpenAI sinks tech",
+   "url": "https://www.kiplinger.com/investing/stocks/nasdaq-drops-586-points-as-openai-sinks-tech-stocks-stock-market-today"
+  },
+  {
+   "title": "La Nación/AP - How major US stock indexes fared 12/4/2026",
+   "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/"
+  },
+  {
+   "title": "Newsquawk - Week in Focus Dec 7-11 2026",
+   "url": "https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"
+  },
+  {
+   "title": "Trading Economics - Week Ahead Dec 7",
+   "url": "https://tradingeconomics.com/articles/12042026175734.htm"
+  },
+  {
+   "title": "StockTitan - Earnings calendar week of Dec 7 2026",
+   "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+  }
+ ]
+}
