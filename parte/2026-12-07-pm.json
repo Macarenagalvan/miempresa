@@ -1,110 +1,115 @@
 {
- "date": "2026-12-07",
- "slot": "pm",
- "createdAt": "2026-12-07T13:10:00Z",
- "bias": "EN_CONTRA",
- "biasNote": "Nvidia vuelve a hundir al tech: cae 3-5% en premarket por un ciberataque que explotó drivers de sus GPU en un data center de Corea, sumado a la demora del 10-Q. Futuros del Nasdaq-100 entre −0,3% y −0,8% en la mañana, tras el −2,4% del Nasdaq el viernes; 10Y ~5,0% con suba de 25 pb de la Fed descontada para el miércoles. Lunes sin datos fuertes (no es feriado). Contexto, no señal.",
- "events": [
-  {
-   "time": "17:00",
-   "title": "Expectativas de inflación NY Fed (nov.) — prev. 3,91%, esperado 3,85%",
-   "impact": "medium",
-   "confirmed": false,
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
-  },
-  {
-   "time": "21:00",
-   "title": "Crédito al consumo (oct.) — esperado 14,1 mil M, prev. 27,8 mil M",
-   "impact": "medium",
-   "confirmed": false,
-   "url": "https://www.federalreserve.gov/releases/g19/"
-  },
-  {
-   "time": "20:00",
-   "title": "Mié 9/12: decisión FOMC (suba 25 pb a 4,00-4,25% descontada)",
-   "impact": "high",
-   "confirmed": true,
-   "url": "https://premarketdaily.com/2026/12/07/jobs-shock-nvidias-filing-crisis-and-a-fed-decision-collide-in-one-week/"
-  },
-  {
-   "time": "14:30",
-   "title": "Jue 10/12: CPI noviembre EE. UU.",
-   "impact": "high",
-   "confirmed": false,
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
-  }
- ],
- "earnings": [
-  {
-   "company": "Nvidia",
-   "when": "10-Q demorado, esperado para el miércoles",
-   "note": "Ciberataque vía drivers GPU (NHN Cloud, Corea) + Citi recorta precio objetivo; premarket −3/−5%",
-   "url": "https://www.tradingview.com/news/stocktwits:d5b160a8b094b:0-stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/"
-  },
-  {
-   "company": "Toll Brothers",
-   "when": "hoy después del cierre",
-   "note": "Fuera del Nasdaq-100, impacto bajo",
-   "url": "https://www.tradingview.com/news/stocktwits:d5b160a8b094b:0-stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/"
-  },
-  {
-   "company": "Broadcom y Adobe",
-   "when": "mié 9/12 después del cierre",
-   "note": "Broadcom clave para IA/semis",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
-  }
- ],
- "overnight": [
-  "Futuros Nasdaq-100 −0,3% a −0,8% según el horario; S&P plano/leve baja, Dow en verde.",
-  "Europa floja: Stoxx 600 −0,1%, Euro Stoxx 50 −0,3%; ASML −1%, Infineon −2,1%.",
-  "Microsoft +0,8% premarket tras −8,7% la semana pasada; Oracle −0,6%.",
-  "Brent ~92,6 USD (+1%); bitcoin ~48 mil tras perder 50 mil."
- ],
- "gauges": [
-  {
-   "name": "US10Y",
-   "value": "~5,02%",
-   "note": "leve baja, alto"
-  },
-  {
-   "name": "DXY",
-   "value": "~104,9",
-   "note": "estable, algo débil"
-  },
-  {
-   "name": "VIX",
-   "value": "~22",
-   "note": "elevado, sube"
-  }
- ],
- "alerts": [
-  "Semana de FOMC (mié) y CPI (jue): volatilidad alta y liquidez cambiante.",
-  "Titulares de Nvidia (10-Q, ciberataque, Huang en el Congreso) pueden mover el NQ en cualquier momento."
- ],
- "sources": [
-  {
-   "title": "Yahoo Finance - Stock market today, Dec 7",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
-  },
-  {
-   "title": "Stocktwits/TradingView - Stock futures mixed as investors brace for Fed decision",
-   "url": "https://www.tradingview.com/news/stocktwits:d5b160a8b094b:0-stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/"
-  },
-  {
-   "title": "Finviz - Five things moving markets",
-   "url": "https://finviz.com/news/430455/five-things-moving-markets-nvidia-financial-disclosures-fed-rate-decision-and-ai-security-concerns-dow-jones-sp-nasdaq-wall-street-futures"
-  },
-  {
-   "title": "PremarketDaily - Jobs shock, Nvidia filing crisis and Fed decision",
-   "url": "https://premarketdaily.com/2026/12/07/jobs-shock-nvidias-filing-crisis-and-a-fed-decision-collide-in-one-week/"
-  },
-  {
-   "title": "Trading Economics - Euro area stock market news",
-   "url": "https://tradingeconomics.com/euro-area/stock-market/news/591108"
-  },
-  {
-   "title": "Federal Reserve - Consumer Credit G.19",
-   "url": "https://www.federalreserve.gov/releases/g19/"
-  }
- ]
+    "date": "2026-12-07",
+    "slot": "pm",
+    "createdAt": "2026-12-07T13:55:00Z",
+    "bias": "EN_CONTRA",
+    "biasNote": "Nvidia y Tesla arrastran al NQ antes de la apertura. NVDA \u22124/\u22125% premarket por la demora del 10-Q (debilidades en control interno) y escrutinio de exportaciones; TSLA \u22127% tras cortar la negociaci\u00f3n de fusi\u00f3n con SpaceX; semis flojos (SMH \u22122,9%, MU \u22124,8%, AMD \u22123,7%). Futuros Nasdaq-100 entre \u22120,3% y \u22120,8% tras el \u22122,4% del viernes, 10Y ~5,0% y suba de 25 pb de la Fed descontada para el mi\u00e9rcoles. Lunes sin datos fuertes; no es feriado. Contexto, no se\u00f1al.",
+    "events": [
+        {
+            "time": "17:00",
+            "title": "Expectativas de inflaci\u00f3n NY Fed (nov.) \u2014 prev. 3,91%",
+            "impact": "medium",
+            "confirmed": false,
+            "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
+        },
+        {
+            "time": "21:00",
+            "title": "Cr\u00e9dito al consumo (oct.)",
+            "impact": "medium",
+            "confirmed": true,
+            "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
+        },
+        {
+            "time": "14:30",
+            "title": "Mar 8/12: productividad revisada (Q3)",
+            "impact": "medium",
+            "confirmed": true,
+            "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
+        },
+        {
+            "time": "20:00",
+            "title": "Mi\u00e9 9/12: decisi\u00f3n FOMC (suba 25 pb a 4,00-4,25% descontada); Powell 20:30",
+            "impact": "high",
+            "confirmed": true,
+            "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
+        },
+        {
+            "time": "14:30",
+            "title": "Jue 10/12: CPI noviembre EE. UU.",
+            "impact": "high",
+            "confirmed": true,
+            "url": "https://journalarta.com/en/2026/12/07/nasdaq-futures-slip-nvidia-pressures-ai-trade-fed/"
+        }
+    ],
+    "earnings": [
+        {
+            "company": "Nvidia",
+            "when": "10-Q demorado",
+            "note": "Debilidades materiales en control interno; premarket \u22124/\u22125% (~132-133 USD)",
+            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+        },
+        {
+            "company": "Tesla",
+            "when": "hoy, premarket",
+            "note": "Termin\u00f3 la negociaci\u00f3n de fusi\u00f3n con SpaceX por valuaci\u00f3n; \u22127% premarket",
+            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+        },
+        {
+            "company": "Toll Brothers",
+            "when": "hoy",
+            "note": "Fuera del Nasdaq-100, impacto bajo",
+            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+        },
+        {
+            "company": "Broadcom y Adobe",
+            "when": "mi\u00e9 9/12 despu\u00e9s del cierre",
+            "note": "Broadcom clave para IA/semis",
+            "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
+        }
+    ],
+    "overnight": [
+        "Futuros Nasdaq-100 \u22120,3% a \u22120,8% seg\u00fan el horario; S&P plano/leve baja, Dow +0,1%.",
+        "Europa mixta y plana: Stoxx 600 ~0%, DAX \u22120,1/\u22120,5%, CAC +0,3%.",
+        "Asia: Taiex \u22125% (TSMC \u22125,3%), Nikkei \u22120,5%.",
+        "Desde anoche Nasdaq y NYSE Arca operan 23 h/5 d\u00edas; la sesi\u00f3n regular sigue 15:30-22:00 Italia."
+    ],
+    "gauges": [
+        {
+            "name": "US10Y",
+            "value": "~5,01%",
+            "note": "alto, leve baja"
+        },
+        {
+            "name": "DXY",
+            "value": "~104,6",
+            "note": "d\u00f3lar algo d\u00e9bil"
+        },
+        {
+            "name": "VIX",
+            "value": "~22,3",
+            "note": "elevado, sube"
+        }
+    ],
+    "alerts": [
+        "Semana de FOMC (mi\u00e9) y CPI (jue): volatilidad alta y liquidez cambiante.",
+        "Titulares de Nvidia (10-Q, exportaciones) pueden mover el NQ en cualquier momento."
+    ],
+    "sources": [
+        {
+            "title": "Swingfolio - US morning Dec 7",
+            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+        },
+        {
+            "title": "STL News - Stock market today Dec 7, 7:30 AM ET",
+            "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
+        },
+        {
+            "title": "JournalArta - Nasdaq futures slip as Nvidia pressures AI trade",
+            "url": "https://journalarta.com/en/2026/12/07/nasdaq-futures-slip-nvidia-pressures-ai-trade-fed/"
+        },
+        {
+            "title": "Yahoo Finance - Stock market today, Dec 7",
+            "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
+        }
+    ]
 }
