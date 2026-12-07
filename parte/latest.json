@@ -1,115 +1,98 @@
 {
     "date": "2026-12-07",
-    "slot": "pm",
-    "createdAt": "2026-12-07T13:55:00Z",
+    "slot": "asia",
+    "createdAt": "2026-12-07T22:46:25Z",
     "bias": "EN_CONTRA",
-    "biasNote": "Nvidia y Tesla arrastran al NQ antes de la apertura. NVDA \u22124/\u22125% premarket por la demora del 10-Q (debilidades en control interno) y escrutinio de exportaciones; TSLA \u22127% tras cortar la negociaci\u00f3n de fusi\u00f3n con SpaceX; semis flojos (SMH \u22122,9%, MU \u22124,8%, AMD \u22123,7%). Futuros Nasdaq-100 entre \u22120,3% y \u22120,8% tras el \u22122,4% del viernes, 10Y ~5,0% y suba de 25 pb de la Fed descontada para el mi\u00e9rcoles. Lunes sin datos fuertes; no es feriado. Contexto, no se\u00f1al.",
+    "biasNote": "Tech sigue bajo presión: Nasdaq −1,5% hoy tras el −2,4% del viernes. Nvidia −5,7% (10-Q demorado, debilidades de control interno, investigación interna sobre Huang) y Tesla −10%; 10Y ~5,0% y suba de la Fed descontada para el miércoles. Riesgo de rebote técnico por sobreventa, pero el contexto pesa. Mañana no es feriado en EE. UU. Contexto, no señal.",
     "events": [
         {
-            "time": "17:00",
-            "title": "Expectativas de inflaci\u00f3n NY Fed (nov.) \u2014 prev. 3,91%",
+            "time": "04:00",
+            "title": "Balanza comercial China (nov.)",
             "impact": "medium",
             "confirmed": false,
-            "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
+            "url": "https://gomarkets.com/en/articles/december-2026-apac-market-calendar-key-rba-boj-china-and-fed-dates-to-watch"
         },
         {
-            "time": "21:00",
-            "title": "Cr\u00e9dito al consumo (oct.)",
+            "time": "04:30",
+            "title": "Decisión de tasas RBA (Australia)",
             "impact": "medium",
-            "confirmed": true,
-            "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
+            "confirmed": false,
+            "url": "https://gomarkets.com/en/articles/december-2026-apac-market-calendar-key-rba-boj-china-and-fed-dates-to-watch"
         },
         {
             "time": "14:30",
-            "title": "Mar 8/12: productividad revisada (Q3)",
+            "title": "mañana: productividad y costos laborales revisados (Q3) EE. UU.",
             "impact": "medium",
             "confirmed": true,
             "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
         },
         {
             "time": "20:00",
-            "title": "Mi\u00e9 9/12: decisi\u00f3n FOMC (suba 25 pb a 4,00-4,25% descontada); Powell 20:30",
+            "title": "Mié 9/12: decisión FOMC; Powell 20:30",
             "impact": "high",
             "confirmed": true,
             "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
-        },
-        {
-            "time": "14:30",
-            "title": "Jue 10/12: CPI noviembre EE. UU.",
-            "impact": "high",
-            "confirmed": true,
-            "url": "https://journalarta.com/en/2026/12/07/nasdaq-futures-slip-nvidia-pressures-ai-trade-fed/"
         }
     ],
     "earnings": [
         {
             "company": "Nvidia",
-            "when": "10-Q demorado",
-            "note": "Debilidades materiales en control interno; premarket \u22124/\u22125% (~132-133 USD)",
-            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+            "when": "hoy",
+            "note": "−5,7% a ~130,9 USD; 10-Q demorado con debilidades materiales de control y revisión del board sobre Huang",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-tumbles-as-nvidia-s-ceo-controversy-and-anthropic-s-ai-slowdown-warning-rattle-wall-street/"
         },
         {
             "company": "Tesla",
-            "when": "hoy, premarket",
-            "note": "Termin\u00f3 la negociaci\u00f3n de fusi\u00f3n con SpaceX por valuaci\u00f3n; \u22127% premarket",
-            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+            "when": "hoy",
+            "note": "−10% a ~368 USD tras el fin de la negociación de fusión con SpaceX",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-slides-as-nvidia-s-troubles-deepen-and-tesla-plunges-10-on-spacex-merger-fallout/"
         },
         {
-            "company": "Toll Brothers",
+            "company": "Meta",
             "when": "hoy",
-            "note": "Fuera del Nasdaq-100, impacto bajo",
-            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+            "note": "+4% por el lanzamiento europeo de su app de IA",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-tumbles-as-nvidia-s-ceo-controversy-and-anthropic-s-ai-slowdown-warning-rattle-wall-street/"
         },
         {
             "company": "Broadcom y Adobe",
-            "when": "mi\u00e9 9/12 despu\u00e9s del cierre",
-            "note": "Broadcom clave para IA/semis",
+            "when": "mié 9/12 después del cierre",
+            "note": "Broadcom clave para semis/IA",
             "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
         }
     ],
     "overnight": [
-        "Futuros Nasdaq-100 \u22120,3% a \u22120,8% seg\u00fan el horario; S&P plano/leve baja, Dow +0,1%.",
-        "Europa mixta y plana: Stoxx 600 ~0%, DAX \u22120,1/\u22120,5%, CAC +0,3%.",
-        "Asia: Taiex \u22125% (TSMC \u22125,3%), Nikkei \u22120,5%.",
-        "Desde anoche Nasdaq y NYSE Arca operan 23 h/5 d\u00edas; la sesi\u00f3n regular sigue 15:30-22:00 Italia."
+        "Cierre: Nasdaq −1,49% (23.826), S&P −1,03% (7.222), Dow −0,67% (50.421).",
+        "Venta liderada por Nvidia y Tesla; Anthropic −8% tras advertencias de su CEO sobre frenar la IA.",
+        "Oro +0,5% (~3.804 USD); 10Y leve baja a 5,01%.",
+        "Asia esta noche: China comercio y RBA; Taiex venía de −5% por semis."
     ],
     "gauges": [
         {
             "name": "US10Y",
-            "value": "~5,01%",
+            "value": "5,01%",
             "note": "alto, leve baja"
-        },
-        {
-            "name": "DXY",
-            "value": "~104,6",
-            "note": "d\u00f3lar algo d\u00e9bil"
-        },
-        {
-            "name": "VIX",
-            "value": "~22,3",
-            "note": "elevado, sube"
         }
     ],
     "alerts": [
-        "Semana de FOMC (mi\u00e9) y CPI (jue): volatilidad alta y liquidez cambiante.",
-        "Titulares de Nvidia (10-Q, exportaciones) pueden mover el NQ en cualquier momento."
+        "Semana de FOMC (mié) y CPI (jue): volatilidad alta.",
+        "Titulares de Nvidia pueden mover el NQ en la sesión asiática."
     ],
     "sources": [
         {
-            "title": "Swingfolio - US morning Dec 7",
-            "url": "https://swingfolio.com/daily/us/2026-12-07/morning"
+            "title": "Motley Fool - Stock market today Dec 7 (cierre)",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-tumbles-as-nvidia-s-ceo-controversy-and-anthropic-s-ai-slowdown-warning-rattle-wall-street/"
         },
         {
-            "title": "STL News - Stock market today Dec 7, 7:30 AM ET",
+            "title": "Motley Fool - Tesla plunges 10% on SpaceX merger fallout",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nasdaq-slides-as-nvidia-s-troubles-deepen-and-tesla-plunges-10-on-spacex-merger-fallout/"
+        },
+        {
+            "title": "GO Markets - Calendario APAC diciembre 2026",
+            "url": "https://gomarkets.com/en/articles/december-2026-apac-market-calendar-key-rba-boj-china-and-fed-dates-to-watch"
+        },
+        {
+            "title": "STL News - Stock market today Dec 7",
             "url": "https://www.stl.news/stock-market-today-update-december-7-2026-730-am-et/"
-        },
-        {
-            "title": "JournalArta - Nasdaq futures slip as Nvidia pressures AI trade",
-            "url": "https://journalarta.com/en/2026/12/07/nasdaq-futures-slip-nvidia-pressures-ai-trade-fed/"
-        },
-        {
-            "title": "Yahoo Finance - Stock market today, Dec 7",
-            "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
         }
     ]
 }
