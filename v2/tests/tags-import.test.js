@@ -21,6 +21,17 @@ export async function run() {
   throws(() => parseTagsFile(file([{ ...ok, pnl: 5 }])), "Aceptó campo extra");
   throws(() => parseTagsFile(file([{ ...ok, direction: "UP" }])), "Aceptó dirección inválida");
 
+  // Trade real y su copia de Backtesting con la misma entrada: gana el real.
+  {
+    const item = parseTagsFile(file([{ ...ok, asset: "MNQ", entry: 26576 }]))[0];
+    const realT = { id: "r1", asset: "MNQ", direction: "SHORT", entry: 26575.75, openedAt: "2026-11-26T15:45:10Z", lifecycle: "CLOSED", context: "FUNDED" };
+    const copy = { id: "b1", asset: "MNQ", direction: "SHORT", entry: 26576, openedAt: "2026-11-26T15:45:00Z", lifecycle: "CLOSED", context: "BACKTEST", sourceRef: { kind: "BACKTEST_JSON" }, tags: { model: "A_REVERSAL" } };
+    const [m1] = matchTags([copy, realT], [item]);
+    assert(m1.status === "MATCH" && m1.trade.id === "r1" && !m1.backtest && !m1.replaces, "Eligió la copia de Backtesting en vez del trade real");
+    const [m2] = matchTags([copy], [item]);
+    assert(m2.status === "MATCH" && m2.trade.id === "b1" && m2.backtest === true, "Sin trade real no avisó que es la copia de Backtesting");
+  }
+
   const { stage } = await ensureJournalSeed();
   const stamp = Date.now().toString(36);
   const asset = "TAGI" + stamp.slice(-5).toUpperCase();

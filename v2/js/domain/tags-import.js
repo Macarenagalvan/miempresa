@@ -41,45 +41,61 @@ export function parseTagsFile(text) {
   });
 }
 
+// Las copias de Backtesting (ZIP/JSON o carga manual) pueden tener la misma entrada que el trade real.
+const isBacktest = (t) => t.context === "BACKTEST" || t.sourceRef?.kind === "BACKTEST_JSON";
+
+/**
+ * Primero busca entre los trades reales; solo si ninguno coincide, entre los de Backtesting
+ * (y lo marca con backtest:true para avisarlo en pantalla).
+ */
+export function matchTags(trades, items, windowMinutes = MATCH_WINDOW_MINUTES) {
+  const live = trades.filter((t) => t.lifecycle !== Lifecycle.VOID && t.openedAt);
+  const real = live.filter((t) => !isBacktest(t));
+  const tests = live.filter(isBacktest);
+  return items.map((item) => {
+    const r = matchOne(real, item, windowMinutes);
+    if (r.status !== "NOT_FOUND" || !tests.length) return r;
+    const b = matchOne(tests, item, windowMinutes);
+    return b.status === "NOT_FOUND" ? r : { ...b, backtest: true };
+  });
+}
+
 /**
  * Busca el trade de cada ficha. Si la ficha trae entrada, manda el precio: mismo activo y dirección,
  * entrada igual (tolerancia 0,02%) y apertura dentro de ±36 h (cubre cualquier zona horaria de broker).
  * Si ningún trade coincide por precio y hay UNO solo del mismo activo y dirección en ±36 h, se usa ese.
  * Sin entrada, se usa la hora: apertura a ±5 minutos. Si quedan varios, gana el más cercano en hora.
  */
-export function matchTags(trades, items, windowMinutes = MATCH_WINDOW_MINUTES) {
-  const live = trades.filter((t) => t.lifecycle !== Lifecycle.VOID && t.openedAt);
-  return items.map((item) => {
-    const same = live.filter((t) => normalizeAsset(t.asset) === item.asset && t.direction === item.direction);
-    const dt = (t) => Math.abs(Date.parse(t.openedAt) - item.openedMs);
-    let found;
-    if (item.entry != null) {
-      const tol = Math.max(item.entry * 0.0002, 1e-9);
-      found = same.filter((t) => Math.abs(Number(t.entry) - item.entry) <= tol && dt(t) <= 36 * 3_600_000);
-      // Si el precio no coincide (spread del broker, precio leído del gráfico), vale el único trade
-      // del mismo activo y dirección dentro de ±36 h.
-      if (!found.length) {
-        const near = same.filter((t) => dt(t) <= 36 * 3_600_000);
-        if (near.length === 1) return { item, trade: near[0], status: "MATCH", approx: true, replaces: Boolean(near[0].tags) };
-      }
-    } else {
-      found = same.filter((t) => dt(t) <= windowMinutes * 60_000);
+function matchOne(live, item, windowMinutes) {
+  const same = live.filter((t) => normalizeAsset(t.asset) === item.asset && t.direction === item.direction);
+  const dt = (t) => Math.abs(Date.parse(t.openedAt) - item.openedMs);
+  let found;
+  if (item.entry != null) {
+    const tol = Math.max(item.entry * 0.0002, 1e-9);
+    found = same.filter((t) => Math.abs(Number(t.entry) - item.entry) <= tol && dt(t) <= 36 * 3_600_000);
+    // Si el precio no coincide (spread del broker, precio leído del gráfico), vale el único trade
+    // del mismo activo y dirección dentro de ±36 h.
+    if (!found.length) {
+      const near = same.filter((t) => dt(t) <= 36 * 3_600_000);
+      if (near.length === 1) return { item, trade: near[0], status: "MATCH", approx: true, replaces: Boolean(near[0].tags) };
     }
-    // Desempate: primero la entrada más parecida, después la hora más cercana.
-    if (found.length > 1 && item.entry != null) {
-      const de = (t) => Math.abs(Number(t.entry) - item.entry);
-      const best = Math.min(...found.map(de));
-      found = found.filter((t) => de(t) === best);
-    }
-    if (found.length > 1) {
-      const best = Math.min(...found.map(dt));
-      found = found.filter((t) => dt(t) === best);
-    }
-    if (!found.length) return { item, trade: null, status: "NOT_FOUND" };
-    if (found.length > 1) return { item, trade: null, status: "AMBIGUOUS", count: found.length };
-    const trade = found[0];
-    return { item, trade, status: "MATCH", replaces: Boolean(trade.tags) };
-  });
+  } else {
+    found = same.filter((t) => dt(t) <= windowMinutes * 60_000);
+  }
+  // Desempate: primero la entrada más parecida, después la hora más cercana.
+  if (found.length > 1 && item.entry != null) {
+    const de = (t) => Math.abs(Number(t.entry) - item.entry);
+    const best = Math.min(...found.map(de));
+    found = found.filter((t) => de(t) === best);
+  }
+  if (found.length > 1) {
+    const best = Math.min(...found.map(dt));
+    found = found.filter((t) => dt(t) === best);
+  }
+  if (!found.length) return { item, trade: null, status: "NOT_FOUND" };
+  if (found.length > 1) return { item, trade: null, status: "AMBIGUOUS", count: found.length };
+  const trade = found[0];
+  return { item, trade, status: "MATCH", replaces: Boolean(trade.tags) };
 }
 
 /** Guarda las etiquetas en los trades encontrados. Revalida cada trade antes de escribir. */
