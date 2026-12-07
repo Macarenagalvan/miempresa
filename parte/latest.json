@@ -1,88 +1,106 @@
 {
  "date": "2026-12-07",
- "slot": "am",
- "createdAt": "2026-12-07T06:48:34Z",
+ "slot": "pm",
+ "createdAt": "2026-12-07T13:10:00Z",
  "bias": "EN_CONTRA",
- "biasNote": "Nvidia sigue pesando: futuros del Nasdaq −0,4/−0,7% y TSMC −4% en Asia. Nvidia confirmó que atrasa el 10-Q por \"debilidades materiales\" en controles internos y revisa envíos en Taiwán; el 10Y sube a ~5,04% con suba de 25 pb de la Fed ya descontada para el miércoles. Lunes sin datos fuertes en EE. UU. (no es feriado). Contexto, no señal.",
+ "biasNote": "Nvidia vuelve a hundir al tech: cae 3-5% en premarket por un ciberataque que explotó drivers de sus GPU en un data center de Corea, sumado a la demora del 10-Q. Futuros del Nasdaq-100 entre −0,3% y −0,8% en la mañana, tras el −2,4% del Nasdaq el viernes; 10Y ~5,0% con suba de 25 pb de la Fed descontada para el miércoles. Lunes sin datos fuertes (no es feriado). Contexto, no señal.",
  "events": [
   {
+   "time": "17:00",
+   "title": "Expectativas de inflación NY Fed (nov.) — prev. 3,91%, esperado 3,85%",
+   "impact": "medium",
+   "confirmed": false,
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
+  },
+  {
    "time": "21:00",
-   "title": "Crédito al consumo EE. UU. (G.19, octubre)",
+   "title": "Crédito al consumo (oct.) — esperado 14,1 mil M, prev. 27,8 mil M",
    "impact": "medium",
    "confirmed": false,
    "url": "https://www.federalreserve.gov/releases/g19/"
   },
   {
    "time": "20:00",
-   "title": "Mié 9/12: decisión FOMC (suba 25 pb descontada); conferencia de Warsh 20:30",
+   "title": "Mié 9/12: decisión FOMC (suba 25 pb a 4,00-4,25% descontada)",
    "impact": "high",
    "confirmed": true,
-   "url": "https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"
+   "url": "https://premarketdaily.com/2026/12/07/jobs-shock-nvidias-filing-crisis-and-a-fed-decision-collide-in-one-week/"
   },
   {
    "time": "14:30",
    "title": "Jue 10/12: CPI noviembre EE. UU.",
    "impact": "high",
    "confirmed": false,
-   "url": "https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
   }
  ],
  "earnings": [
   {
    "company": "Nvidia",
-   "when": "plazo 10-Q hasta el miércoles",
-   "note": "Atrasa el 10-Q; Huang declara el jueves ante el Comité de Inteligencia de la Cámara",
-   "url": "https://lufkindailynews.com/news_reuters/business/shares-slip-in-asia-nvidia-saga-keeps-focus-on-ai-risk/article_b512a357-63f6-5302-ac98-9e56c8bdcadc.html"
+   "when": "10-Q demorado, esperado para el miércoles",
+   "note": "Ciberataque vía drivers GPU (NHN Cloud, Corea) + Citi recorta precio objetivo; premarket −3/−5%",
+   "url": "https://www.tradingview.com/news/stocktwits:d5b160a8b094b:0-stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/"
+  },
+  {
+   "company": "Toll Brothers",
+   "when": "hoy después del cierre",
+   "note": "Fuera del Nasdaq-100, impacto bajo",
+   "url": "https://www.tradingview.com/news/stocktwits:d5b160a8b094b:0-stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/"
   },
   {
    "company": "Broadcom y Adobe",
    "when": "mié 9/12 después del cierre",
    "note": "Broadcom clave para IA/semis",
-   "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
   }
  ],
  "overnight": [
-  "Futuros Nasdaq-100 entre −0,4% y −0,7% en Asia; S&P −0,2%.",
-  "Taiwán −3,6/−3,9%, TSMC −4,2%; MSCI Asia-Pacífico −0,8/−1%; Nikkei −0,1%, Kospi en verde.",
-  "Nvidia confirmó demora del 10-Q por debilidades materiales en controles; acción ~138 USD en Asia.",
-  "Arrancó la nueva sesión de acciones de EE. UU. de 23 horas; Brent ~93 USD."
+  "Futuros Nasdaq-100 −0,3% a −0,8% según el horario; S&P plano/leve baja, Dow en verde.",
+  "Europa floja: Stoxx 600 −0,1%, Euro Stoxx 50 −0,3%; ASML −1%, Infineon −2,1%.",
+  "Microsoft +0,8% premarket tras −8,7% la semana pasada; Oracle −0,6%.",
+  "Brent ~92,6 USD (+1%); bitcoin ~48 mil tras perder 50 mil."
  ],
  "gauges": [
   {
    "name": "US10Y",
-   "value": "~5,04%",
-   "note": "sube 3 pb"
+   "value": "~5,02%",
+   "note": "leve baja, alto"
+  },
+  {
+   "name": "DXY",
+   "value": "~104,9",
+   "note": "estable, algo débil"
   },
   {
    "name": "VIX",
-   "value": "~20,6",
-   "note": "viernes, presión post-NFP"
+   "value": "~22",
+   "note": "elevado, sube"
   }
  ],
  "alerts": [
-  "Semana de FOMC (mié) y CPI (jue): volatilidad y liquidez cambiante.",
-  "Titulares de Nvidia pueden mover el NQ en cualquier momento."
+  "Semana de FOMC (mié) y CPI (jue): volatilidad alta y liquidez cambiante.",
+  "Titulares de Nvidia (10-Q, ciberataque, Huang en el Congreso) pueden mover el NQ en cualquier momento."
  ],
  "sources": [
   {
-   "title": "Swissinfo/Bloomberg - Stocks slip as AI trade faces scrutiny, bonds fall",
-   "url": "https://www.swissinfo.ch/eng/stocks-slip-as-ai-trade-faces-scrutiny,-bonds-fall:-markets-wrap/92497430"
+   "title": "Yahoo Finance - Stock market today, Dec 7",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-7-dow-sp-500-nasdaq-092820982.html"
   },
   {
-   "title": "Reuters - Shares slip in Asia, Nvidia saga keeps focus on AI risk",
-   "url": "https://lufkindailynews.com/news_reuters/business/shares-slip-in-asia-nvidia-saga-keeps-focus-on-ai-risk/article_b512a357-63f6-5302-ac98-9e56c8bdcadc.html"
+   "title": "Stocktwits/TradingView - Stock futures mixed as investors brace for Fed decision",
+   "url": "https://www.tradingview.com/news/stocktwits:d5b160a8b094b:0-stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/"
   },
   {
-   "title": "Longbridge - Nvidia crisis overlaps with imminent Fed decision",
-   "url": "https://longbridge.com/en/news/307902952"
+   "title": "Finviz - Five things moving markets",
+   "url": "https://finviz.com/news/430455/five-things-moving-markets-nvidia-financial-disclosures-fed-rate-decision-and-ai-security-concerns-dow-jones-sp-nasdaq-wall-street-futures"
   },
   {
-   "title": "Newsquawk - Week in Focus Dec 7-11 2026",
-   "url": "https://www.newsquawk.com/headlines/week-in-focus-december-7-11th-2026---highlights-include-fomc-us-cpi-rba-rbnz-snb-boc-and-uk-gdp"
+   "title": "PremarketDaily - Jobs shock, Nvidia filing crisis and Fed decision",
+   "url": "https://premarketdaily.com/2026/12/07/jobs-shock-nvidias-filing-crisis-and-a-fed-decision-collide-in-one-week/"
   },
   {
-   "title": "ad-hoc-news - VIX rises to 20.61 as payrolls shock markets",
-   "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/vix-rises-11-65-to-20-61-as-payrolls-shock-markets/70641952"
+   "title": "Trading Economics - Euro area stock market news",
+   "url": "https://tradingeconomics.com/euro-area/stock-market/news/591108"
   },
   {
    "title": "Federal Reserve - Consumer Credit G.19",

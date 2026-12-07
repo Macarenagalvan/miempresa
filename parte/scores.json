@@ -342,6 +342,17 @@
    "movePct": null,
    "hit": null,
    "source": ""
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "am",
+   "bias": "EN_CONTRA",
+   "start": "2026-12-07T08:00:00+01:00",
+   "end": "2026-12-07T15:30:00+01:00",
+   "outcome": "SIN_DATO",
+   "movePct": null,
+   "hit": null,
+   "source": ""
   }
  ]
 }
