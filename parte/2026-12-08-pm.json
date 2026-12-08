@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-08",
+  "slot": "pm",
+  "createdAt": "2026-12-08T13:51:29Z",
+  "bias": "NEUTRO",
+  "biasNote": "Rebote de chips (NQ ~+0,9%) tras dos ruedas de venta, pero sin catalizador hoy. Mañana pesan la suba de 25 pb de la Fed y el 10-Q de Nvidia; CPI el jueves y 10Y en 5%. Hoy no es feriado en EE. UU. Contexto, no señal.",
+  "events": [
+    {
+      "time": "14:30",
+      "title": "Productividad Q3 rev. (esperado +4,2%) y costos laborales: ya salió, resultado no confirmado",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "14:30",
+      "title": "Balanza comercial EE. UU. (oct.): ya salió, resultado no confirmado",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    },
+    {
+      "time": "20:00",
+      "title": "Mié 9/12: decisión FOMC + dot plot (suba de 25 pb descontada)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-futures-rise-before-the-fed-meeting-after-two-tech-sell-offs/"
+    },
+    {
+      "time": "14:30",
+      "title": "Jue 10/12: CPI noviembre",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Synopsys",
+      "when": "hoy después del cierre",
+      "note": "Nasdaq-100, software de chips",
+      "url": "https://thecompanychronicle.com/story/before-the-bell-december-8-2026"
+    },
+    {
+      "company": "Lululemon",
+      "when": "hoy después del cierre",
+      "note": "EPS esperado 0,99 USD",
+      "url": "https://thecompanychronicle.com/story/before-the-bell-december-8-2026"
+    },
+    {
+      "company": "Nvidia",
+      "when": "mié 9/12 (10-Q)",
+      "note": "10-Q demorado, con debilidades de control interno reportadas; +1,9% en premarket",
+      "url": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-futures-rise-before-the-fed-meeting-after-two-tech-sell-offs/"
+    }
+  ],
+  "overnight": [
+    "Futuros NQ +0,5/+0,9% con rebote de chips (AMD +3%, Micron +2,4%, Nvidia +1,9%).",
+    "Lunes: Nasdaq Composite −1,5%, S&P 500 −1%.",
+    "Toll Brothers −9% en premarket por resultados flojos; Tesla −1,9%.",
+    "Petróleo ~81-82 USD WTI; oro ~3.800."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "5,00%",
+      "note": "alto, estable"
+    },
+    {
+      "name": "DXY",
+      "value": "104,8",
+      "note": "leve suba"
+    },
+    {
+      "name": "VIX",
+      "value": "22,1",
+      "note": "bajando, sigue elevado"
+    }
+  ],
+  "alerts": [
+    "Mañana FOMC (20:00) y 10-Q de Nvidia: riesgo de movimientos bruscos.",
+    "Rebote de chips después de dos ventas fuertes: puede ser frágil."
+  ],
+  "sources": [
+    {
+      "title": "Yahoo Finance - Stock market today 8 dic",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-dec-8-dow-sp-500-nasdaq-091431911.html"
+    },
+    {
+      "title": "The Company Chronicle - Before the bell 8 dic 2026",
+      "url": "https://thecompanychronicle.com/story/before-the-bell-december-8-2026"
+    },
+    {
+      "title": "Eurasia Business News - Stock Market Today 8 dic 2026",
+      "url": "https://eurasiabusinessnews.com/2026/12/08/stock-market-today-december-8-2026-futures-rise-before-the-fed-meeting-after-two-tech-sell-offs/"
+    },
+    {
+      "title": "BLS - Calendario diciembre 2026",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ]
+}
