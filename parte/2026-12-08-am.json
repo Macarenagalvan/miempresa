@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-08",
+  "slot": "am",
+  "createdAt": "2026-12-08T06:46:52Z",
+  "bias": "NEUTRO",
+  "biasNote": "Rebote nocturno (NQ +0,6%, Nvidia +2%) tras dos días de venta fuerte, pero sin catalizador propio hoy. La suba de la Fed de mañana y el CPI del jueves frenan las ganas de comprar; 10Y ~5%. Hoy no es feriado en EE. UU. Contexto, no señal.",
+  "events": [
+    {
+      "time": "14:30",
+      "title": "Productividad y costos laborales (Q3, rev.) EE. UU.",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "14:30",
+      "title": "Balanza comercial EE. UU. (oct.)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-7th-11th-december-2026"
+    },
+    {
+      "time": "20:00",
+      "title": "Mié 9/12: decisión FOMC (suba de 25 pb descontada)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-rise-as-ai-trade-steadies,-oil-dips:-markets-wrap/92503536"
+    },
+    {
+      "time": "14:30",
+      "title": "Jue 10/12: CPI noviembre",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Nvidia",
+      "when": "antes del miércoles",
+      "note": "Tiene que presentar el 10-Q demorado; Huang ante comité de la Cámara el jueves. Sube 2% en la noche",
+      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-rise-as-ai-trade-steadies,-oil-dips:-markets-wrap/92503536"
+    },
+    {
+      "company": "Broadcom y Adobe",
+      "when": "mié 9/12 después del cierre",
+      "note": "Broadcom clave para semis/IA",
+      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-7th-11th-december-2026"
+    }
+  ],
+  "overnight": [
+    "Futuros NQ +0,6% y Nvidia +2% tras cuatro ruedas de caída.",
+    "Asia mixta: Hang Seng +1%, Shanghai +0,9%, Topix −0,2%.",
+    "RBA pausó su ciclo de subas; PBI de Japón Q3 revisado más negativo.",
+    "Petróleo baja por cuarto día (WTI ~81 USD); oro estable ~3.775."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,99%",
+      "note": "alto, estable"
+    }
+  ],
+  "alerts": [
+    "FOMC mañana y CPI el jueves: semana de volatilidad alta.",
+    "Titulares de Nvidia (10-Q) pueden mover el NQ sin aviso."
+  ],
+  "sources": [
+    {
+      "title": "Bloomberg vía Swissinfo - Nasdaq futures rise as AI trade steadies",
+      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-rise-as-ai-trade-steadies,-oil-dips:-markets-wrap/92503536"
+    },
+    {
+      "title": "BLS - Calendario diciembre 2026",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "Newsquawk - Agenda semanal 7-11 dic 2026",
+      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-7th-11th-december-2026"
+    }
+  ]
+}
