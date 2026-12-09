@@ -96,7 +96,10 @@ export function rGoals({ account, balance, challenge = null, avgWinR = 2 }) {
     };
   }
 
-  if (challenge && num(challenge.maxDailyLossPct) != null) {
+  if (num(account.dailyLossAmount) != null) {
+    const amount = Number(account.dailyLossAmount);
+    out.daily = { amount, r: amount / r };
+  } else if (challenge && num(challenge.maxDailyLossPct) != null) {
     const amount = initial * Number(challenge.maxDailyLossPct) / 100;
     out.daily = { amount, r: amount / r };
   }
@@ -137,6 +140,11 @@ const LUCID_FLEX = {
   150000: { target: 9000, mll: 4500, payoutProfit: 6000 },
 };
 
+// LucidDaily EOD (nombre LDE…): datos vistos en el panel de Lucid de Maca (25K, dic 2026).
+const LUCID_DAILY = {
+  25000: { target: 1250, mll: 1000, dll: 600 },
+};
+
 function localDay(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return String(iso || "").slice(0, 10);
@@ -152,10 +160,10 @@ function localDay(iso) {
 export function lucidFlexSuggestion(account, events = []) {
   if (!account) return null;
   const name = String(account.name || "").toUpperCase();
-  const kind = /^LFE/.test(name) ? "EVAL" : /^LFF/.test(name) ? "FUNDED" : null;
+  const kind = /^LFE/.test(name) ? "EVAL" : /^LFF/.test(name) ? "FUNDED" : /^LDE/.test(name) ? "DAILY_EVAL" : null;
   if (!kind) return null;
   const initial = Number(account.initialAmount);
-  const rules = LUCID_FLEX[initial];
+  const rules = kind === "DAILY_EVAL" ? LUCID_DAILY[initial] : LUCID_FLEX[initial];
   if (!rules) return null;
   const byDay = new Map();
   for (const e of events) {
@@ -169,7 +177,9 @@ export function lucidFlexSuggestion(account, events = []) {
     bal += byDay.get(k);
     if (bal > peak) peak = bal;
   }
-  const floorBalance = Math.round(Math.min(peak - rules.mll, initial + 100) * 100) / 100;
-  const targetBalance = initial + (kind === "EVAL" ? rules.target : rules.payoutProfit);
-  return { kind, targetBalance, floorBalance };
+  // En Daily no sabemos si el mínimo se congela; se deja seguir al mejor cierre.
+  const floorRaw = kind === "DAILY_EVAL" ? peak - rules.mll : Math.min(peak - rules.mll, initial + 100);
+  const floorBalance = Math.round(floorRaw * 100) / 100;
+  const targetBalance = initial + (kind === "FUNDED" ? rules.payoutProfit : rules.target);
+  return { kind, targetBalance, floorBalance, dailyLoss: rules.dll ?? null };
 }

@@ -154,7 +154,7 @@ function goalsLine(a, bal) {
     ]));
     if (g.goal.progress != null) parts.push(el("span", { className: "acct-goal-bar" }, [el("i", { style: "width:" + Math.round(g.goal.progress * 100) + "%" })]));
   }
-  if (g.floor) parts.push(el("span", { className: "acct-floor" + (g.floor.danger ? " is-danger" : "") }, [el("small", { text: "Colchón " }), el("strong", { text: r1(g.floor.roomR) })]));
+  if (g.floor) parts.push(el("span", { className: "acct-floor" + (g.floor.danger ? " is-danger" : "") }, [el("small", { text: "Colchón " }), el("strong", { text: r1(g.floor.roomR) }), g.daily ? el("small", { text: " · máx. por día " + r1(g.daily.r) }) : null]));
   if (!parts.length) {
     if (a.context !== "FUNDED" && a.context !== "PROP_CHALLENGE") return null;
     parts.push(el("small", { className: "acct-goal-empty", text: "Sin saldo meta cargado" }));
