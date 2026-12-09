@@ -39,4 +39,21 @@ export async function run() {
   const cfd = positionSize({ riskAmount: 10, stopPoints: 40, pointValue: 1, step: 0.01 });
   check(near(cfd.size, 0.25), "NAS100 lotes con decimales");
   check(positionSize({ riskAmount: 100, stopPoints: 0, pointValue: 2 }) === null, "stop 0 inválido");
+  await runLucid();
+}
+
+export async function runLucid() {
+  const { lucidFlexSuggestion } = await import("../js/domain/r-units.js");
+  const check = (ok, text) => { if (!ok) throw new Error("Lucid: " + text); };
+  const ev = { name: "LFE02597421420004", initialAmount: 25000 };
+  const s0 = lucidFlexSuggestion(ev, []);
+  check(s0.targetBalance === 26250 && s0.floorBalance === 24000, "challenge nuevo");
+  const s1 = lucidFlexSuggestion(ev, [{ date: "2026-12-01T15:00:00Z", amount: 600 }, { date: "2026-12-02T15:00:00Z", amount: -300 }]);
+  check(s1.floorBalance === 24600, "el piso sube con el mejor cierre");
+  const s2 = lucidFlexSuggestion(ev, [{ date: "2026-12-01T15:00:00Z", amount: 1500 }]);
+  check(s2.floorBalance === 25100, "se congela en inicial + 100");
+  const f = lucidFlexSuggestion({ name: "LFF02597421420001", initialAmount: 25000 }, []);
+  check(f.kind === "FUNDED" && f.targetBalance === 27000, "fondeada: meta del retiro máximo");
+  check(lucidFlexSuggestion({ name: "LDE02597421420001", initialAmount: 25000 }, []) === null, "Daily no se adivina");
+  check(lucidFlexSuggestion({ name: "Vantage", initialAmount: 500 }, []) === null, "otras cuentas no");
 }

@@ -1,6 +1,6 @@
 import { uiLabel } from '../labels.js';
 import { accountOverview, link, label, money } from "../journal-insights.js";
-import { isR, fmtResult, fmtPct, bulkRPanel } from "../units.js";
+import { isR, fmtResult, fmtPct, bulkRPanel, effectiveAccount } from "../units.js";
 import { toR, toPct, rGoals } from "../../domain/r-units.js";
 import { listChallenges } from "../../storage/repos/challenges.js";
 
@@ -53,7 +53,7 @@ export async function renderCuentas(ctx) {
       ]),
       el("div", { className: "acct-groups" }, list),
     ]),
-    bulkRPanel(rows),
+    bulkRPanel(rows, movements, trades),
     await accountOverview(ctx),
     el("section", { className: "panel" }, [el("h2", {text:"Traer operaciones del broker"}), link("Importar operaciones", "importar")]),
     ...(await renderFondeo({ ...ctx, route: { ...ctx.route, rest: "" } })),
@@ -126,7 +126,7 @@ function accountCard(a, active, movements, trades) {
       ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: toR(delta, a) == null ? "Configurá el 1R más abajo" : fmtPct(toPct(delta, a)) + " desde el inicio" })
       : showDelta ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: (delta > 0 ? "+" : "") + money(delta, a.currency) + " desde el inicio" }) : null,
   ]);
-  const goals = a.status === "ARCHIVED" ? null : goalsLine(a, bal);
+  const goals = a.status === "ARCHIVED" ? null : goalsLine(effectiveAccount(a, movements, trades), bal);
   if (goals) open.append(goals);
   open.addEventListener("click", () => go("cuenta/" + a.id));
   const mov = el("button", { type: "button", className: "acct-card-act", text: "Depósito / retiro", title: "Cargar un depósito, retiro, comisión o ajuste" });

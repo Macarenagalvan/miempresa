@@ -1,6 +1,9 @@
 // Botón «Ver en R / Ver en dinero» y paneles de R (metas, colchón y calculadora).
 import { el } from "./render.js";
-import { oneR, toR, toPct, rGoals, positionSize } from "../domain/r-units.js";
+import { oneR, toR, toPct, rGoals, positionSize, lucidFlexSuggestion } from "../domain/r-units.js";
+import { isMovementLive, isTradePnlForBalance } from "../domain/integrity.js";
+import { listMovements } from "../storage/repos/movements.js";
+import { listTrades } from "../storage/repos/trades.js";
 import { getAccount, putAccount } from "../storage/repos/accounts.js";
 import { getChallenge } from "../storage/repos/challenges.js";
 import { nowIso } from "../domain/ids.js";
@@ -61,6 +64,27 @@ export function fmtBalance(balance, account) {
   return fmtResult(Number(balance) - initial, account);
 }
 
+/** Operaciones cerradas y movimientos de una cuenta, como eventos con fecha. */
+export function accountEvents(account, movements, trades) {
+  return [
+    ...(trades || []).filter((t) => isTradePnlForBalance(t, account.id)).map((t) => ({ date: t.closedAt || t.openedAt, amount: Number(t.netPnl) })),
+    ...(movements || []).filter((m) => m.accountId === account.id && isMovementLive(m)).map((m) => ({ date: m.date + "T12:00:00", amount: Number(m.amount) })),
+  ];
+}
+
+/**
+ * Cuenta con saldo meta y saldo mínimo efectivos: lo que cargó Maca o, si está vacío
+ * y es una LucidFlex, lo que sale de las reglas de Lucid (el mínimo se actualiza solo).
+ */
+export function effectiveAccount(account, movements, trades) {
+  const sug = lucidFlexSuggestion(account, accountEvents(account, movements, trades));
+  if (!sug) return account;
+  const out = { ...account };
+  if (out.targetBalance == null || out.targetBalance === "") { out.targetBalance = sug.targetBalance; out.targetAuto = true; }
+  if (out.floorBalance == null || out.floorBalance === "") { out.floorBalance = sug.floorBalance; out.floorAuto = true; }
+  return out;
+}
+
 let toggleBtns = null;
 function syncToggle() {
   if (!toggleBtns) return;
@@ -107,7 +131,8 @@ const GOAL_TEXT = {
 };
 
 /** Panel «¿Cuántos R me faltan?» + configuración del 1R de la cuenta. */
-export async function rGoalsPanel(account, balance, onSaved) {
+export async function rGoalsPanel(rawAccount, balance, onSaved) {
+  const account = effectiveAccount(rawAccount, await listMovements(), await listTrades());
   const challenge = account.challengeId ? await getChallenge(account.challengeId).catch(() => null) : null;
   const g = rGoals({ account, balance, challenge });
   const cur = account.currency || "";
@@ -142,7 +167,7 @@ export async function rGoalsPanel(account, balance, onSaved) {
       lines.push(el("div", { className: "rg-row" + (g.floor.danger ? " is-danger" : "") }, [
         el("span", { className: "kicker", text: "Colchón antes de perder la cuenta" }),
         el("strong", { className: "num", text: fmtR(g.floor.roomR, false) }),
-        el("small", { className: "meta", text: (g.floor.lossesLeft === 0 ? "No te queda ni una pérdida completa de 1R." : "Aguantás " + g.floor.lossesLeft + " pérdida" + (g.floor.lossesLeft === 1 ? "" : "s") + " de 1R seguidas.") + (g.floor.danger ? " Cuidado: bajá el riesgo." : "") + (g.floor.source === "challenge" ? " · Tomado del challenge (límite fijo aprox.)." : "") }),
+        el("small", { className: "meta", text: (g.floor.lossesLeft === 0 ? "No te queda ni una pérdida completa de 1R." : "Aguantás " + g.floor.lossesLeft + " pérdida" + (g.floor.lossesLeft === 1 ? "" : "s") + " de 1R seguidas.") + (g.floor.danger ? " Cuidado: bajá el riesgo." : "") + (g.floor.source === "challenge" ? " · Tomado del challenge (límite fijo aprox.)." : "") + (account.floorAuto ? " · Calculado con las reglas de Lucid (aprox.)." : "") }),
       ]));
     }
     if (g.daily) {
@@ -159,8 +184,8 @@ export async function rGoalsPanel(account, balance, onSaved) {
 
   // Configuración (abierta si falta el 1R).
   const riskIn = numInput(account.riskPerTrade, "ej. 100");
-  const targetIn = numInput(account.targetBalance, "ej. " + (Number(account.initialAmount) + 1250));
-  const floorIn = numInput(account.floorBalance, "ej. " + (Number(account.initialAmount) - 1000));
+  const targetIn = numInput(rawAccount.targetBalance, account.targetAuto ? "automático: " + account.targetBalance : "ej. " + (Number(account.initialAmount) + 1250));
+  const floorIn = numInput(rawAccount.floorBalance, account.floorAuto ? "automático: " + account.floorBalance : "ej. " + (Number(account.initialAmount) - 1000));
   const err = el("p", { className: "err", text: "" });
   const save = el("button", { type: "button", text: "Guardar" });
   save.addEventListener("click", async () => {
@@ -279,7 +304,7 @@ export function sizeCalculator(account) {
 const SUGGESTED_R = { FUNDED: 75, PROP_CHALLENGE: 100, LIVE: 10 };
 
 /** Pantalla para cargar el 1R (y metas) de todas las cuentas de una vez. */
-export function bulkRPanel(accounts) {
+export function bulkRPanel(accounts, movements = [], trades = []) {
   const live = (accounts || []).filter((a) => a.status !== "ARCHIVED");
   if (!live.length) return null;
   const ORDER = { FUNDED: 0, PROP_CHALLENGE: 1, LIVE: 2, DEMO: 3 };
@@ -289,8 +314,9 @@ export function bulkRPanel(accounts) {
   const rows = sorted.map((a) => {
     const suggested = oneR(a) == null && SUGGESTED_R[a.context] != null;
     const risk = numInput(oneR(a) ?? (suggested ? SUGGESTED_R[a.context] : ""), "1R");
-    const target = numInput(a.targetBalance, "opcional");
-    const floor = numInput(a.floorBalance, "opcional");
+    const eff = effectiveAccount(a, movements, trades);
+    const target = numInput(a.targetBalance, eff.targetAuto ? "auto " + nf(eff.targetBalance, 0) : "opcional");
+    const floor = numInput(a.floorBalance, eff.floorAuto ? "auto " + nf(eff.floorBalance, 0) : "opcional");
     if (suggested) risk.classList.add("is-suggested");
     return { a, risk, target, floor, suggested };
   });
@@ -325,8 +351,9 @@ export function bulkRPanel(accounts) {
   const panel = el("details", { className: "panel bulk-r", id: "bulk-r" }, [
     el("summary", {}, [el("h2", { text: missing ? `Mi 1R en todas las cuentas · faltan ${missing}` : "Mi 1R en todas las cuentas" })]),
     el("p", { className: "hint", text: missing
-      ? "Los números en dorado son sugeridos según tu plan (fondeada 75, challenge 100, propia 10). Revisalos y tocá Guardar todo. Saldo meta y saldo mínimo son opcionales."
+      ? "Los números en dorado son sugeridos según tu plan (fondeada 75, challenge 100, propia 10). Revisalos y tocá Guardar todo."
       : "Cambiá el riesgo de cualquier cuenta y tocá Guardar todo." }),
+    el("p", { className: "hint", text: "Saldo meta y saldo mínimo: en las cuentas Lucid Flex, si los dejás vacíos («auto»), el Journal los calcula solo con las reglas de Lucid y el mínimo se va actualizando con tus operaciones. Si Lucid te muestra otro número, escribilo y manda el tuyo." }),
     el("div", { className: "bulk-grid" }, [...head, ...body]),
     err, ok, save,
   ]);
