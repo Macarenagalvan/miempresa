@@ -397,6 +397,17 @@
       "movePct": null,
       "hit": null,
       "source": ""
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "asia",
+      "bias": "NEUTRO",
+      "start": "2026-12-09T00:00:00+01:00",
+      "end": "2026-12-09T08:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": ""
     }
   ]
 }

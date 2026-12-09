@@ -1,41 +1,27 @@
 {
-  "date": "2026-12-08",
-  "slot": "asia",
-  "createdAt": "2026-12-08T22:47:08Z",
-  "bias": "NEUTRO",
-  "biasNote": "Asia tranquila a la espera de la Fed: mañana a las 20:00 suba de 25 pb descontada, manda el dot plot. Wall Street rebotó (Nasdaq +0,84%) y Synopsys sube ~6% after-hours, pero el 10Y en 5% y el caso de GPUs de Nvidia desviadas a China frenan. Mañana no es feriado en EE. UU. Contexto, no señal.",
+  "date": "2026-12-09",
+  "slot": "am",
+  "createdAt": "2026-12-09T06:52:39Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Futuros del Nasdaq −1,1% por miedo a la IA antes de la Fed. A las 20:00 se espera suba de 25 pb (a 4,00-4,25%) con dot plot y conferencia de Warsh 20:30; el 10Y en 5% pesa. Nvidia tiene que presentar hoy el 10-Q demorado y Broadcom reporta tras el cierre: día de volatilidad en ambos sentidos. No es feriado en EE. UU. Contexto, no señal.",
   "events": [
     {
-      "time": "02:30",
-      "title": "China CPI y PPI noviembre (esperado CPI 0,6%, PPI 5,2%)",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://tradingeconomics.com/articles/12042026175734.htm"
-    },
-    {
-      "time": "02:00",
-      "title": "mañana RBNZ: decisión de tasas (se espera +25 pb a 3%)",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-7th-11th-december-2026"
-    },
-    {
-      "time": "16:00",
-      "title": "mañana Ventas de viviendas usadas EE. UU. (nov.)",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://tradingeconomics.com/articles/12042026175734.htm"
-    },
-    {
       "time": "20:00",
-      "title": "mañana Decisión FOMC + dot plot (suba de 25 pb descontada); conferencia 20:30",
+      "title": "Decisión FOMC + proyecciones/dot plot (se descuenta +25 pb)",
       "impact": "high",
       "confirmed": false,
-      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/warsh-press-conference-preview-december-9-2026"
+    },
+    {
+      "time": "20:30",
+      "title": "Conferencia de prensa de Warsh",
+      "impact": "high",
+      "confirmed": false,
+      "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
     },
     {
       "time": "14:30",
-      "title": "Jue 10/12: CPI noviembre EE. UU.",
+      "title": "Jue 10/12: CPI noviembre EE. UU. + subsidios por desempleo",
       "impact": "high",
       "confirmed": true,
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
@@ -43,80 +29,71 @@
   ],
   "earnings": [
     {
-      "company": "Synopsys",
-      "when": "hoy después del cierre",
-      "note": "EPS 4,42 USD (sup. +0,29) e ingresos 2.610 M (+10%); +6,2% after-hours",
-      "url": "https://www.tokenpost.com/news/business/71289"
-    },
-    {
       "company": "Broadcom",
-      "when": "mañana después del cierre",
-      "note": "EPS esperado 3,45 USD; mueve chips IA",
-      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+      "when": "hoy después del cierre (call 23:00)",
+      "note": "clave para chips IA tras la mañana de dudas",
+      "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
     },
     {
       "company": "Adobe",
-      "when": "mañana después del cierre",
-      "note": "EPS esperado 5,11 USD",
-      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+      "when": "hoy después del cierre",
+      "note": "software; call 23:00",
+      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/warsh-press-conference-preview-december-9-2026"
     },
     {
-      "company": "Lululemon",
-      "when": "hoy después del cierre",
-      "note": "reacción no confirmada",
-      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+      "company": "Nvidia",
+      "when": "hoy (plazo del 10-Q)",
+      "note": "10-Q demorado por 'debilidades materiales' en controles internos; dice que lo presenta hoy",
+      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-fall-on-ai-worries,-treasuries-gain:-markets-wrap/92509541"
     }
   ],
   "overnight": [
-    "Cierre: Nasdaq +0,84% (24.026), S&P 500 +0,48%, Dow +0,63%; Russell −0,32%.",
-    "Microsoft +4% lideró; ciberseguridad fuerte (Okta +10%, CrowdStrike +6%).",
-    "DOJ acusó a 3 personas por desviar servidores con GPUs de Nvidia a China; Tesla −0,9%.",
-    "After-hours: Synopsys +6,2% tras superar estimaciones."
+    "Futuros Nasdaq 100 −1,1%, S&P −0,6%; Nvidia llegó a −1,8% en la noche.",
+    "Asia en rojo: MSCI Asia-Pacífico −0,9%, Corea y Taiwán lideran caídas; Hang Seng −1%.",
+    "RBNZ subió tasas como se esperaba y anticipa más subas; kiwi +0,4%.",
+    "Bitcoin ~47.000 USD; spread de bonos perpetuos de SoftBank en récord."
   ],
   "gauges": [
     {
       "name": "US10Y",
       "value": "5,00%",
-      "note": "alto, sin cambios"
+      "note": "baja 3 pb, alto"
+    },
+    {
+      "name": "DXY",
+      "value": "~104,7",
+      "note": "dólar sin cambios"
     },
     {
       "name": "VIX",
-      "value": "21,7",
-      "note": "bajando, sigue elevado"
+      "value": "~23",
+      "note": "elevado, previo a Fed"
     }
   ],
   "alerts": [
-    "Mañana FOMC a las 20:00: volatilidad fuerte esperable alrededor del anuncio y la conferencia.",
-    "Broadcom y Adobe reportan mañana tras el cierre; CPI el jueves."
+    "Hoy FOMC 20:00 y Warsh 20:30: volatilidad fuerte esperable.",
+    "Broadcom y Adobe tras el cierre; CPI mañana 14:30."
   ],
   "sources": [
     {
-      "title": "Vista Partners - Cierre 8 dic 2026",
-      "url": "https://vistapglobal.com/wall-street-closes-higher-as-tech-rebounds-ahead-of-wednesdays-fed-decision-daily-market-summary-for-tuesday-december-8-2026-amzn-ant-bug-eprx-gs-googl-modd-nvda-okta-panw-sail-ser/"
+      "title": "Bloomberg vía Swissinfo - Markets Wrap 9 dic",
+      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-fall-on-ai-worries,-treasuries-gain:-markets-wrap/92509541"
     },
     {
-      "title": "Motley Fool - Stock Market Today 8 dic",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/"
+      "title": "Bloomberg vía Swissinfo - Markets Wrap (primera versión)",
+      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-fall-on-ai-trade-woes,-kiwi-gains:-markets-wrap/92509541"
     },
     {
-      "title": "TokenPost - Resultados Synopsys",
-      "url": "https://www.tokenpost.com/news/business/71289"
+      "title": "Admiral Markets - Preview Fed 9 dic 2026",
+      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/warsh-press-conference-preview-december-9-2026"
     },
     {
-      "title": "StockTitan - Calendario de resultados semana 7 dic",
-      "url": "https://www.stocktitan.net/articles/earnings-calendar-week-of-december-7-2026"
+      "title": "Regards of Wall Street - Semana 7-11 dic",
+      "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
     },
     {
-      "title": "Broadcom IR - fecha de resultados",
-      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
-    },
-    {
-      "title": "Newsquawk - Semana 7-11 dic",
-      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-7th-11th-december-2026"
-    },
-    {
-      "title": "Trading Economics - Week Ahead",
-      "url": "https://tradingeconomics.com/articles/12042026175734.htm"
+      "title": "BLS - Calendario diciembre 2026",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
     }
   ]
 }
