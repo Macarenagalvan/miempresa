@@ -274,3 +274,62 @@ export function sizeCalculator(account) {
     table,
   ]);
 }
+
+// Riesgo sugerido según el trading plan de Maca (solo se propone si la cuenta no tiene 1R).
+const SUGGESTED_R = { FUNDED: 75, PROP_CHALLENGE: 100, LIVE: 10 };
+
+/** Pantalla para cargar el 1R (y metas) de todas las cuentas de una vez. */
+export function bulkRPanel(accounts) {
+  const live = (accounts || []).filter((a) => a.status !== "ARCHIVED");
+  if (!live.length) return null;
+  const ORDER = { FUNDED: 0, PROP_CHALLENGE: 1, LIVE: 2, DEMO: 3 };
+  const TYPE = { FUNDED: "Fondeada", PROP_CHALLENGE: "Challenge", LIVE: "Propia", DEMO: "Demo" };
+  const sorted = live.slice().sort((a, b) => (ORDER[a.context] ?? 9) - (ORDER[b.context] ?? 9) || String(a.name).localeCompare(String(b.name)));
+  const missing = sorted.filter((a) => oneR(a) == null).length;
+  const rows = sorted.map((a) => {
+    const suggested = oneR(a) == null && SUGGESTED_R[a.context] != null;
+    const risk = numInput(oneR(a) ?? (suggested ? SUGGESTED_R[a.context] : ""), "1R");
+    const target = numInput(a.targetBalance, "opcional");
+    const floor = numInput(a.floorBalance, "opcional");
+    if (suggested) risk.classList.add("is-suggested");
+    return { a, risk, target, floor, suggested };
+  });
+  const err = el("p", { className: "err", text: "" });
+  const ok = el("p", { className: "meta", text: "" });
+  const save = el("button", { type: "button", text: "Guardar todo" });
+  save.addEventListener("click", async () => {
+    err.textContent = ""; ok.textContent = "";
+    try {
+      const plan = rows.map((r) => {
+        const risk = parseNum(r.risk.value);
+        if (risk != null && risk <= 0) throw new Error(r.a.name + ": el 1R tiene que ser mayor a 0.");
+        return { id: r.a.id, risk, target: parseNum(r.target.value), floor: parseNum(r.floor.value) };
+      });
+      save.disabled = true;
+      for (const p of plan) {
+        const current = await getAccount(p.id);
+        if (!current) continue;
+        const same = (current.riskPerTrade ?? null) === p.risk && (current.targetBalance ?? null) === p.target && (current.floorBalance ?? null) === p.floor;
+        if (same) continue;
+        await putAccount({ ...current, riskPerTrade: p.risk, targetBalance: p.target, floorBalance: p.floor, updatedAt: nowIso() });
+      }
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    } catch (e) { err.textContent = e.message; save.disabled = false; }
+  });
+  const head = ["Cuenta", "Tipo", "Mi 1R", "Saldo meta", "Saldo mínimo"].map((t) => el("span", { className: "meta", text: t }));
+  const body = rows.flatMap((r) => [
+    el("strong", { text: r.a.name }),
+    el("span", { text: TYPE[r.a.context] || r.a.context }),
+    r.risk, r.target, r.floor,
+  ]);
+  const panel = el("details", { className: "panel bulk-r", id: "bulk-r" }, [
+    el("summary", {}, [el("h2", { text: missing ? `Mi 1R en todas las cuentas · faltan ${missing}` : "Mi 1R en todas las cuentas" })]),
+    el("p", { className: "hint", text: missing
+      ? "Los números en dorado son sugeridos según tu plan (fondeada 75, challenge 100, propia 10). Revisalos y tocá Guardar todo. Saldo meta y saldo mínimo son opcionales."
+      : "Cambiá el riesgo de cualquier cuenta y tocá Guardar todo." }),
+    el("div", { className: "bulk-grid" }, [...head, ...body]),
+    err, ok, save,
+  ]);
+  panel.open = missing > 0;
+  return panel;
+}

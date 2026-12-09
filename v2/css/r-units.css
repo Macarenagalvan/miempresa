@@ -24,3 +24,10 @@
 .r-calc .calc-main strong { font-size: 18px; }
 .r-calc .calc-grid { display: grid; grid-template-columns: max-content max-content; gap: 4px 28px; margin-top: 6px; }
 .r-calc .calc-table { margin-top: 12px; }
+.bulk-r summary { cursor: pointer; list-style: none; }
+.bulk-r summary::-webkit-details-marker { display: none; }
+.bulk-r summary h2 { display: inline; }
+.bulk-r summary h2::before { content: "▸ "; color: var(--accent); }
+.bulk-r[open] summary h2::before { content: "▾ "; }
+.bulk-grid { display: grid; grid-template-columns: minmax(140px, 1.4fr) 100px repeat(3, minmax(110px, 1fr)); gap: 8px 14px; align-items: center; margin: 12px 0; }
+.bulk-grid .input.is-suggested { color: var(--accent); border-color: var(--accent); }

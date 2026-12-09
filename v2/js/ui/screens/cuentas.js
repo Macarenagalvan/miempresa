@@ -1,6 +1,6 @@
 import { uiLabel } from '../labels.js';
 import { accountOverview, link, label, money } from "../journal-insights.js";
-import { isR, fmtResult, fmtPct } from "../units.js";
+import { isR, fmtResult, fmtPct, bulkRPanel } from "../units.js";
 import { toR, toPct } from "../../domain/r-units.js";
 import { el } from "../render.js";
 import { deleteButton } from '../delete-button.js';
@@ -49,6 +49,7 @@ export async function renderCuentas(ctx) {
       ]),
       el("div", { className: "acct-groups" }, list),
     ]),
+    bulkRPanel(rows),
     await accountOverview(ctx),
     el("section", { className: "panel" }, [el("h2", {text:"Traer operaciones del broker"}), link("Importar operaciones", "importar")]),
     ...(await renderFondeo({ ...ctx, route: { ...ctx.route, rest: "" } })),
@@ -118,7 +119,7 @@ function accountCard(a, active, movements, trades) {
       ? el("span", { className: "acct-card-bal num", text: toR(delta, a) == null ? "Sin 1R" : fmtResult(delta, a, { noPct: true }) })
       : el("span", { className: "acct-card-bal num", text: money(bal, a.currency) }),
     isR()
-      ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: toR(delta, a) == null ? "Configurá el 1R en la cuenta" : fmtPct(toPct(delta, a)) + " desde el inicio" })
+      ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: toR(delta, a) == null ? "Configurá el 1R más abajo" : fmtPct(toPct(delta, a)) + " desde el inicio" })
       : showDelta ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: (delta > 0 ? "+" : "") + money(delta, a.currency) + " desde el inicio" }) : null,
   ]);
   open.addEventListener("click", () => go("cuenta/" + a.id));
