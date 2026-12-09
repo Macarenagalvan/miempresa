@@ -1,4 +1,5 @@
 // Portada de "Hoy": saludo RGM, registro en un toque, semana y racha.
+import { isR, fmtResult } from "../units.js";
 import { el } from "../render.js";
 import { go } from "../router.js";
 import { greetingLine, longDate } from "../identity.js";
@@ -129,7 +130,7 @@ export async function hoyPulse(ctx) {
           el("strong", { text: `${t.asset || "—"} ${t.direction === "LONG" ? "long" : t.direction === "SHORT" ? "short" : ""}` }),
           el("small", { text: acc ? shortName(acc.name) : "" }),
         ]),
-        el("span", { className: "todo-pnl " + (net > 0 ? "is-win" : net < 0 ? "is-loss" : ""), text: Number.isFinite(net) ? fmtMoney(net, acc?.currency) : "—" }),
+        el("span", { className: "todo-pnl " + (net > 0 ? "is-win" : net < 0 ? "is-loss" : ""), text: Number.isFinite(net) ? (isR() ? fmtResult(net, acc, { noPct: true }) : fmtMoney(net, acc?.currency)) : "—" }),
         el("span", { className: "todo-miss", text: "Falta: " + miss.join(", ") }),
       ]);
     }),

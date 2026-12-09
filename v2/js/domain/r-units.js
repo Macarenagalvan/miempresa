@@ -1,0 +1,129 @@
+// Pensar en R y en % en vez de dinero.
+// 1R = lo que Maca arriesga por operación en una cuenta (account.riskPerTrade, en la moneda de la cuenta).
+// Funciones puras: no tocan la base de datos.
+
+function num(v) {
+  if (v === "" || v == null) return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** 1R de la cuenta, o null si todavía no lo configuró. */
+export function oneR(account) {
+  const n = num(account && account.riskPerTrade);
+  return n != null && n > 0 ? n : null;
+}
+
+/** Convierte un importe de la cuenta a R. null si falta el 1R. */
+export function toR(amount, account) {
+  const r = oneR(account);
+  const n = num(amount);
+  if (r == null || n == null) return null;
+  return n / r;
+}
+
+/** Porcentaje que representa un importe sobre el capital inicial de la cuenta. */
+export function toPct(amount, account) {
+  const base = num(account && account.initialAmount);
+  const n = num(amount);
+  if (!base || n == null) return null;
+  return (n / base) * 100;
+}
+
+/** Resultado de una operación medido con el 1R fijo de su cuenta. */
+export function tradeR(trade, account) {
+  if (!trade || trade.netPnl == null || trade.netPnl === "") return null;
+  return toR(trade.netPnl, account);
+}
+
+/**
+ * Cuántos R faltan para la meta y cuántos R de colchón quedan.
+ * Usa lo que Maca cargó en la cuenta (saldo meta / saldo mínimo) y,
+ * si no lo cargó, lo que diga el challenge vinculado (% objetivo / % pérdida máx.).
+ */
+export function rGoals({ account, balance, challenge = null, avgWinR = 2 }) {
+  const r = oneR(account);
+  const initial = num(account && account.initialAmount);
+  const bal = num(balance);
+  const out = {
+    oneR: r,
+    oneRPct: r != null && initial ? (r / initial) * 100 : null,
+    profit: bal != null && initial != null ? bal - initial : null,
+    profitR: null,
+    goal: null,
+    floor: null,
+    daily: null,
+  };
+  if (r == null || bal == null || initial == null) return out;
+  out.profitR = (bal - initial) / r;
+
+  let targetBalance = num(account.targetBalance);
+  let targetSource = "account";
+  if (targetBalance == null && challenge && num(challenge.profitTargetPct) != null) {
+    targetBalance = initial * (1 + Number(challenge.profitTargetPct) / 100);
+    targetSource = "challenge";
+  }
+  if (targetBalance != null) {
+    const leftAmount = targetBalance - bal;
+    const leftR = leftAmount / r;
+    out.goal = {
+      targetBalance,
+      source: targetSource,
+      leftAmount,
+      leftR,
+      reached: leftAmount <= 0,
+      winsNeeded: leftAmount <= 0 ? 0 : Math.ceil(leftR / (avgWinR > 0 ? avgWinR : 2) - 1e-9),
+      progress: targetBalance > initial ? Math.max(0, Math.min(1, (bal - initial) / (targetBalance - initial))) : null,
+    };
+  }
+
+  let floorBalance = num(account.floorBalance);
+  let floorSource = "account";
+  if (floorBalance == null && challenge && num(challenge.maxDrawdownPct) != null) {
+    floorBalance = initial * (1 - Number(challenge.maxDrawdownPct) / 100);
+    floorSource = "challenge";
+  }
+  if (floorBalance != null) {
+    const roomAmount = bal - floorBalance;
+    const roomR = roomAmount / r;
+    out.floor = {
+      floorBalance,
+      source: floorSource,
+      roomAmount,
+      roomR,
+      lossesLeft: Math.max(0, Math.floor(roomR + 1e-9)),
+      danger: roomR < 3,
+    };
+  }
+
+  if (challenge && num(challenge.maxDailyLossPct) != null) {
+    const amount = initial * Number(challenge.maxDailyLossPct) / 100;
+    out.daily = { amount, r: amount / r };
+  }
+  return out;
+}
+
+/** Tamaño de posición para que el stop valga 1R. */
+export function positionSize({ riskAmount, stopPoints, pointValue, step = 1, min = step }) {
+  const risk = num(riskAmount);
+  const pts = num(stopPoints);
+  const pv = num(pointValue);
+  if (risk == null || pts == null || pv == null || risk <= 0 || pts <= 0 || pv <= 0) return null;
+  const exact = risk / (pts * pv);
+  const st = num(step) > 0 ? Number(step) : 1;
+  const size = Math.floor(exact / st + 1e-9) * st;
+  const rounded = Number(size.toFixed(4));
+  const minSize = num(min) > 0 ? Number(min) : st;
+  const tooBig = rounded < minSize;
+  const usedSize = tooBig ? minSize : rounded;
+  const realRisk = usedSize * pts * pv;
+  return {
+    exact,
+    size: rounded,
+    tooBig,
+    usedSize,
+    realRisk,
+    realR: realRisk / risk,
+    maxStopForMin: risk / (minSize * pv),
+  };
+}

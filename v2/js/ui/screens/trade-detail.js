@@ -1,3 +1,4 @@
+import { isR, fmtResult } from "../units.js";
 import { el } from "../render.js";
 import { field } from "../forms/observation.js";
 import { getTrade } from "../../storage/repos/trades.js";
@@ -179,7 +180,7 @@ async function renderCard(trade, setup, asr) {
 // Franja de arriba: lo que querés reconocer de un vistazo.
 function tradeStrip(trade, account) {
   const cur = account?.currency || "USD";
-  const pnl = trade.netPnl == null ? "Sin dato" : (trade.netPnl > 0 ? "+" : "") + Number(trade.netPnl).toFixed(2).replace(".", ",") + " " + cur;
+  const pnl = trade.netPnl == null ? "Sin dato" : isR() ? fmtResult(trade.netPnl, account) : (trade.netPnl > 0 ? "+" : "") + Number(trade.netPnl).toFixed(2).replace(".", ",") + " " + cur;
   const r = trade.rrRealized == null ? "Sin dato" : (trade.rrRealized > 0 ? "+" : "") + Number(trade.rrRealized).toFixed(2) + " R";
   const tone = trade.result === "WIN" ? "is-win" : trade.result === "LOSS" ? "is-loss" : trade.result === "BE" ? "is-be" : "";
   const when = (trade.sourceRef?.sessionDate || localDateTimeValue(trade.closedAt || trade.openedAt) || "").replace("T", " ");
@@ -191,8 +192,8 @@ function tradeStrip(trade, account) {
       el("span", { className: "meta", text: [when, account ? account.name : null].filter(Boolean).join(" · ") }),
     ]),
     el("div", { className: "trade-strip-nums" }, [
-      el("div", {}, [el("span", { className: "meta", text: "P&L" }), el("strong", { className: "num " + (trade.netPnl == null ? "is-empty" : tone), text: pnl })]),
-      el("div", {}, [el("span", { className: "meta", text: "Resultado en R" }), el("strong", { className: "num " + (trade.rrRealized == null ? "is-empty" : tone), text: r })]),
+      el("div", {}, [el("span", { className: "meta", text: isR() ? "Resultado (con tu 1R)" : "P&L" }), el("strong", { className: "num " + (trade.netPnl == null ? "is-empty" : tone), text: pnl })]),
+      el("div", {}, [el("span", { className: "meta", text: isR() ? "R según el stop" : "Resultado en R" }), el("strong", { className: "num " + (trade.rrRealized == null ? "is-empty" : tone), text: r })]),
     ]),
   ]);
 }

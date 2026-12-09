@@ -1,3 +1,5 @@
+import { listAccounts } from "../../storage/repos/accounts.js";
+import { isR, fmtResult, fmtBalance } from "../units.js";
 import { accountOverview } from "../journal-insights.js";
 import { el } from "../render.js";
 import { listStageTrades } from "../../domain/trade.js";
@@ -350,6 +352,7 @@ export async function renderHoy(ctx, mode = "hoy") {
   const open = real.filter((t) => t.lifecycle === Lifecycle.OPEN && !t.isDraft);
   const closedToday = real.filter((t) => t.lifecycle === Lifecycle.CLOSED && isLocalDay(t.closedAt, today));
   const active = await getActiveAccount();
+  const accById = Object.fromEntries((await listAccounts()).map((a) => [a.id, a]));
   const ideas = (await listActiveSetups(ctx.stage.id))
     .filter((s) => FOLLOW_STATUSES.includes(s.status));
 
@@ -358,7 +361,7 @@ export async function renderHoy(ctx, mode = "hoy") {
     const bal = await balanceFor(active.id);
     accountBlock = el("p", {
       className: "meta num",
-      text: active.name + " · " + contextLabel(active.context) + " · " + bal + " " + active.currency,
+      text: active.name + " · " + contextLabel(active.context) + " · " + (isR() ? fmtBalance(bal, active) + " desde el inicio" : bal + " " + active.currency),
     });
   }
 
@@ -382,7 +385,7 @@ export async function renderHoy(ctx, mode = "hoy") {
       el("strong", { text: t.asset }),
       el("span", { text: contextLabel(t.context) }),
       el("span", { text: t.result || "-" }),
-      el("span", { className: "num", text: t.netPnl == null ? "-" : String(t.netPnl) }),
+      el("span", { className: "num", text: t.netPnl == null ? "-" : (isR() ? fmtResult(t.netPnl, accById[t.accountId], { noPct: true }) : String(t.netPnl)) }),
     ], "trade/" + t.id, tone);
   });
 

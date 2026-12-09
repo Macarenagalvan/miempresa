@@ -46,6 +46,7 @@
     import { run as runBackupImages } from "./backup-images.test.js";
     import { run as runBacktestingUI } from "./backtesting-ui.test.js";
     import { run as runRrPreview } from "./rr-preview.test.js";
+    import { run as runRUnits } from "./r-units.test.js";
     import { run as runRelease } from "./release-workflows.test.js";
     import { run as runReleaseSync } from "./release-sync.test.js";
     import { run as runBacktestImport } from "./backtest-import.test.js";
@@ -99,6 +100,7 @@
       .then(() => runBackupImages())
       .then(() => runBacktestingUI())
       .then(() => runRrPreview())
+      .then(() => runRUnits())
       .then(() => runRelease())
       .then(() => runReleaseSync())
       .then(() => runBacktestImport())

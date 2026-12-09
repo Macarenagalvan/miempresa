@@ -1,5 +1,6 @@
 import { uiLabel } from '../labels.js';
 import { money, label } from "../journal-insights.js";
+import { isR, fmtResult } from "../units.js";
 import { el } from "../render.js";
 import { listStageTrades } from "../../domain/trade.js";
 import { asrStatusLabel, isAsrPending, listStageAsrs } from "../../domain/asr.js";
@@ -94,7 +95,7 @@ export async function renderHistorial(ctx) {
         el("span", { text: `${t.direction || "—"} · ${t.process?.family ? labelOf(FAMILIES, t.process.family) : (t.strategy && t.strategy !== "UNCLASSIFIED" ? strategyLabel(t.strategy) : "—")}` }),
         stateBadge(t),
         el("span", { text: t.result || "—" }),
-        el("span", { className: "num", text: t.netPnl == null ? "—" : money(t.netPnl, accounts.find(a=>a.id===t.accountId)?.currency || "") }),
+        el("span", { className: "num", text: t.netPnl == null ? "—" : (isR() ? fmtResult(t.netPnl, accounts.find(a=>a.id===t.accountId), { noPct: true }) : money(t.netPnl, accounts.find(a=>a.id===t.accountId)?.currency || "")) }),
         el("span", { className: "num", text: r }),
       ]);
       item.addEventListener("click", () => go("trade/" + t.id));
@@ -139,7 +140,7 @@ export async function renderHistorial(ctx) {
       stageEmpty
         ? null
         : el("p", { className: "meta historial-count", text: `${rows.length} operaciones` }),
-      el("div", {className:"journal-hist-head", "aria-hidden":"true"}, ["Fecha","Activo","Tipo","Dirección / setup","Estado","Resultado","Neto","R"].map(text=>el("span",{text}))),
+      el("div", {className:"journal-hist-head", "aria-hidden":"true"}, ["Fecha","Activo","Tipo","Dirección / setup","Estado","Resultado",isR()?"Neto en R":"Neto",isR()?"R por stop":"R"].map(text=>el("span",{text}))),
       el("div", { className: "list table-wrap" }, list),
     ]),
   ];

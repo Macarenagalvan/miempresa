@@ -1,5 +1,7 @@
 import { uiLabel } from '../labels.js';
 import { accountOverview, link, label, money } from "../journal-insights.js";
+import { isR, fmtResult, fmtPct } from "../units.js";
+import { toR, toPct } from "../../domain/r-units.js";
 import { el } from "../render.js";
 import { deleteButton } from '../delete-button.js';
 import { field } from "../forms/observation.js";
@@ -112,8 +114,12 @@ function accountCard(a, active, movements, trades) {
   const open = el("button", { type: "button", className: "acct-card-main", title: "Ver la cuenta" }, [
     el("span", { className: "acct-card-name", text: short }),
     short !== a.name ? el("span", { className: "acct-card-id", text: a.name }) : null,
-    el("span", { className: "acct-card-bal num", text: money(bal, a.currency) }),
-    showDelta ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: (delta > 0 ? "+" : "") + money(delta, a.currency) + " desde el inicio" }) : null,
+    isR()
+      ? el("span", { className: "acct-card-bal num", text: toR(delta, a) == null ? "Sin 1R" : fmtResult(delta, a, { noPct: true }) })
+      : el("span", { className: "acct-card-bal num", text: money(bal, a.currency) }),
+    isR()
+      ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: toR(delta, a) == null ? "Configurá el 1R en la cuenta" : fmtPct(toPct(delta, a)) + " desde el inicio" })
+      : showDelta ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: (delta > 0 ? "+" : "") + money(delta, a.currency) + " desde el inicio" }) : null,
   ]);
   open.addEventListener("click", () => go("cuenta/" + a.id));
   const mov = el("button", { type: "button", className: "acct-card-act", text: "Depósito / retiro", title: "Cargar un depósito, retiro, comisión o ajuste" });

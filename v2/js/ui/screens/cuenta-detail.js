@@ -14,6 +14,7 @@ import { createMovement, voidMovement, listAccountMovements } from "../../domain
 import { getAccount } from "../../storage/repos/accounts.js";
 import { listTrades } from "../../storage/repos/trades.js";
 import { go } from "../router.js";
+import { isR, fmtBalance, rGoalsPanel, sizeCalculator } from "../units.js";
 
 function contextLabel(ctx) {
   return uiLabel(ctx);
@@ -113,13 +114,15 @@ export async function renderCuentaDetail(ctx) {
     el("section", { className: "panel" }, [
       el("p", { className: "kicker", text: `${contextLabel(account.context)} · ${uiLabel(account.status)}` }),
       el("h1", { text: account.name }),
-      el("p", { className: "meta", text: `${account.currency} · inicial ${account.initialAmount} · saldo ${bal}` }),
+      el("p", { className: "meta", text: isR() ? `${account.currency} · ${fmtBalance(bal, account)} desde el inicio` : `${account.currency} · inicial ${account.initialAmount} · saldo ${bal}` }),
       isActive ? el("p", { className: "meta", text: "Cuenta activa" }) : null,
       field("capital inicial (corrección explícita)", initial),
       correct,
       err,
       el("div", { className: "row-actions" }, actions),
     ]),
+    await rGoalsPanel(account, bal),
+    sizeCalculator(account),
     account.status === AccountStatus.ACTIVE
       ? el("section", { className: "panel", id: "nuevo-movimiento" }, [
         el("h2", { text: "Depósito, retiro o ajuste" }),
