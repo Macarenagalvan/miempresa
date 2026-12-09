@@ -9,11 +9,13 @@ import { fetchScores, accuracy, SLOT_LABEL } from "../../domain/parte.js";
 import { el } from "../render.js";
 import { listTrades } from "../../storage/repos/trades.js";
 import { listSignals } from "../../storage/repos/signals.js";
-import { compute, computeDesk, assetFilterOptions } from "../../domain/stats.js";
+import { compute, computeDesk, assetFilterOptions, filterTrades } from "../../domain/stats.js";
 import { Context, Strategy, Direction, BlueVariant, Disposition, Resolution, strategyLabel } from "../../domain/enums.js";
 import { ALL_SESSIONS, sessionLabel } from "../../config.js";
 import { isTestRecord } from "../../domain/test-record.js";
 import { go } from "../router.js";
+import { isR } from "../units.js";
+import { oneR, tradeR } from "../../domain/r-units.js";
 
 function qs(query) {
   const parts = [];
@@ -132,6 +134,19 @@ export async function renderNumeros(ctx) {
   const currency=universe==="BACKTEST"?"simulado":currencies[0]||"";
   const stats = compute(allTrades, filters);
   if(mixed)for(const k of ['netPnl','profitFactorUsd','expectancyUsd','maxDrawdown'])stats[k]=null;
+  // Modo R: resultado, promedio y drawdown medidos con el 1R de cada cuenta.
+  const accById = Object.fromEntries(accounts.map((a) => [a.id, a]));
+  let rMode = null;
+  if (isR() && universe !== "BACKTEST") {
+    const closedM = filterTrades(allTrades, { ...filters, includeVoid: false })
+      .filter((t) => t.lifecycle === "CLOSED" && t.isDraft !== true && ["WIN", "LOSS", "BE"].includes(t.result) && t.netPnl != null && Number.isFinite(Number(t.netPnl)))
+      .sort((a, b) => String(a.closedAt || "").localeCompare(String(b.closedAt || "")));
+    const missing = closedM.filter((t) => oneR(accById[t.accountId]) == null).length;
+    const rs = closedM.map((t) => tradeR(t, accById[t.accountId])).filter((v) => v != null);
+    let cur = 0, peak = 0, dd = 0;
+    for (const v of rs) { cur += v; if (cur > peak) peak = cur; dd = Math.max(dd, peak - cur); }
+    rMode = { n: rs.length, missing, net: rs.length ? cur : null, avg: rs.length ? cur / rs.length : null, dd: rs.length ? dd : null };
+  }
   const ctxSel = select(filters.context, [["", "Todos los tipos"], [Context.LIVE, "Cuenta propia"], [Context.PROP_CHALLENGE, "Evaluación"], [Context.FUNDED, "Fondeada"], [Context.DEMO, "DEMO"], [Context.BACKTEST, "BACKTEST"]]);
   const strategy = select(filters.strategy, [["", "Todas"], ...Object.values(Strategy).map((s) => [s, label(strategyLabel(s))])]);
   strategy.setAttribute("name", "strategy");
@@ -162,15 +177,16 @@ export async function renderNumeros(ctx) {
       el("p", { className: "kicker", text: universe === "BACKTEST" ? "Pruebas históricas" : "Tus operaciones ejecutadas" }),
       el("h1", { text: "Estadísticas" }),
       el("p", { className: "meta", text: "Solo cuentan operaciones cerradas. No cuentan borradores, anuladas, estudios ni datos de prueba." }),
-      mixed ? el("p", { className: "hint", text: "Elegí una cuenta para ver importes: hay monedas distintas y no se suman entre sí." }) : null,
+      mixed && !rMode ? el("p", { className: "hint", text: "Elegí una cuenta para ver importes: hay monedas distintas y no se suman entre sí." }) : null,
+      rMode && rMode.missing ? el("p", { className: "hint", text: `Hay ${rMode.missing} operaciones de cuentas sin 1R configurado: no entran en los números en R. Configuralo en Cuentas y fondeo.` }) : null,
       el("div", { className: "journal-stat-filters" }, [field("Resultados",uni),field("Cuenta",accountSel),field("Tipo de cuenta",ctxSel),field("Activo",asset),field("Dirección",direction),field("Sesión",session),field("Desde",from),field("Hasta",to)]),
       (() => { const d = el("details", { className: "legacy-filters" }, [el("summary", { text: "Sistema de colores (anterior)" }), el("div", { className: "journal-stat-filters" }, [field("Estrategia", strategy), field("Variante", variant)])]); d.open = Boolean(filters.strategy || filters.variant); return d; })(),
       el("button", {type:"button",className:"ghost",text:"Limpiar filtros",onclick:()=>go("numeros")}),
       el("div", { className: "metrics metrics-key" }, [
-        metric("Resultado neto", stats.netPnl, "n", `${stats.nMoney} operaciones · ${currency}`),
+        rMode ? metric("Resultado en R", rMode.net, "r", `${rMode.n} operaciones con 1R de su cuenta` + (rMode.missing ? ` · ${rMode.missing} sin 1R` : "")) : metric("Resultado neto", stats.netPnl, "n", `${stats.nMoney} operaciones · ${currency}`),
         metric("Winrate", stats.winRate, "pct", `WIN / (WIN + LOSS): ${stats.nWins}/${stats.nDecided}; BE excluido`),
         metric("Expectativa en R", stats.expectancyR, "r", `${stats.nR} con riesgo conocido`),
-        metric("Drawdown máximo", stats.maxDrawdown, "n", "Calculado al cierre de cada operación"),
+        rMode ? metric("Drawdown máximo en R", rMode.dd, "r", "Caída máxima desde un pico, en R") : metric("Drawdown máximo", stats.maxDrawdown, "n", "Calculado al cierre de cada operación"),
       ]),
       el("div", { className: "metrics metrics-rest" }, [
         metric("Operaciones cerradas", stats.nClosed),
@@ -178,11 +194,11 @@ export async function renderNumeros(ctx) {
         metric("Perdidas (LOSS)", stats.nLosses),
         metric("En equilibrio (BE)", stats.nBe),
         metric("Factor de beneficio", stats.profitFactorUsd, "n", `${stats.nMoney} operaciones · ${currency}`),
-        metric("Promedio por operación", stats.expectancyUsd, "n", `${stats.nMoney} operaciones · ${currency}`),
+        rMode ? metric("Promedio por operación", rMode.avg, "r", "En R, con el 1R de cada cuenta") : metric("Promedio por operación", stats.expectancyUsd, "n", `${stats.nMoney} operaciones · ${currency}`),
         metric("Máx. ganadas seguidas", stats.maxConsecWins),
         metric("Máx. perdidas seguidas", stats.maxConsecLosses),
       ]),
-      !mixed ? resultCharts(allTrades, filters, currency, await getAllPrep(), await getAllMid(), await getAllClose(), partScores) : null,
+      (!mixed || (rMode && !rMode.missing)) ? resultCharts(allTrades, filters, currency, await getAllPrep(), await getAllMid(), await getAllClose(), partScores, accById) : null,
       parteBox,
       el("p", { className: "hint", text: "R mide el resultado respecto del riesgo inicial. Si falta ese dato, se muestra —; no impide calcular el saldo ni el resultado neto." }),
     ]),

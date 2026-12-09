@@ -1,0 +1,26 @@
+/* Ver en R / dinero + paneles de R */
+.unit-toggle { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; }
+.unit-toggle .unit-label { font-size: 11px; color: var(--muted); padding: 0 6px 0 8px; text-transform: uppercase; letter-spacing: .06em; }
+.unit-toggle .unit-btn { min-height: 30px; padding: 0 12px; border-radius: 999px; border: 0 !important; background: transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; }
+.unit-toggle .unit-btn[aria-pressed="true"] { background: var(--accent) !important; color: #111 !important; }
+.r-overview { display: grid; gap: var(--space, 16px); }
+.r-goals .rg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+.r-goals .rg-row { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm, 8px); background: var(--elev, transparent); }
+.r-goals .rg-row strong { font-size: 24px; font-family: var(--font-num, inherit); }
+.r-goals .rg-row .kicker { margin: 0; font-size: 11px; }
+.r-goals .rg-row.is-danger { border-color: var(--loss); }
+.r-goals .rg-row.is-danger strong { color: var(--loss); }
+.r-goals .rg-goal { border-color: var(--accent); }
+.r-goals .rg-progress { width: 100%; height: 8px; accent-color: var(--accent); }
+.r-goals .rg-empty { grid-column: 1 / -1; color: var(--text); }
+.r-goals strong.is-up, .calc-grid .is-up { color: var(--win); }
+.r-goals strong.is-down, .calc-grid .is-down { color: var(--loss); }
+.rg-settings summary { cursor: pointer; color: var(--accent); font-weight: 600; margin: 4px 0 10px; }
+.rg-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 10px; }
+.rg-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.rg-field[hidden] { display: none; }
+.r-calc .calc-main { font-size: 16px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: var(--radius-sm, 8px); }
+.r-calc .calc-main.is-danger { border-color: var(--loss); }
+.r-calc .calc-main strong { font-size: 18px; }
+.r-calc .calc-grid { display: grid; grid-template-columns: max-content max-content; gap: 4px 28px; margin-top: 6px; }
+.r-calc .calc-table { margin-top: 12px; }

@@ -12,6 +12,7 @@ import {
 import { paint, currentRoute, routeList, go } from "./ui/router.js";
 import { applyIdentity } from "./ui/identity.js";
 import { bindDecimalFix } from "./ui/decimal.js";
+import { mountUnitToggle } from "./ui/units.js";
 
 function retireLegacyWorkers() {
   if (navigator.serviceWorker) {
@@ -90,6 +91,7 @@ export async function boot() {
   retireLegacyWorkers();
   bindNav();
   bindQuickActions();
+  mountUnitToggle();
   await ensureDeviceState();
   await restoreAuthSession().catch(() => {});
   const pulled = await bootstrapFromCloudIfEmpty().catch(() => ({ applied: false }));
