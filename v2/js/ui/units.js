@@ -82,6 +82,7 @@ export function effectiveAccount(account, movements, trades) {
   const out = { ...account };
   if (out.targetBalance == null || out.targetBalance === "") { out.targetBalance = sug.targetBalance; out.targetAuto = true; }
   if (out.floorBalance == null || out.floorBalance === "") { out.floorBalance = sug.floorBalance; out.floorAuto = true; }
+  if (sug.dailyLoss != null && (out.dailyLossAmount == null || out.dailyLossAmount === "")) out.dailyLossAmount = sug.dailyLoss;
   return out;
 }
 
@@ -174,7 +175,7 @@ export async function rGoalsPanel(rawAccount, balance, onSaved) {
       lines.push(el("div", { className: "rg-row" }, [
         el("span", { className: "kicker", text: "Pérdida máxima del día" }),
         el("strong", { className: "num", text: fmtR(g.daily.r, false) }),
-        el("small", { className: "meta", text: "Regla de la firma" }),
+        el("small", { className: "meta", text: "Regla de la firma: si perdés esto en un día, se corta el día" }),
       ]));
     }
     if (!g.goal && !g.floor) {

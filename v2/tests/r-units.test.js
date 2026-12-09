@@ -54,6 +54,11 @@ export async function runLucid() {
   check(s2.floorBalance === 25100, "se congela en inicial + 100");
   const f = lucidFlexSuggestion({ name: "LFF02597421420001", initialAmount: 25000 }, []);
   check(f.kind === "FUNDED" && f.targetBalance === 27000, "fondeada: meta del retiro máximo");
-  check(lucidFlexSuggestion({ name: "LDE02597421420001", initialAmount: 25000 }, []) === null, "Daily no se adivina");
+  // Panel de Lucid (Daily EOD 25K): mejor cierre 25.345 → mínimo 24.345, meta 26.250, diario 600.
+  const d = lucidFlexSuggestion({ name: "LDE02597421420001", initialAmount: 25000 }, [{ date: "2026-12-03T15:00:00Z", amount: 345 }, { date: "2026-12-04T15:00:00Z", amount: -170 }]);
+  check(d.kind === "DAILY_EVAL" && d.targetBalance === 26250 && d.floorBalance === 24345 && d.dailyLoss === 600, "Daily EOD 25K");
+  const { rGoals } = await import("../js/domain/r-units.js");
+  const gd = rGoals({ account: { initialAmount: 25000, riskPerTrade: 100, targetBalance: d.targetBalance, floorBalance: d.floorBalance, dailyLossAmount: 600 }, balance: 25175 });
+  check(Math.abs(gd.goal.leftR - 10.75) < 1e-9 && Math.abs(gd.floor.roomR - 8.3) < 1e-9 && gd.daily.r === 6, "Daily como en Lucid: faltan 1.075, colchón 830");
   check(lucidFlexSuggestion({ name: "Vantage", initialAmount: 500 }, []) === null, "otras cuentas no");
 }
