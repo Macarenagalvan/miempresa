@@ -127,3 +127,49 @@ export function positionSize({ riskAmount, stopPoints, pointValue, step = 1, min
     maxStopForMin: risk / (minSize * pv),
   };
 }
+
+// Reglas publicadas de LucidFlex por tamaño: meta del challenge, pérdida máxima (EOD trailing)
+// y ganancia necesaria para cobrar el retiro máximo (50% de la ganancia, con tope por tamaño).
+const LUCID_FLEX = {
+  25000: { target: 1250, mll: 1000, payoutProfit: 2000 },
+  50000: { target: 3000, mll: 2000, payoutProfit: 4000 },
+  100000: { target: 6000, mll: 3000, payoutProfit: 5000 },
+  150000: { target: 9000, mll: 4500, payoutProfit: 6000 },
+};
+
+function localDay(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso || "").slice(0, 10);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+/**
+ * Sugerencia de saldo meta y saldo mínimo para cuentas LucidFlex (nombre LFE… = challenge, LFF… = fondeada).
+ * El saldo mínimo imita el límite EOD trailing: mayor saldo de cierre de día − pérdida máxima,
+ * y nunca por encima de inicial + 100 (donde Lucid lo congela). Es una aproximación.
+ * events: [{ date, amount }] con operaciones cerradas y movimientos de la cuenta.
+ */
+export function lucidFlexSuggestion(account, events = []) {
+  if (!account) return null;
+  const name = String(account.name || "").toUpperCase();
+  const kind = /^LFE/.test(name) ? "EVAL" : /^LFF/.test(name) ? "FUNDED" : null;
+  if (!kind) return null;
+  const initial = Number(account.initialAmount);
+  const rules = LUCID_FLEX[initial];
+  if (!rules) return null;
+  const byDay = new Map();
+  for (const e of events) {
+    const n = Number(e && e.amount);
+    if (!e || !e.date || !Number.isFinite(n)) continue;
+    const k = localDay(e.date);
+    byDay.set(k, (byDay.get(k) || 0) + n);
+  }
+  let bal = initial, peak = initial;
+  for (const k of [...byDay.keys()].sort()) {
+    bal += byDay.get(k);
+    if (bal > peak) peak = bal;
+  }
+  const floorBalance = Math.round(Math.min(peak - rules.mll, initial + 100) * 100) / 100;
+  const targetBalance = initial + (kind === "EVAL" ? rules.target : rules.payoutProfit);
+  return { kind, targetBalance, floorBalance };
+}
