@@ -1,7 +1,10 @@
 import { uiLabel } from '../labels.js';
 import { accountOverview, link, label, money } from "../journal-insights.js";
 import { isR, fmtResult, fmtPct, bulkRPanel } from "../units.js";
-import { toR, toPct } from "../../domain/r-units.js";
+import { toR, toPct, rGoals } from "../../domain/r-units.js";
+import { listChallenges } from "../../storage/repos/challenges.js";
+
+let challengeById = {};
 import { el } from "../render.js";
 import { deleteButton } from '../delete-button.js';
 import { field } from "../forms/observation.js";
@@ -36,6 +39,7 @@ export async function renderCuentas(ctx) {
   const active = await getActiveAccount();
   const movements = await listMovements();
   const trades = await listTrades();
+  challengeById = Object.fromEntries((await listChallenges().catch(() => [])).map((c) => [c.id, c]));
   const list = rows.length ? accountGroups(rows, active, movements, trades) : [el("div", { className: "empty-block" }, [
       el("p", { className: "empty", text: "Todavía no agregaste una cuenta." }),
       el("p", { className: "hint", text: "Usá el capital inicial, antes de las operaciones que vas a importar." }),
@@ -122,6 +126,8 @@ function accountCard(a, active, movements, trades) {
       ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: toR(delta, a) == null ? "Configurá el 1R más abajo" : fmtPct(toPct(delta, a)) + " desde el inicio" })
       : showDelta ? el("span", { className: "acct-card-delta " + (delta > 0 ? "up" : delta < 0 ? "down" : ""), text: (delta > 0 ? "+" : "") + money(delta, a.currency) + " desde el inicio" }) : null,
   ]);
+  const goals = a.status === "ARCHIVED" ? null : goalsLine(a, bal);
+  if (goals) open.append(goals);
   open.addEventListener("click", () => go("cuenta/" + a.id));
   const mov = el("button", { type: "button", className: "acct-card-act", text: "Depósito / retiro", title: "Cargar un depósito, retiro, comisión o ajuste" });
   mov.addEventListener("click", () => go("cuenta/" + a.id + "?mov=1"));
@@ -132,6 +138,28 @@ function accountCard(a, active, movements, trades) {
     open,
     el("div", { className: "acct-card-actions" }, a.status === "ARCHIVED" ? [del] : [mov, del]),
   ]);
+}
+
+// Meta y colchón en R, dentro de la tarjeta.
+function goalsLine(a, bal) {
+  const g = rGoals({ account: a, balance: bal, challenge: a.challengeId ? challengeById[a.challengeId] : null });
+  if (g.oneR == null) return null;
+  const r1 = (n) => Number(n).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "R";
+  const word = a.context === "FUNDED" ? "el retiro" : a.context === "PROP_CHALLENGE" ? "pasar" : "la meta";
+  const parts = [];
+  if (g.goal) {
+    parts.push(el("span", { className: "acct-goal" + (g.goal.reached ? " is-done" : "") }, [
+      el("strong", { text: g.goal.reached ? "Meta alcanzada" : "Faltan " + r1(g.goal.leftR) }),
+      el("small", { text: g.goal.reached ? "" : " para " + word }),
+    ]));
+    if (g.goal.progress != null) parts.push(el("span", { className: "acct-goal-bar" }, [el("i", { style: "width:" + Math.round(g.goal.progress * 100) + "%" })]));
+  }
+  if (g.floor) parts.push(el("span", { className: "acct-floor" + (g.floor.danger ? " is-danger" : "") }, [el("small", { text: "Colchón " }), el("strong", { text: r1(g.floor.roomR) })]));
+  if (!parts.length) {
+    if (a.context !== "FUNDED" && a.context !== "PROP_CHALLENGE") return null;
+    parts.push(el("small", { className: "acct-goal-empty", text: "Sin saldo meta cargado" }));
+  }
+  return el("span", { className: "acct-goals" }, parts);
 }
 
 function accountGroups(rows, active, movements, trades) {

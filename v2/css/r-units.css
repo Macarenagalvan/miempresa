@@ -31,3 +31,11 @@
 .bulk-r[open] summary h2::before { content: "▾ "; }
 .bulk-grid { display: grid; grid-template-columns: minmax(140px, 1.4fr) 100px repeat(3, minmax(110px, 1fr)); gap: 8px 14px; align-items: center; margin: 12px 0; }
 .bulk-grid .input.is-suggested { color: var(--accent); border-color: var(--accent); }
+.acct-goals { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); width: 100%; text-align: left; }
+.acct-goal strong { color: var(--accent); font-size: 14px; }
+.acct-goal small, .acct-floor small, .acct-goal-empty { color: var(--muted); font-size: 12px; }
+.acct-goal.is-done strong { color: var(--win); }
+.acct-goal-bar { display: block; height: 5px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.acct-goal-bar i { display: block; height: 100%; background: var(--accent); }
+.acct-floor strong { font-size: 13px; }
+.acct-floor.is-danger strong, .acct-floor.is-danger small { color: var(--loss); }
