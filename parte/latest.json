@@ -1,27 +1,41 @@
 {
   "date": "2026-12-09",
-  "slot": "am",
-  "createdAt": "2026-12-09T06:52:39Z",
+  "slot": "pm",
+  "createdAt": "2026-12-09T13:55:00Z",
   "bias": "EN_CONTRA",
-  "biasNote": "Futuros del Nasdaq −1,1% por miedo a la IA antes de la Fed. A las 20:00 se espera suba de 25 pb (a 4,00-4,25%) con dot plot y conferencia de Warsh 20:30; el 10Y en 5% pesa. Nvidia tiene que presentar hoy el 10-Q demorado y Broadcom reporta tras el cierre: día de volatilidad en ambos sentidos. No es feriado en EE. UU. Contexto, no señal.",
+  "biasNote": "Chips arrastran al NQ antes de una Fed que sube tasas. Los futuros del Nasdaq recortaron (de −1,1% a ~−0,4/−0,8%), pero el SOXX sigue ~−2% y el 10Y está en 5%. Suba de 25 pb a 4,00-4,25% descontada (>95%): el movimiento lo da el dot plot y el tono de Warsh. Nvidia aún no presentó el 10-Q demorado y Broadcom/Adobe reportan tras el cierre. No es feriado en EE. UU. Contexto, no señal.",
   "events": [
     {
-      "time": "20:00",
-      "title": "Decisión FOMC + proyecciones/dot plot (se descuenta +25 pb)",
-      "impact": "high",
+      "time": "16:00",
+      "title": "Ventas de viviendas usadas nov. (esp. −2% m/m)",
+      "impact": "medium",
       "confirmed": false,
-      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/warsh-press-conference-preview-december-9-2026"
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
+    },
+    {
+      "time": "16:30",
+      "title": "Inventarios de crudo EIA",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.tipranks.com/news/stock-market-today-dec-9-futures-waver-ahead-of-feds-interest-rate-decision"
+    },
+    {
+      "time": "20:00",
+      "title": "Decisión FOMC + dot plot (esp. +25 pb a 4,00-4,25%)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://premarketdaily.com/2026/12/09/fed-rate-decision-and-broadcom-earnings-put-markets-on-edge/"
     },
     {
       "time": "20:30",
       "title": "Conferencia de prensa de Warsh",
       "impact": "high",
-      "confirmed": false,
-      "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+      "confirmed": true,
+      "url": "https://premarketdaily.com/2026/12/09/fed-rate-decision-and-broadcom-earnings-put-markets-on-edge/"
     },
     {
       "time": "14:30",
-      "title": "Jue 10/12: CPI noviembre EE. UU. + subsidios por desempleo",
+      "title": "Jue 10/12: CPI noviembre + subsidios por desempleo",
       "impact": "high",
       "confirmed": true,
       "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
@@ -30,66 +44,66 @@
   "earnings": [
     {
       "company": "Broadcom",
-      "when": "hoy después del cierre (call 23:00)",
-      "note": "clave para chips IA tras la mañana de dudas",
-      "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+      "when": "hoy después del cierre",
+      "note": "termómetro de chips IA; acción −21% en 6 meses",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
     },
     {
       "company": "Adobe",
       "when": "hoy después del cierre",
-      "note": "software; call 23:00",
-      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/warsh-press-conference-preview-december-9-2026"
+      "note": "opciones implican ±9,8%",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
     },
     {
       "company": "Nvidia",
-      "when": "hoy (plazo del 10-Q)",
-      "note": "10-Q demorado por 'debilidades materiales' en controles internos; dice que lo presenta hoy",
-      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-fall-on-ai-worries,-treasuries-gain:-markets-wrap/92509541"
+      "when": "hoy (10-Q demorado)",
+      "note": "todavía no presentado; revisión de controles internos",
+      "url": "https://www.tipranks.com/news/stock-market-today-dec-9-futures-waver-ahead-of-feds-interest-rate-decision"
     }
   ],
   "overnight": [
-    "Futuros Nasdaq 100 −1,1%, S&P −0,6%; Nvidia llegó a −1,8% en la noche.",
-    "Asia en rojo: MSCI Asia-Pacífico −0,9%, Corea y Taiwán lideran caídas; Hang Seng −1%.",
-    "RBNZ subió tasas como se esperaba y anticipa más subas; kiwi +0,4%.",
-    "Bitcoin ~47.000 USD; spread de bonos perpetuos de SoftBank en récord."
+    "Futuros Nasdaq 100 llegaron a −1,1%; antes de la apertura recortan a ~−0,4/−0,8%.",
+    "Semis débiles: SOXX ~−2% en premarket por Nvidia y temores de exportación.",
+    "Lululemon −6/−9% tras resultados; Boeing baja por recorte de personal.",
+    "Europa floja en operatoria fina previa a la Fed; WTI ~82 USD, oro ~3.750."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "5,00%",
-      "note": "baja 3 pb, alto"
+      "value": "5,02%",
+      "note": "en 5%, presiona"
     },
     {
       "name": "DXY",
-      "value": "~104,7",
-      "note": "dólar sin cambios"
+      "value": "~105",
+      "note": "firme antes Fed"
     },
     {
       "name": "VIX",
-      "value": "~23",
-      "note": "elevado, previo a Fed"
+      "value": "~22",
+      "note": "elevado, previo Fed"
     }
   ],
   "alerts": [
-    "Hoy FOMC 20:00 y Warsh 20:30: volatilidad fuerte esperable.",
-    "Broadcom y Adobe tras el cierre; CPI mañana 14:30."
+    "FOMC 20:00 y Warsh 20:30: picos de volatilidad y spreads amplios.",
+    "Broadcom y Adobe tras el cierre; un 10-Q de Nvidia puede salir en cualquier momento."
   ],
   "sources": [
     {
-      "title": "Bloomberg vía Swissinfo - Markets Wrap 9 dic",
-      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-fall-on-ai-worries,-treasuries-gain:-markets-wrap/92509541"
+      "title": "Yahoo Finance - Stock market today 9 dic",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
     },
     {
-      "title": "Bloomberg vía Swissinfo - Markets Wrap (primera versión)",
-      "url": "https://www.swissinfo.ch/eng/nasdaq-futures-fall-on-ai-trade-woes,-kiwi-gains:-markets-wrap/92509541"
+      "title": "TipRanks - Futures waver ahead of Fed",
+      "url": "https://www.tipranks.com/news/stock-market-today-dec-9-futures-waver-ahead-of-feds-interest-rate-decision"
     },
     {
-      "title": "Admiral Markets - Preview Fed 9 dic 2026",
-      "url": "https://admiralmarkets.com/education/articles/fundamental-analysys/warsh-press-conference-preview-december-9-2026"
+      "title": "PremarketDaily - Fed y Broadcom",
+      "url": "https://premarketdaily.com/2026/12/09/fed-rate-decision-and-broadcom-earnings-put-markets-on-edge/"
     },
     {
-      "title": "Regards of Wall Street - Semana 7-11 dic",
-      "url": "https://www.regardsofwallstreet.com/news/stock-market-week-ahead-december-7-2026"
+      "title": "FXStreet - DXY retoma 105",
+      "url": "https://www.fxstreet.com/news/us-dollar-index-dxy-retakes-10500-as-focus-shifts-to-fomc-meeting-us-cpi-202612070331"
     },
     {
       "title": "BLS - Calendario diciembre 2026",
