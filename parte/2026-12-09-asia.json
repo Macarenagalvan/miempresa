@@ -1,0 +1,88 @@
+{
+    "date": "2026-12-09",
+    "slot": "asia",
+    "createdAt": "2026-12-09T22:55:00Z",
+    "bias": "A_FAVOR",
+    "biasNote": "Broadcom pulveriz\u00f3 estimaciones y sube ~2,9% after hours. Wall Street absorbi\u00f3 una Fed halcona (+25 pb a 4,00-4,25%, dot plot con dos subas m\u00e1s en 2027) y cerr\u00f3 con Nasdaq +0,16% y semis fuertes (SMH +3%). El riesgo grande es el CPI de ma\u00f1ana 14:30 (esp. 3,7% a/a, n\u00facleo 2,9%). No es feriado en EE. UU. Contexto, no se\u00f1al.",
+    "events": [
+        {
+            "time": "00:50",
+            "title": "Jap\u00f3n PPI noviembre (esp. 7,2% a/a)",
+            "impact": "medium",
+            "confirmed": false,
+            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
+        },
+        {
+            "time": "14:30",
+            "title": "ma\u00f1ana CPI noviembre EE. UU. (esp. 3,7% a/a, n\u00facleo 2,9%)",
+            "impact": "high",
+            "confirmed": false,
+            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+        },
+        {
+            "time": "14:30",
+            "title": "ma\u00f1ana Pedidos iniciales de desempleo (esp. 193K)",
+            "impact": "medium",
+            "confirmed": false,
+            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
+        }
+    ],
+    "earnings": [
+        {
+            "company": "Broadcom",
+            "when": "hoy despu\u00e9s del cierre",
+            "note": "EPS 3,91 vs 3,83; ingresos 35,4B; gu\u00eda Q1 38,7B vs 37B; IA +245%. Sube ~2,9% AH",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
+        },
+        {
+            "company": "Adobe",
+            "when": "hoy despu\u00e9s del cierre",
+            "note": "gu\u00eda 2027 plana seg\u00fan titulares; reacci\u00f3n sin confirmar",
+            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+        }
+    ],
+    "overnight": [
+        "Cierre: Nasdaq +0,16%, S&P 500 +0,01%, Dow \u22120,01%; rebote en la \u00faltima hora tras caer con la Fed.",
+        "Fed +25 pb a 4,00-4,25% (12-0); dot plot ve al menos dos subas m\u00e1s en 2027. Warsh: inflaci\u00f3n 'demasiado alta'.",
+        "Micron +11%, SMH +3%; Microsoft \u22124%. Broadcom +2,9% after hours con gu\u00eda muy por encima.",
+        "Nvidia habr\u00eda presentado el 10-Q demorado (sin confirmar en detalle)."
+    ],
+    "gauges": [
+        {
+            "name": "US10Y",
+            "value": "4,94%",
+            "note": "baja tras Fed"
+        },
+        {
+            "name": "VIX",
+            "value": "20,6",
+            "note": "cede, sigue alto"
+        }
+    ],
+    "alerts": [
+        "CPI ma\u00f1ana 14:30: volatilidad fuerte y spreads amplios alrededor del dato.",
+        "Liquidez fina en Asia: los gaps por Broadcom pueden revertir."
+    ],
+    "sources": [
+        {
+            "title": "StockTitan - Stock market today 9 dic 2026",
+            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+        },
+        {
+            "title": "Vista P Global - Cierre 9 dic 2026",
+            "url": "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
+        },
+        {
+            "title": "Motley Fool - Nasdaq sube con Micron",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/"
+        },
+        {
+            "title": "Yahoo/Investing - Broadcom sube",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
+        },
+        {
+            "title": "ActionForex - Calendario semanal",
+            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
+        }
+    ]
+}

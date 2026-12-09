@@ -1,113 +1,88 @@
 {
-  "date": "2026-12-09",
-  "slot": "pm",
-  "createdAt": "2026-12-09T13:55:00Z",
-  "bias": "EN_CONTRA",
-  "biasNote": "Chips arrastran al NQ antes de una Fed que sube tasas. Los futuros del Nasdaq recortaron (de −1,1% a ~−0,4/−0,8%), pero el SOXX sigue ~−2% y el 10Y está en 5%. Suba de 25 pb a 4,00-4,25% descontada (>95%): el movimiento lo da el dot plot y el tono de Warsh. Nvidia aún no presentó el 10-Q demorado y Broadcom/Adobe reportan tras el cierre. No es feriado en EE. UU. Contexto, no señal.",
-  "events": [
-    {
-      "time": "16:00",
-      "title": "Ventas de viviendas usadas nov. (esp. −2% m/m)",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
-    },
-    {
-      "time": "16:30",
-      "title": "Inventarios de crudo EIA",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-9-futures-waver-ahead-of-feds-interest-rate-decision"
-    },
-    {
-      "time": "20:00",
-      "title": "Decisión FOMC + dot plot (esp. +25 pb a 4,00-4,25%)",
-      "impact": "high",
-      "confirmed": true,
-      "url": "https://premarketdaily.com/2026/12/09/fed-rate-decision-and-broadcom-earnings-put-markets-on-edge/"
-    },
-    {
-      "time": "20:30",
-      "title": "Conferencia de prensa de Warsh",
-      "impact": "high",
-      "confirmed": true,
-      "url": "https://premarketdaily.com/2026/12/09/fed-rate-decision-and-broadcom-earnings-put-markets-on-edge/"
-    },
-    {
-      "time": "14:30",
-      "title": "Jue 10/12: CPI noviembre + subsidios por desempleo",
-      "impact": "high",
-      "confirmed": true,
-      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
-    }
-  ],
-  "earnings": [
-    {
-      "company": "Broadcom",
-      "when": "hoy después del cierre",
-      "note": "termómetro de chips IA; acción −21% en 6 meses",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
-    },
-    {
-      "company": "Adobe",
-      "when": "hoy después del cierre",
-      "note": "opciones implican ±9,8%",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
-    },
-    {
-      "company": "Nvidia",
-      "when": "hoy (10-Q demorado)",
-      "note": "todavía no presentado; revisión de controles internos",
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-9-futures-waver-ahead-of-feds-interest-rate-decision"
-    }
-  ],
-  "overnight": [
-    "Futuros Nasdaq 100 llegaron a −1,1%; antes de la apertura recortan a ~−0,4/−0,8%.",
-    "Semis débiles: SOXX ~−2% en premarket por Nvidia y temores de exportación.",
-    "Lululemon −6/−9% tras resultados; Boeing baja por recorte de personal.",
-    "Europa floja en operatoria fina previa a la Fed; WTI ~82 USD, oro ~3.750."
-  ],
-  "gauges": [
-    {
-      "name": "US10Y",
-      "value": "5,02%",
-      "note": "en 5%, presiona"
-    },
-    {
-      "name": "DXY",
-      "value": "~105",
-      "note": "firme antes Fed"
-    },
-    {
-      "name": "VIX",
-      "value": "~22",
-      "note": "elevado, previo Fed"
-    }
-  ],
-  "alerts": [
-    "FOMC 20:00 y Warsh 20:30: picos de volatilidad y spreads amplios.",
-    "Broadcom y Adobe tras el cierre; un 10-Q de Nvidia puede salir en cualquier momento."
-  ],
-  "sources": [
-    {
-      "title": "Yahoo Finance - Stock market today 9 dic",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"
-    },
-    {
-      "title": "TipRanks - Futures waver ahead of Fed",
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-9-futures-waver-ahead-of-feds-interest-rate-decision"
-    },
-    {
-      "title": "PremarketDaily - Fed y Broadcom",
-      "url": "https://premarketdaily.com/2026/12/09/fed-rate-decision-and-broadcom-earnings-put-markets-on-edge/"
-    },
-    {
-      "title": "FXStreet - DXY retoma 105",
-      "url": "https://www.fxstreet.com/news/us-dollar-index-dxy-retakes-10500-as-focus-shifts-to-fomc-meeting-us-cpi-202612070331"
-    },
-    {
-      "title": "BLS - Calendario diciembre 2026",
-      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
-    }
-  ]
+    "date": "2026-12-09",
+    "slot": "asia",
+    "createdAt": "2026-12-09T22:55:00Z",
+    "bias": "A_FAVOR",
+    "biasNote": "Broadcom pulveriz\u00f3 estimaciones y sube ~2,9% after hours. Wall Street absorbi\u00f3 una Fed halcona (+25 pb a 4,00-4,25%, dot plot con dos subas m\u00e1s en 2027) y cerr\u00f3 con Nasdaq +0,16% y semis fuertes (SMH +3%). El riesgo grande es el CPI de ma\u00f1ana 14:30 (esp. 3,7% a/a, n\u00facleo 2,9%). No es feriado en EE. UU. Contexto, no se\u00f1al.",
+    "events": [
+        {
+            "time": "00:50",
+            "title": "Jap\u00f3n PPI noviembre (esp. 7,2% a/a)",
+            "impact": "medium",
+            "confirmed": false,
+            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
+        },
+        {
+            "time": "14:30",
+            "title": "ma\u00f1ana CPI noviembre EE. UU. (esp. 3,7% a/a, n\u00facleo 2,9%)",
+            "impact": "high",
+            "confirmed": false,
+            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+        },
+        {
+            "time": "14:30",
+            "title": "ma\u00f1ana Pedidos iniciales de desempleo (esp. 193K)",
+            "impact": "medium",
+            "confirmed": false,
+            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
+        }
+    ],
+    "earnings": [
+        {
+            "company": "Broadcom",
+            "when": "hoy despu\u00e9s del cierre",
+            "note": "EPS 3,91 vs 3,83; ingresos 35,4B; gu\u00eda Q1 38,7B vs 37B; IA +245%. Sube ~2,9% AH",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
+        },
+        {
+            "company": "Adobe",
+            "when": "hoy despu\u00e9s del cierre",
+            "note": "gu\u00eda 2027 plana seg\u00fan titulares; reacci\u00f3n sin confirmar",
+            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+        }
+    ],
+    "overnight": [
+        "Cierre: Nasdaq +0,16%, S&P 500 +0,01%, Dow \u22120,01%; rebote en la \u00faltima hora tras caer con la Fed.",
+        "Fed +25 pb a 4,00-4,25% (12-0); dot plot ve al menos dos subas m\u00e1s en 2027. Warsh: inflaci\u00f3n 'demasiado alta'.",
+        "Micron +11%, SMH +3%; Microsoft \u22124%. Broadcom +2,9% after hours con gu\u00eda muy por encima.",
+        "Nvidia habr\u00eda presentado el 10-Q demorado (sin confirmar en detalle)."
+    ],
+    "gauges": [
+        {
+            "name": "US10Y",
+            "value": "4,94%",
+            "note": "baja tras Fed"
+        },
+        {
+            "name": "VIX",
+            "value": "20,6",
+            "note": "cede, sigue alto"
+        }
+    ],
+    "alerts": [
+        "CPI ma\u00f1ana 14:30: volatilidad fuerte y spreads amplios alrededor del dato.",
+        "Liquidez fina en Asia: los gaps por Broadcom pueden revertir."
+    ],
+    "sources": [
+        {
+            "title": "StockTitan - Stock market today 9 dic 2026",
+            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
+        },
+        {
+            "title": "Vista P Global - Cierre 9 dic 2026",
+            "url": "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
+        },
+        {
+            "title": "Motley Fool - Nasdaq sube con Micron",
+            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/"
+        },
+        {
+            "title": "Yahoo/Investing - Broadcom sube",
+            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
+        },
+        {
+            "title": "ActionForex - Calendario semanal",
+            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
+        }
+    ]
 }
