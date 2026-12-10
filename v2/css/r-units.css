@@ -39,3 +39,8 @@
 .acct-goal-bar i { display: block; height: 100%; background: var(--accent); }
 .acct-floor strong { font-size: 13px; }
 .acct-floor.is-danger strong, .acct-floor.is-danger small { color: var(--loss); }
+.period-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.period-head .unit-toggle { margin-left: 0; }
+.period-rows { display: grid; grid-template-columns: minmax(130px, 1.4fr) 60px 80px 1fr 1fr; gap: 8px 16px; align-items: center; margin-top: 10px; }
+.period-rows .is-up { color: var(--win); }
+.period-rows .is-down { color: var(--loss); }

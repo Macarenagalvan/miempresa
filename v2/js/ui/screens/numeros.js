@@ -15,6 +15,7 @@ import { ALL_SESSIONS, sessionLabel } from "../../config.js";
 import { isTestRecord } from "../../domain/test-record.js";
 import { go } from "../router.js";
 import { isR } from "../units.js";
+import { periodTable } from "../period-table.js";
 import { oneR, tradeR } from "../../domain/r-units.js";
 
 function qs(query) {
@@ -147,6 +148,8 @@ export async function renderNumeros(ctx) {
     for (const v of rs) { cur += v; if (cur > peak) peak = cur; dd = Math.max(dd, peak - cur); }
     rMode = { n: rs.length, missing, net: rs.length ? cur : null, avg: rs.length ? cur / rs.length : null, dd: rs.length ? dd : null };
   }
+  const periodClosed = universe === "BACKTEST" ? [] : filterTrades(allTrades, { ...filters, includeVoid: false })
+    .filter((t) => t.lifecycle === "CLOSED" && t.isDraft !== true && t.accountId && t.netPnl != null);
   const ctxSel = select(filters.context, [["", "Todos los tipos"], [Context.LIVE, "Cuenta propia"], [Context.PROP_CHALLENGE, "Evaluación"], [Context.FUNDED, "Fondeada"], [Context.DEMO, "DEMO"], [Context.BACKTEST, "BACKTEST"]]);
   const strategy = select(filters.strategy, [["", "Todas"], ...Object.values(Strategy).map((s) => [s, label(strategyLabel(s))])]);
   strategy.setAttribute("name", "strategy");
@@ -198,6 +201,7 @@ export async function renderNumeros(ctx) {
         metric("Máx. ganadas seguidas", stats.maxConsecWins),
         metric("Máx. perdidas seguidas", stats.maxConsecLosses),
       ]),
+      universe !== "BACKTEST" ? periodTable(periodClosed, accById) : null,
       (!mixed || (rMode && !rMode.missing)) ? resultCharts(allTrades, filters, currency, await getAllPrep(), await getAllMid(), await getAllClose(), partScores, accById) : null,
       parteBox,
       el("p", { className: "hint", text: "R mide el resultado respecto del riesgo inicial. Si falta ese dato, se muestra —; no impide calcular el saldo ni el resultado neto." }),

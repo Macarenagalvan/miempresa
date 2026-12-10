@@ -306,11 +306,12 @@ const SUGGESTED_R = { FUNDED: 75, PROP_CHALLENGE: 100, LIVE: 10 };
 
 /** Pantalla para cargar el 1R (y metas) de todas las cuentas de una vez. */
 export function bulkRPanel(accounts, movements = [], trades = []) {
-  const live = (accounts || []).filter((a) => a.status !== "ARCHIVED");
+  const live = (accounts || []).slice();
   if (!live.length) return null;
   const ORDER = { FUNDED: 0, PROP_CHALLENGE: 1, LIVE: 2, DEMO: 3 };
   const TYPE = { FUNDED: "Fondeada", PROP_CHALLENGE: "Challenge", LIVE: "Propia", DEMO: "Demo" };
-  const sorted = live.slice().sort((a, b) => (ORDER[a.context] ?? 9) - (ORDER[b.context] ?? 9) || String(a.name).localeCompare(String(b.name)));
+  const arch = (a) => (a.status === "ARCHIVED" ? 1 : 0);
+  const sorted = live.slice().sort((a, b) => arch(a) - arch(b) || (ORDER[a.context] ?? 9) - (ORDER[b.context] ?? 9) || String(a.name).localeCompare(String(b.name)));
   const missing = sorted.filter((a) => oneR(a) == null).length;
   const rows = sorted.map((a) => {
     const suggested = oneR(a) == null && SUGGESTED_R[a.context] != null;
@@ -345,7 +346,7 @@ export function bulkRPanel(accounts, movements = [], trades = []) {
   });
   const head = ["Cuenta", "Tipo", "Mi 1R", "Saldo meta", "Saldo mínimo"].map((t) => el("span", { className: "meta", text: t }));
   const body = rows.flatMap((r) => [
-    el("strong", { text: r.a.name }),
+    el("strong", { text: r.a.name + (r.a.status === "ARCHIVED" ? " (archivada)" : "") }),
     el("span", { text: TYPE[r.a.context] || r.a.context }),
     r.risk, r.target, r.floor,
   ]);
