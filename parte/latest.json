@@ -1,123 +1,93 @@
 {
   "date": "2026-12-10",
-  "slot": "pm",
-  "createdAt": "2026-12-10T14:05:00Z",
+  "slot": "asia",
+  "createdAt": "2026-12-10T22:42:29Z",
   "bias": "EN_CONTRA",
-  "biasNote": "CPI en línea no alcanzó para rescatar al NQ: futuros siguen ~−1%. Con la Fed recién subiendo a 4,00-4,25%, el 10Y pegado al 5% y software golpeado por Adobe, el viento sigue en contra; un rebote de chips (Broadcom) puede frenar la caída. Ojo con Huang a las 20:00. No es feriado en EE. UU. Contexto, no señal.",
+  "biasNote": "Wall Street se desplomó ~3% y el miedo sigue alto (VIX 26). Fed que sube y anticipa más subas, dudas sobre el financiamiento de la IA (Nscale) y Nvidia −5% pesan sobre el NQ; tras una caída así puede haber rebote técnico, pero el fondo sigue en contra. Mañana no es feriado en EE. UU. y la agenda viene liviana. Contexto, no señal.",
   "events": [
     {
-      "time": "14:30",
-      "title": "CPI nov: −0,1% m/m y 3,7% a/a (en línea); core 0,2% m/m y 2,9% a/a (en línea)",
-      "impact": "high",
-      "confirmed": true,
-      "url": "https://www.investing.com/news/economic-indicators/us-consumer-prices-rise-37-yearonyear-in-november-5079480"
-    },
-    {
-      "time": "14:30",
-      "title": "Pedidos de desempleo (esp. 193K; dato no confirmado)",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-slide-ahead-of-cpi-report-jensen-huangs-congressional-hearing-124534215.html"
-    },
-    {
-      "time": "19:00",
-      "title": "Subasta Tesoro 30 años",
+      "time": "--:--",
+      "title": "China: crédito y masa monetaria de noviembre (M2, TSF, préstamos nuevos); hora no confirmada",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://algoindex.com/market-outlook/nasdaq-100-futures-26884-settle-short-27050-to-27150-december-10-2026"
+      "url": "https://www.lundgreensinvestorinsights.com/next-week-in-china-7-11-december-2026/"
     },
     {
-      "time": "20:00",
-      "title": "Jensen Huang (Nvidia) ante comité de Inteligencia de la Cámara, a puertas cerradas",
+      "time": "08:00",
+      "title": "mañana Reino Unido: PIB de octubre",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-slide-ahead-of-cpi-report-jensen-huangs-congressional-hearing-124534215.html"
+      "url": "https://www.financecalendar.com/this-week/"
     },
     {
-      "time": "20:00",
-      "title": "Presupuesto federal noviembre",
+      "time": "--:--",
+      "title": "mañana EE. UU.: sin datos de alto impacto en agenda (PPI recién el mar 15/12 14:30)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus"
+      "url": "https://www.financecalendar.com/this-week/"
     }
   ],
   "earnings": [
     {
       "company": "Costco",
-      "when": "hoy después del cierre (~22:15)",
-      "note": "EPS esp. 4,94; ingresos esp. 74,85B",
-      "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus"
-    },
-    {
-      "company": "Ciena",
-      "when": "hoy (horario no confirmado)",
-      "note": "Óptica para IA; puede mover chips/redes",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-slide-ahead-of-cpi-report-jensen-huangs-congressional-hearing-124534215.html"
-    },
-    {
-      "company": "Adobe",
-      "when": "anoche",
-      "note": "Beat pero guía FY27 floja: −5% premarket, pesa software",
-      "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus"
+      "when": "hoy después del cierre",
+      "note": "Publicó tras la campana; cifras y reacción no confirmadas",
+      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
     },
     {
       "company": "Broadcom",
-      "when": "anoche",
-      "note": "EPS 3,91 vs 3,81; ingresos 35,44B: +1,5% premarket",
-      "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus"
+      "when": "miércoles a la noche",
+      "note": "Superó estimaciones y subió en una rueda roja",
+      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
     }
   ],
   "overnight": [
-    "Europa en baja durante la mañana; Asia mixta (Nikkei +0,8%).",
-    "NQ ~26.540-26.660, −0,8%/−1,2% vs cierre de 26.884; QQQ −1,2% premarket.",
-    "CPI sin sorpresas: la nafta bajó 8,6% m/m y arrastró el general.",
-    "Nvidia plana tras el 10-Q demorado; Strategy −6% con bitcoin en baja."
+    "Cierre: Nasdaq −3,03% (23.334), S&P 500 −2,91%, Dow −3,13% (−1.587 pts); ~95% del S&P en baja.",
+    "Fed subió a 4,00-4,25% y marca al menos dos subas más en 2027; mercado ve ~80% de suba en enero.",
+    "Nscale frenó su campus de IA en West Virginia por financiamiento: golpe a Caterpillar y al tema IA.",
+    "Nvidia −5,5% tras su 10-Q (investigaciones SEC/DOJ); dólar en máximos desde mar-2025."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "4,94%",
-      "note": "cerca del 5%"
+      "value": "4,93%",
+      "note": "alto, casi 5%"
     },
     {
       "name": "DXY",
-      "value": "104,6-104,8",
-      "note": "dólar firme"
+      "value": "máx. desde mar-2025",
+      "note": "dólar muy firme"
     },
     {
       "name": "VIX",
-      "value": "~21",
-      "note": "elevado"
+      "value": "26,2",
+      "note": "salto de +26%"
     }
   ],
   "alerts": [
-    "Apertura 15:30 con gap bajista: volatilidad alta los primeros minutos.",
-    "Subasta a 30 años (19:00) y Huang (20:00) pueden mover la tarde."
+    "Volatilidad alta: VIX arriba de 25, rangos amplios en Asia y Europa.",
+    "Después de −3% son comunes los rebotes bruscos de corto plazo."
   ],
   "sources": [
     {
-      "title": "Investing.com - CPI noviembre 3,7% a/a",
-      "url": "https://www.investing.com/news/economic-indicators/us-consumer-prices-rise-37-yearonyear-in-november-5079480"
+      "title": "AP/Yahoo - Cómo cerraron los índices 10/12",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
     },
     {
-      "title": "CBS News - CPI noviembre 2026",
-      "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+      "title": "Vista Partners - Stock Market Today 10 dic",
+      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
     },
     {
-      "title": "Yahoo Finance - Live: futuros antes del CPI y audiencia de Huang",
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-slide-ahead-of-cpi-report-jensen-huangs-congressional-hearing-124534215.html"
+      "title": "Around Prague - Dow −1.587, Nasdaq −3%",
+      "url": "https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-plunges-1-587-points-nasdaq-drops-3-as-fed"
     },
     {
-      "title": "Benzinga - Futuros caen antes del CPI (AVGO, ADBE)",
-      "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus"
+      "title": "FinanceCalendar - Agenda de la semana",
+      "url": "https://www.financecalendar.com/this-week/"
     },
     {
-      "title": "TipRanks - Stock Market Today 10 dic",
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-10-futures-jittery-ahead-of-november-cpi-data"
-    },
-    {
-      "title": "AlgoIndex - NQ 10 dic",
-      "url": "https://algoindex.com/market-outlook/nasdaq-100-futures-26884-settle-short-27050-to-27150-december-10-2026"
+      "title": "Lundgreen's - China 7-11 dic",
+      "url": "https://www.lundgreensinvestorinsights.com/next-week-in-china-7-11-december-2026/"
     }
   ]
 }

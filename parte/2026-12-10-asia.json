@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-10",
+  "slot": "asia",
+  "createdAt": "2026-12-10T22:42:29Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Wall Street se desplomó ~3% y el miedo sigue alto (VIX 26). Fed que sube y anticipa más subas, dudas sobre el financiamiento de la IA (Nscale) y Nvidia −5% pesan sobre el NQ; tras una caída así puede haber rebote técnico, pero el fondo sigue en contra. Mañana no es feriado en EE. UU. y la agenda viene liviana. Contexto, no señal.",
+  "events": [
+    {
+      "time": "--:--",
+      "title": "China: crédito y masa monetaria de noviembre (M2, TSF, préstamos nuevos); hora no confirmada",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.lundgreensinvestorinsights.com/next-week-in-china-7-11-december-2026/"
+    },
+    {
+      "time": "08:00",
+      "title": "mañana Reino Unido: PIB de octubre",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.financecalendar.com/this-week/"
+    },
+    {
+      "time": "--:--",
+      "title": "mañana EE. UU.: sin datos de alto impacto en agenda (PPI recién el mar 15/12 14:30)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.financecalendar.com/this-week/"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Costco",
+      "when": "hoy después del cierre",
+      "note": "Publicó tras la campana; cifras y reacción no confirmadas",
+      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+    },
+    {
+      "company": "Broadcom",
+      "when": "miércoles a la noche",
+      "note": "Superó estimaciones y subió en una rueda roja",
+      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+    }
+  ],
+  "overnight": [
+    "Cierre: Nasdaq −3,03% (23.334), S&P 500 −2,91%, Dow −3,13% (−1.587 pts); ~95% del S&P en baja.",
+    "Fed subió a 4,00-4,25% y marca al menos dos subas más en 2027; mercado ve ~80% de suba en enero.",
+    "Nscale frenó su campus de IA en West Virginia por financiamiento: golpe a Caterpillar y al tema IA.",
+    "Nvidia −5,5% tras su 10-Q (investigaciones SEC/DOJ); dólar en máximos desde mar-2025."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,93%",
+      "note": "alto, casi 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "máx. desde mar-2025",
+      "note": "dólar muy firme"
+    },
+    {
+      "name": "VIX",
+      "value": "26,2",
+      "note": "salto de +26%"
+    }
+  ],
+  "alerts": [
+    "Volatilidad alta: VIX arriba de 25, rangos amplios en Asia y Europa.",
+    "Después de −3% son comunes los rebotes bruscos de corto plazo."
+  ],
+  "sources": [
+    {
+      "title": "AP/Yahoo - Cómo cerraron los índices 10/12",
+      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
+    },
+    {
+      "title": "Vista Partners - Stock Market Today 10 dic",
+      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+    },
+    {
+      "title": "Around Prague - Dow −1.587, Nasdaq −3%",
+      "url": "https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-plunges-1-587-points-nasdaq-drops-3-as-fed"
+    },
+    {
+      "title": "FinanceCalendar - Agenda de la semana",
+      "url": "https://www.financecalendar.com/this-week/"
+    },
+    {
+      "title": "Lundgreen's - China 7-11 dic",
+      "url": "https://www.lundgreensinvestorinsights.com/next-week-in-china-7-11-december-2026/"
+    }
+  ]
+}

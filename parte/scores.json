@@ -452,6 +452,17 @@
       "movePct": null,
       "hit": null,
       "source": ""
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "pm",
+      "bias": "EN_CONTRA",
+      "start": "2026-12-10T15:30:00+01:00",
+      "end": "2026-12-10T22:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://www.frenzycap.com/predictions/event/kalshi/KXNASDAQ100U-26DEC10H1100"
     }
   ]
 }
