@@ -1,88 +1,104 @@
 {
-    "date": "2026-12-09",
-    "slot": "asia",
-    "createdAt": "2026-12-09T22:55:00Z",
-    "bias": "A_FAVOR",
-    "biasNote": "Broadcom pulveriz\u00f3 estimaciones y sube ~2,9% after hours. Wall Street absorbi\u00f3 una Fed halcona (+25 pb a 4,00-4,25%, dot plot con dos subas m\u00e1s en 2027) y cerr\u00f3 con Nasdaq +0,16% y semis fuertes (SMH +3%). El riesgo grande es el CPI de ma\u00f1ana 14:30 (esp. 3,7% a/a, n\u00facleo 2,9%). No es feriado en EE. UU. Contexto, no se\u00f1al.",
-    "events": [
-        {
-            "time": "00:50",
-            "title": "Jap\u00f3n PPI noviembre (esp. 7,2% a/a)",
-            "impact": "medium",
-            "confirmed": false,
-            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
-        },
-        {
-            "time": "14:30",
-            "title": "ma\u00f1ana CPI noviembre EE. UU. (esp. 3,7% a/a, n\u00facleo 2,9%)",
-            "impact": "high",
-            "confirmed": false,
-            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
-        },
-        {
-            "time": "14:30",
-            "title": "ma\u00f1ana Pedidos iniciales de desempleo (esp. 193K)",
-            "impact": "medium",
-            "confirmed": false,
-            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
-        }
-    ],
-    "earnings": [
-        {
-            "company": "Broadcom",
-            "when": "hoy despu\u00e9s del cierre",
-            "note": "EPS 3,91 vs 3,83; ingresos 35,4B; gu\u00eda Q1 38,7B vs 37B; IA +245%. Sube ~2,9% AH",
-            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
-        },
-        {
-            "company": "Adobe",
-            "when": "hoy despu\u00e9s del cierre",
-            "note": "gu\u00eda 2027 plana seg\u00fan titulares; reacci\u00f3n sin confirmar",
-            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
-        }
-    ],
-    "overnight": [
-        "Cierre: Nasdaq +0,16%, S&P 500 +0,01%, Dow \u22120,01%; rebote en la \u00faltima hora tras caer con la Fed.",
-        "Fed +25 pb a 4,00-4,25% (12-0); dot plot ve al menos dos subas m\u00e1s en 2027. Warsh: inflaci\u00f3n 'demasiado alta'.",
-        "Micron +11%, SMH +3%; Microsoft \u22124%. Broadcom +2,9% after hours con gu\u00eda muy por encima.",
-        "Nvidia habr\u00eda presentado el 10-Q demorado (sin confirmar en detalle)."
-    ],
-    "gauges": [
-        {
-            "name": "US10Y",
-            "value": "4,94%",
-            "note": "baja tras Fed"
-        },
-        {
-            "name": "VIX",
-            "value": "20,6",
-            "note": "cede, sigue alto"
-        }
-    ],
-    "alerts": [
-        "CPI ma\u00f1ana 14:30: volatilidad fuerte y spreads amplios alrededor del dato.",
-        "Liquidez fina en Asia: los gaps por Broadcom pueden revertir."
-    ],
-    "sources": [
-        {
-            "title": "StockTitan - Stock market today 9 dic 2026",
-            "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-9-2026"
-        },
-        {
-            "title": "Vista P Global - Cierre 9 dic 2026",
-            "url": "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"
-        },
-        {
-            "title": "Motley Fool - Nasdaq sube con Micron",
-            "url": "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/"
-        },
-        {
-            "title": "Yahoo/Investing - Broadcom sube",
-            "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-surges-ai-chip-growth-215220244.html"
-        },
-        {
-            "title": "ActionForex - Calendario semanal",
-            "url": "https://www.actionforex.com/economic-calendar/663156-summary-12-7-12-11-2/"
-        }
-    ]
+  "date": "2026-12-10",
+  "slot": "am",
+  "createdAt": "2026-12-10T06:47:11Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Se apagó el rebote de Broadcom: futuros del Nasdaq 100 −0,7% / −1% antes de Londres. Pesan la Fed halcona (más subas en 2027), el 10Y cerca del 5% y Adobe −4,7% AH. El CPI de las 14:30 define el día: un dato blando puede dar vuelta el sesgo. No es feriado en EE. UU. Contexto, no señal.",
+  "events": [
+    {
+      "time": "09:30",
+      "title": "BNS (Suiza) decisión de tasas",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "time": "14:30",
+      "title": "CPI noviembre EE. UU. (esp. −0,1% m/m, 3,7% a/a)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "14:30",
+      "title": "Pedidos iniciales de desempleo (esp. ~190K)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "time": "19:00",
+      "title": "Subasta Tesoro 30 años (22B)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "time": "20:00",
+      "title": "Presupuesto federal noviembre",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Broadcom",
+      "when": "anoche",
+      "note": "EPS 3,91 vs 3,83; guía Q1 38,7B. Subió +2% AH pero el impulso se diluyó",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-slip-as-fed-delivers-rate-hike-cpi-looms/cN5ZpjUR9Dj"
+    },
+    {
+      "company": "Adobe",
+      "when": "anoche",
+      "note": "Beat en Q4, guía 2027 floja: −4,5/−4,7% AH; arrastra software",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "company": "Costco",
+      "when": "hoy después del cierre (22:00-22:15)",
+      "note": "EPS esp. ~4,93",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    }
+  ],
+  "overnight": [
+    "NQ pasó de +0,5% tras Broadcom a −0,7% (26.653) a las 05:39; Stocktwits marcaba −1,1% a las 04:54.",
+    "Asia en verde: Nikkei +0,9%, Kospi +2%, Shanghai +1,1%, Hang Seng plano.",
+    "Nvidia presentó el 10-Q demorado; advierte posibles multas por revisión de exportaciones a Taiwán.",
+    "Software débil (Adobe, ServiceNow) tras la suba de la Fed a 4,00-4,25%."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,95%",
+      "note": "pegado al 5%"
+    },
+    {
+      "name": "VIX",
+      "value": "~20,9 (futuro)",
+      "note": "elevado, sube"
+    }
+  ],
+  "alerts": [
+    "CPI 14:30: volatilidad fuerte y spreads amplios alrededor del dato.",
+    "Subasta a 30 años 19:00: puede mover yields en la tarde."
+  ],
+  "sources": [
+    {
+      "title": "Aktiencheck - Wall Street Morning Briefing 10 dic 2026",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "title": "Stocktwits - Futuros caen tras suba de la Fed",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-slip-as-fed-delivers-rate-hike-cpi-looms/cN5ZpjUR9Dj"
+    },
+    {
+      "title": "BLS - Calendario de diciembre 2026",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "Finexus - NQ tras Broadcom",
+      "url": "https://api.finexus.net/api/news/earnings/135717/html"
+    }
+  ]
 }

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10",
+  "slot": "am",
+  "createdAt": "2026-12-10T06:47:11Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Se apagó el rebote de Broadcom: futuros del Nasdaq 100 −0,7% / −1% antes de Londres. Pesan la Fed halcona (más subas en 2027), el 10Y cerca del 5% y Adobe −4,7% AH. El CPI de las 14:30 define el día: un dato blando puede dar vuelta el sesgo. No es feriado en EE. UU. Contexto, no señal.",
+  "events": [
+    {
+      "time": "09:30",
+      "title": "BNS (Suiza) decisión de tasas",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "time": "14:30",
+      "title": "CPI noviembre EE. UU. (esp. −0,1% m/m, 3,7% a/a)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "14:30",
+      "title": "Pedidos iniciales de desempleo (esp. ~190K)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "time": "19:00",
+      "title": "Subasta Tesoro 30 años (22B)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "time": "20:00",
+      "title": "Presupuesto federal noviembre",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Broadcom",
+      "when": "anoche",
+      "note": "EPS 3,91 vs 3,83; guía Q1 38,7B. Subió +2% AH pero el impulso se diluyó",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-slip-as-fed-delivers-rate-hike-cpi-looms/cN5ZpjUR9Dj"
+    },
+    {
+      "company": "Adobe",
+      "when": "anoche",
+      "note": "Beat en Q4, guía 2027 floja: −4,5/−4,7% AH; arrastra software",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "company": "Costco",
+      "when": "hoy después del cierre (22:00-22:15)",
+      "note": "EPS esp. ~4,93",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    }
+  ],
+  "overnight": [
+    "NQ pasó de +0,5% tras Broadcom a −0,7% (26.653) a las 05:39; Stocktwits marcaba −1,1% a las 04:54.",
+    "Asia en verde: Nikkei +0,9%, Kospi +2%, Shanghai +1,1%, Hang Seng plano.",
+    "Nvidia presentó el 10-Q demorado; advierte posibles multas por revisión de exportaciones a Taiwán.",
+    "Software débil (Adobe, ServiceNow) tras la suba de la Fed a 4,00-4,25%."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,95%",
+      "note": "pegado al 5%"
+    },
+    {
+      "name": "VIX",
+      "value": "~20,9 (futuro)",
+      "note": "elevado, sube"
+    }
+  ],
+  "alerts": [
+    "CPI 14:30: volatilidad fuerte y spreads amplios alrededor del dato.",
+    "Subasta a 30 años 19:00: puede mover yields en la tarde."
+  ],
+  "sources": [
+    {
+      "title": "Aktiencheck - Wall Street Morning Briefing 10 dic 2026",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "title": "Stocktwits - Futuros caen tras suba de la Fed",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nasdaq-dow-s-and-p-500-futures-slip-as-fed-delivers-rate-hike-cpi-looms/cN5ZpjUR9Dj"
+    },
+    {
+      "title": "BLS - Calendario de diciembre 2026",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "Finexus - NQ tras Broadcom",
+      "url": "https://api.finexus.net/api/news/earnings/135717/html"
+    }
+  ]
+}
