@@ -441,6 +441,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-10-2026-dow-jones-nasdaq-100-sp-500"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "am",
+      "bias": "EN_CONTRA",
+      "start": "2026-12-10T08:00:00+01:00",
+      "end": "2026-12-10T15:30:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": ""
     }
   ]
 }
