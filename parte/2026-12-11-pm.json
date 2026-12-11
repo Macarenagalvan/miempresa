@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-11",
+  "slot": "pm",
+  "createdAt": "2026-12-11T13:52:38Z",
+  "bias": "NEUTRO",
+  "biasNote": "Rebote técnico frágil tras el −3% de ayer: NQ pasó de −1% a la mañana a +0,2/0,6% antes de NY. Sin datos ni resultados hoy; mandan el flujo, la Fed halcón (bono a 10 años ~4,9%, VIX ~26) y el voto del Senado por el cierre del gobierno. Petróleo −5% ayuda algo. No es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "--:--",
+      "title": "Senado vota la prórroga de fondos hasta el 19/3; plazo: fin del viernes",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.knkx.org/2026-12-11/with-a-potential-shutdown-looming-senate-will-vote-on-government-funding-bill"
+    },
+    {
+      "time": "20:00",
+      "title": "Waller (gobernador Fed) habla",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+    },
+    {
+      "time": "--:--",
+      "title": "Tras el cierre: resultados de la reconstitución anual del Nasdaq-100 (Anthropic entra el 21/12)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://fourweekmba.com/ai-anthropic-to-join-the-nasdaq-100-on-21-dec-nasdaq-says/"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Sin resultados relevantes hoy",
+      "when": "—",
+      "note": "Próximo test IA: Oracle el lunes después del cierre",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
+    }
+  ],
+  "overnight": [
+    "Europa muy roja: Stoxx 600 −1,9%, DAX −2,6%, FTSE MIB −2,7% a media mañana; chips y bancos abajo.",
+    "Miedo por financiación de la IA (Nscale frena data center) y advertencia de ASML sobre restricciones a China.",
+    "NQ dio vuelta: ~25.740 (−1%) temprano a ~26.080 (+0,2%) antes de NY; Nvidia, Broadcom, Micron, AMD suben en premarket.",
+    "Brent −4,6% (~86 USD) por señales de distensión con Irán."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,93%",
+      "note": "alto, casi 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "105,3",
+      "note": "dólar firme"
+    },
+    {
+      "name": "VIX",
+      "value": "25,7",
+      "note": "miedo elevado"
+    }
+  ],
+  "alerts": [
+    "Volatilidad alta: VIX cerca de 26, rangos amplios y rebotes poco confiables.",
+    "Riesgo de cierre del gobierno de EE. UU. si el Senado no aprueba hoy."
+  ],
+  "sources": [
+    {
+      "title": "Yahoo Finance - Stock market today 11/12",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
+    },
+    {
+      "title": "Investing.com vía Yahoo - Europa en mínimos de 2 semanas",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/european-shares-slide-2-week-084319250.html"
+    },
+    {
+      "title": "MLQ - Europa a media mañana",
+      "url": "https://mlq.ai/news/european-stocks-deepen-losses-by-midday-as-dax-falls-26-and-oil-slides/"
+    },
+    {
+      "title": "NPR/KNKX - Voto del Senado",
+      "url": "https://www.knkx.org/2026-12-11/with-a-potential-shutdown-looming-senate-will-vote-on-government-funding-bill"
+    },
+    {
+      "title": "Reuters vía WTAQ - Senado y fondos",
+      "url": "https://wtaq.com/2026/12/11/us-senate-poised-to-pass-spending-bill-to-avert-government-shutdown/"
+    },
+    {
+      "title": "Trading Economics - EE. UU. bolsa",
+      "url": "https://tradingeconomics.com/united-states/stock-market"
+    },
+    {
+      "title": "FourWeekMBA - Reconstitución Nasdaq-100",
+      "url": "https://fourweekmba.com/ai-anthropic-to-join-the-nasdaq-100-on-21-dec-nasdaq-says/"
+    }
+  ]
+}

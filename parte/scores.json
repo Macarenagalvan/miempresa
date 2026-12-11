@@ -474,6 +474,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "am",
+      "bias": "EN_CONTRA",
+      "start": "2026-12-11T08:00:00+01:00",
+      "end": "2026-12-11T15:30:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
     }
   ]
 }

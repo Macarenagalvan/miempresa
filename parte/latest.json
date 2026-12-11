@@ -1,115 +1,95 @@
 {
   "date": "2026-12-11",
-  "slot": "am",
-  "createdAt": "2026-12-11T06:47:37Z",
-  "bias": "EN_CONTRA",
-  "biasNote": "Tras el −3% de ayer el NQ sigue presionado: futuros −0,4% y Asia en caída fuerte (Kospi −4%, Nikkei −3%). Fed halcón (80% de suba en enero), dólar firme y riesgo de cierre del gobierno esta noche pesan; agenda de datos vacía, así que manda el flujo y los discursos de la Fed. Puede haber rebote técnico, pero el fondo sigue en contra. No es feriado. Contexto, no señal.",
+  "slot": "pm",
+  "createdAt": "2026-12-11T13:52:38Z",
+  "bias": "NEUTRO",
+  "biasNote": "Rebote técnico frágil tras el −3% de ayer: NQ pasó de −1% a la mañana a +0,2/0,6% antes de NY. Sin datos ni resultados hoy; mandan el flujo, la Fed halcón (bono a 10 años ~4,9%, VIX ~26) y el voto del Senado por el cierre del gobierno. Petróleo −5% ayuda algo. No es feriado. Contexto, no señal.",
   "events": [
     {
-      "time": "15:00",
-      "title": "Goolsbee (Chicago) y Barkin (Richmond) hablan",
+      "time": "--:--",
+      "title": "Senado vota la prórroga de fondos hasta el 19/3; plazo: fin del viernes",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://wisevoter.com/world/us/2026/12/11/fed-officials-speak-december-11-stocks"
+      "url": "https://www.knkx.org/2026-12-11/with-a-potential-shutdown-looming-senate-will-vote-on-government-funding-bill"
     },
     {
       "time": "20:00",
       "title": "Waller (gobernador Fed) habla",
       "impact": "medium",
-      "confirmed": true,
-      "url": "https://macrobullseye.com/calendar/2026/12/11/"
-    },
-    {
-      "time": "20:15",
-      "title": "Cook (gobernadora Fed) habla; otra fuente dice 20:00",
-      "impact": "medium",
       "confirmed": false,
       "url": "https://macrobullseye.com/calendar/2026/12/11/"
     },
     {
       "time": "--:--",
-      "title": "Senado vota la prórroga de fondos; si no pasa, cierre del gobierno desde las 05:59 del sábado",
+      "title": "Tras el cierre: resultados de la reconstitución anual del Nasdaq-100 (Anthropic entra el 21/12)",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
-    },
-    {
-      "time": "--:--",
-      "title": "Tras el cierre: anuncio de la reconstitución anual del Nasdaq-100",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+      "url": "https://fourweekmba.com/ai-anthropic-to-join-the-nasdaq-100-on-21-dec-nasdaq-says/"
     }
   ],
   "earnings": [
     {
-      "company": "Costco",
-      "when": "anoche",
-      "note": "BPA 5,66 vs ~4,92 esperado (parte por extraordinarios) e ingresos 75,8 MM; sube after hours",
-      "url": "https://www.fxleaders.com/news/2026/12/10/cost-stock-rebounds-as-costco-revenue-and-earnings-beat-the-forecast/"
-    },
-    {
-      "company": "Oracle",
-      "when": "lunes después del cierre",
-      "note": "Próximo test para el tema IA",
-      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+      "company": "Sin resultados relevantes hoy",
+      "when": "—",
+      "note": "Próximo test IA: Oracle el lunes después del cierre",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
     }
   ],
   "overnight": [
-    "Futuros NQ −0,4% (≈25.860 a la 01:40) tras el −3,2% del Nasdaq-100 ayer.",
-    "Asia en rojo: Kospi −4% (freno de operaciones), Nikkei −3%, Taiex −5%; chips a la cabeza.",
-    "Fed subió a 4,00-4,25% y el mercado ve ~80% de otra suba en enero; Trump la llamó \"insana\".",
-    "Bonos algo comprados a la noche; oro −2%, bitcoin ~47.000."
+    "Europa muy roja: Stoxx 600 −1,9%, DAX −2,6%, FTSE MIB −2,7% a media mañana; chips y bancos abajo.",
+    "Miedo por financiación de la IA (Nscale frena data center) y advertencia de ASML sobre restricciones a China.",
+    "NQ dio vuelta: ~25.740 (−1%) temprano a ~26.080 (+0,2%) antes de NY; Nvidia, Broadcom, Micron, AMD suben en premarket.",
+    "Brent −4,6% (~86 USD) por señales de distensión con Irán."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "4,89%",
-      "note": "cerca de 5%"
+      "value": "4,93%",
+      "note": "alto, casi 5%"
     },
     {
       "name": "DXY",
-      "value": "máx. de 21 meses",
-      "note": "dólar muy firme"
+      "value": "105,3",
+      "note": "dólar firme"
     },
     {
       "name": "VIX",
-      "value": "26",
+      "value": "25,7",
       "note": "miedo elevado"
     }
   ],
   "alerts": [
-    "Volatilidad alta: VIX arriba de 25, rangos amplios.",
-    "Riesgo de cierre del gobierno de EE. UU. desde el sábado."
+    "Volatilidad alta: VIX cerca de 26, rangos amplios y rebotes poco confiables.",
+    "Riesgo de cierre del gobierno de EE. UU. si el Senado no aprueba hoy."
   ],
   "sources": [
     {
-      "title": "Aktiencheck - Wall Street Morning Briefing 11/12",
-      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+      "title": "Yahoo Finance - Stock market today 11/12",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html"
     },
     {
-      "title": "investingLive - Asia-Pacífico 11/12",
-      "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/"
+      "title": "Investing.com vía Yahoo - Europa en mínimos de 2 semanas",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/european-shares-slide-2-week-084319250.html"
     },
     {
-      "title": "IC Markets - Global Markets 11/12",
-      "url": "https://www.icmarkets.com.au/blog/global-markets-slide-as-wall-street-suffers-sharp-losses-11th-december-2026-ic-markets/"
+      "title": "MLQ - Europa a media mañana",
+      "url": "https://mlq.ai/news/european-stocks-deepen-losses-by-midday-as-dax-falls-26-and-oil-slides/"
     },
     {
-      "title": "Saxo - Asia Market Quick Take 11/12",
-      "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take--11-december-2026-11122026"
+      "title": "NPR/KNKX - Voto del Senado",
+      "url": "https://www.knkx.org/2026-12-11/with-a-potential-shutdown-looming-senate-will-vote-on-government-funding-bill"
     },
     {
-      "title": "Wisevoter - Discursos Fed 11/12",
-      "url": "https://wisevoter.com/world/us/2026/12/11/fed-officials-speak-december-11-stocks"
+      "title": "Reuters vía WTAQ - Senado y fondos",
+      "url": "https://wtaq.com/2026/12/11/us-senate-poised-to-pass-spending-bill-to-avert-government-shutdown/"
     },
     {
-      "title": "Macro Bullseye - Calendario 11/12",
-      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+      "title": "Trading Economics - EE. UU. bolsa",
+      "url": "https://tradingeconomics.com/united-states/stock-market"
     },
     {
-      "title": "FX Leaders - Resultados Costco",
-      "url": "https://www.fxleaders.com/news/2026/12/10/cost-stock-rebounds-as-costco-revenue-and-earnings-beat-the-forecast/"
+      "title": "FourWeekMBA - Reconstitución Nasdaq-100",
+      "url": "https://fourweekmba.com/ai-anthropic-to-join-the-nasdaq-100-on-21-dec-nasdaq-says/"
     }
   ]
 }
