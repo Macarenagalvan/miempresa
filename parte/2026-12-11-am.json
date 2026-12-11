@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-11",
+  "slot": "am",
+  "createdAt": "2026-12-11T06:47:37Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Tras el −3% de ayer el NQ sigue presionado: futuros −0,4% y Asia en caída fuerte (Kospi −4%, Nikkei −3%). Fed halcón (80% de suba en enero), dólar firme y riesgo de cierre del gobierno esta noche pesan; agenda de datos vacía, así que manda el flujo y los discursos de la Fed. Puede haber rebote técnico, pero el fondo sigue en contra. No es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:00",
+      "title": "Goolsbee (Chicago) y Barkin (Richmond) hablan",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://wisevoter.com/world/us/2026/12/11/fed-officials-speak-december-11-stocks"
+    },
+    {
+      "time": "20:00",
+      "title": "Waller (gobernador Fed) habla",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+    },
+    {
+      "time": "20:15",
+      "title": "Cook (gobernadora Fed) habla; otra fuente dice 20:00",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+    },
+    {
+      "time": "--:--",
+      "title": "Senado vota la prórroga de fondos; si no pasa, cierre del gobierno desde las 05:59 del sábado",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+    },
+    {
+      "time": "--:--",
+      "title": "Tras el cierre: anuncio de la reconstitución anual del Nasdaq-100",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Costco",
+      "when": "anoche",
+      "note": "BPA 5,66 vs ~4,92 esperado (parte por extraordinarios) e ingresos 75,8 MM; sube after hours",
+      "url": "https://www.fxleaders.com/news/2026/12/10/cost-stock-rebounds-as-costco-revenue-and-earnings-beat-the-forecast/"
+    },
+    {
+      "company": "Oracle",
+      "when": "lunes después del cierre",
+      "note": "Próximo test para el tema IA",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+    }
+  ],
+  "overnight": [
+    "Futuros NQ −0,4% (≈25.860 a la 01:40) tras el −3,2% del Nasdaq-100 ayer.",
+    "Asia en rojo: Kospi −4% (freno de operaciones), Nikkei −3%, Taiex −5%; chips a la cabeza.",
+    "Fed subió a 4,00-4,25% y el mercado ve ~80% de otra suba en enero; Trump la llamó \"insana\".",
+    "Bonos algo comprados a la noche; oro −2%, bitcoin ~47.000."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,89%",
+      "note": "cerca de 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "máx. de 21 meses",
+      "note": "dólar muy firme"
+    },
+    {
+      "name": "VIX",
+      "value": "26",
+      "note": "miedo elevado"
+    }
+  ],
+  "alerts": [
+    "Volatilidad alta: VIX arriba de 25, rangos amplios.",
+    "Riesgo de cierre del gobierno de EE. UU. desde el sábado."
+  ],
+  "sources": [
+    {
+      "title": "Aktiencheck - Wall Street Morning Briefing 11/12",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+    },
+    {
+      "title": "investingLive - Asia-Pacífico 11/12",
+      "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/"
+    },
+    {
+      "title": "IC Markets - Global Markets 11/12",
+      "url": "https://www.icmarkets.com.au/blog/global-markets-slide-as-wall-street-suffers-sharp-losses-11th-december-2026-ic-markets/"
+    },
+    {
+      "title": "Saxo - Asia Market Quick Take 11/12",
+      "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take--11-december-2026-11122026"
+    },
+    {
+      "title": "Wisevoter - Discursos Fed 11/12",
+      "url": "https://wisevoter.com/world/us/2026/12/11/fed-officials-speak-december-11-stocks"
+    },
+    {
+      "title": "Macro Bullseye - Calendario 11/12",
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+    },
+    {
+      "title": "FX Leaders - Resultados Costco",
+      "url": "https://www.fxleaders.com/news/2026/12/10/cost-stock-rebounds-as-costco-revenue-and-earnings-beat-the-forecast/"
+    }
+  ]
+}

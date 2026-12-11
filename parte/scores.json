@@ -463,6 +463,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://www.frenzycap.com/predictions/event/kalshi/KXNASDAQ100U-26DEC10H1100"
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "asia",
+      "bias": "EN_CONTRA",
+      "start": "2026-12-11T00:00:00+01:00",
+      "end": "2026-12-11T08:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
     }
   ]
 }

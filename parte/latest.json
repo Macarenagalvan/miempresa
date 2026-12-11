@@ -1,93 +1,115 @@
 {
-  "date": "2026-12-10",
-  "slot": "asia",
-  "createdAt": "2026-12-10T22:42:29Z",
+  "date": "2026-12-11",
+  "slot": "am",
+  "createdAt": "2026-12-11T06:47:37Z",
   "bias": "EN_CONTRA",
-  "biasNote": "Wall Street se desplomó ~3% y el miedo sigue alto (VIX 26). Fed que sube y anticipa más subas, dudas sobre el financiamiento de la IA (Nscale) y Nvidia −5% pesan sobre el NQ; tras una caída así puede haber rebote técnico, pero el fondo sigue en contra. Mañana no es feriado en EE. UU. y la agenda viene liviana. Contexto, no señal.",
+  "biasNote": "Tras el −3% de ayer el NQ sigue presionado: futuros −0,4% y Asia en caída fuerte (Kospi −4%, Nikkei −3%). Fed halcón (80% de suba en enero), dólar firme y riesgo de cierre del gobierno esta noche pesan; agenda de datos vacía, así que manda el flujo y los discursos de la Fed. Puede haber rebote técnico, pero el fondo sigue en contra. No es feriado. Contexto, no señal.",
   "events": [
     {
-      "time": "--:--",
-      "title": "China: crédito y masa monetaria de noviembre (M2, TSF, préstamos nuevos); hora no confirmada",
+      "time": "15:00",
+      "title": "Goolsbee (Chicago) y Barkin (Richmond) hablan",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://www.lundgreensinvestorinsights.com/next-week-in-china-7-11-december-2026/"
+      "url": "https://wisevoter.com/world/us/2026/12/11/fed-officials-speak-december-11-stocks"
     },
     {
-      "time": "08:00",
-      "title": "mañana Reino Unido: PIB de octubre",
+      "time": "20:00",
+      "title": "Waller (gobernador Fed) habla",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://www.financecalendar.com/this-week/"
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+    },
+    {
+      "time": "20:15",
+      "title": "Cook (gobernadora Fed) habla; otra fuente dice 20:00",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
     },
     {
       "time": "--:--",
-      "title": "mañana EE. UU.: sin datos de alto impacto en agenda (PPI recién el mar 15/12 14:30)",
+      "title": "Senado vota la prórroga de fondos; si no pasa, cierre del gobierno desde las 05:59 del sábado",
       "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.financecalendar.com/this-week/"
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
+    },
+    {
+      "time": "--:--",
+      "title": "Tras el cierre: anuncio de la reconstitución anual del Nasdaq-100",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
     }
   ],
   "earnings": [
     {
       "company": "Costco",
-      "when": "hoy después del cierre",
-      "note": "Publicó tras la campana; cifras y reacción no confirmadas",
-      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+      "when": "anoche",
+      "note": "BPA 5,66 vs ~4,92 esperado (parte por extraordinarios) e ingresos 75,8 MM; sube after hours",
+      "url": "https://www.fxleaders.com/news/2026/12/10/cost-stock-rebounds-as-costco-revenue-and-earnings-beat-the-forecast/"
     },
     {
-      "company": "Broadcom",
-      "when": "miércoles a la noche",
-      "note": "Superó estimaciones y subió en una rueda roja",
-      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+      "company": "Oracle",
+      "when": "lunes después del cierre",
+      "note": "Próximo test para el tema IA",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
     }
   ],
   "overnight": [
-    "Cierre: Nasdaq −3,03% (23.334), S&P 500 −2,91%, Dow −3,13% (−1.587 pts); ~95% del S&P en baja.",
-    "Fed subió a 4,00-4,25% y marca al menos dos subas más en 2027; mercado ve ~80% de suba en enero.",
-    "Nscale frenó su campus de IA en West Virginia por financiamiento: golpe a Caterpillar y al tema IA.",
-    "Nvidia −5,5% tras su 10-Q (investigaciones SEC/DOJ); dólar en máximos desde mar-2025."
+    "Futuros NQ −0,4% (≈25.860 a la 01:40) tras el −3,2% del Nasdaq-100 ayer.",
+    "Asia en rojo: Kospi −4% (freno de operaciones), Nikkei −3%, Taiex −5%; chips a la cabeza.",
+    "Fed subió a 4,00-4,25% y el mercado ve ~80% de otra suba en enero; Trump la llamó \"insana\".",
+    "Bonos algo comprados a la noche; oro −2%, bitcoin ~47.000."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "4,93%",
-      "note": "alto, casi 5%"
+      "value": "4,89%",
+      "note": "cerca de 5%"
     },
     {
       "name": "DXY",
-      "value": "máx. desde mar-2025",
+      "value": "máx. de 21 meses",
       "note": "dólar muy firme"
     },
     {
       "name": "VIX",
-      "value": "26,2",
-      "note": "salto de +26%"
+      "value": "26",
+      "note": "miedo elevado"
     }
   ],
   "alerts": [
-    "Volatilidad alta: VIX arriba de 25, rangos amplios en Asia y Europa.",
-    "Después de −3% son comunes los rebotes bruscos de corto plazo."
+    "Volatilidad alta: VIX arriba de 25, rangos amplios.",
+    "Riesgo de cierre del gobierno de EE. UU. desde el sábado."
   ],
   "sources": [
     {
-      "title": "AP/Yahoo - Cómo cerraron los índices 10/12",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
+      "title": "Aktiencheck - Wall Street Morning Briefing 11/12",
+      "url": "https://aktiencheck.de/artikel/wall-street-morning-briefing-december-11-2026-market-calendar-dow-jones-nasdaq"
     },
     {
-      "title": "Vista Partners - Stock Market Today 10 dic",
-      "url": "https://vistapglobal.com/stock-market-today-december-10-2026-dow-falls-1587-points-as-sticky-cpi-a-hawkish-fed-and-ai-funding-worries-rattle-wall-street-aapl-ant-avgo-bmy-cat-cost-eprx-googl-modd-nvda-psky/"
+      "title": "investingLive - Asia-Pacífico 11/12",
+      "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-catches-wall-street-s-perfect-storm/"
     },
     {
-      "title": "Around Prague - Dow −1.587, Nasdaq −3%",
-      "url": "https://aroundprague.cz/en/news/us/why-the-stock-market-fell-today-dow-plunges-1-587-points-nasdaq-drops-3-as-fed"
+      "title": "IC Markets - Global Markets 11/12",
+      "url": "https://www.icmarkets.com.au/blog/global-markets-slide-as-wall-street-suffers-sharp-losses-11th-december-2026-ic-markets/"
     },
     {
-      "title": "FinanceCalendar - Agenda de la semana",
-      "url": "https://www.financecalendar.com/this-week/"
+      "title": "Saxo - Asia Market Quick Take 11/12",
+      "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take--11-december-2026-11122026"
     },
     {
-      "title": "Lundgreen's - China 7-11 dic",
-      "url": "https://www.lundgreensinvestorinsights.com/next-week-in-china-7-11-december-2026/"
+      "title": "Wisevoter - Discursos Fed 11/12",
+      "url": "https://wisevoter.com/world/us/2026/12/11/fed-officials-speak-december-11-stocks"
+    },
+    {
+      "title": "Macro Bullseye - Calendario 11/12",
+      "url": "https://macrobullseye.com/calendar/2026/12/11/"
+    },
+    {
+      "title": "FX Leaders - Resultados Costco",
+      "url": "https://www.fxleaders.com/news/2026/12/10/cost-stock-rebounds-as-costco-revenue-and-earnings-beat-the-forecast/"
     }
   ]
 }
