@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-13",
+  "slot": "asia",
+  "createdAt": "2026-12-13T22:42:38Z",
+  "bias": "NEUTRO",
+  "biasNote": "Lunes tranquilo a la espera de Oracle (después del cierre). El viernes el Nasdaq rebotó +1,1% con chips (Broadcom, Micron) y se evitó el cierre del gobierno, pero la semana cerró −2,5% con la Fed subiendo tasas y el bono a 10 años cerca de 4,9%. Sin datos fuertes en EE. UU. mañana; PPI el martes. No es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "00:50",
+      "title": "Japón: encuesta Tankan del BOJ (diciembre)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://gomarkets.com/en/articles/december-2026-apac-market-calendar-key-rba-boj-china-and-fed-dates-to-watch"
+    },
+    {
+      "time": "22:05",
+      "title": "mañana Oracle publica resultados después del cierre (call 23:00)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Oracle (ORCL)",
+      "when": "lunes 14/12 después del cierre",
+      "note": "Test clave para el trade de IA y el gasto en data centers",
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx"
+    }
+  ],
+  "overnight": [
+    "Viernes: Nasdaq +1,09% (23.588), S&P +0,28%, Dow −0,31%; Broadcom +8,8%, Micron +6,9%, Meta +5,9%.",
+    "Semana floja: Nasdaq −2,5%, S&P −3,2%; segunda semana roja seguida.",
+    "Senado aprobó la prórroga 82-14 y Trump la firmó: no hay cierre del gobierno (fondos hasta el 19/3).",
+    "Petróleo −6% el viernes; Anthropic entra al Nasdaq-100 el 21/12."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,88%",
+      "note": "alto, bajó algo"
+    },
+    {
+      "name": "DXY",
+      "value": "105,5",
+      "note": "dólar firme"
+    },
+    {
+      "name": "VIX",
+      "value": "23,6",
+      "note": "cede pero elevado"
+    }
+  ],
+  "alerts": [
+    "Volatilidad todavía alta: VIX arriba de 20, rebotes frágiles.",
+    "Semana cargada: PPI el martes, ventas minoristas el miércoles, BOJ el viernes y triple witching."
+  ],
+  "sources": [
+    {
+      "title": "STL News - Cierre 11/12",
+      "url": "https://www.stl.news/stock-market-closing-report-december-11-2026/"
+    },
+    {
+      "title": "STL News - Update 16:30 ET 11/12",
+      "url": "https://www.stl.news/stock-market-today-update-december-11-2026-430-pm-et/"
+    },
+    {
+      "title": "La Nación (AP) - Índices del viernes",
+      "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+    },
+    {
+      "title": "NPR - Senado aprueba la prórroga",
+      "url": "https://www.wunc.org/news/2026-12-11/senate-inches-closer-on-vote-to-avoid-an-end-of-day-government-shutdown"
+    },
+    {
+      "title": "ABC7 - Trump firma la ley de fondos",
+      "url": "https://abc7news.com/story/senate-tees-friday-test-vote-funding-bill-avoid-government-shutdown/20147078/"
+    },
+    {
+      "title": "Oracle IR - Fecha de resultados",
+      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx"
+    },
+    {
+      "title": "Finviz - Semana que viene",
+      "url": "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
+    },
+    {
+      "title": "Fed - Calendario diciembre",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "title": "GO Markets - Calendario APAC diciembre",
+      "url": "https://gomarkets.com/en/articles/december-2026-apac-market-calendar-key-rba-boj-china-and-fed-dates-to-watch"
+    }
+  ]
+}
