@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-14",
+  "slot": "am",
+  "createdAt": "2026-12-14T06:52:54Z",
+  "bias": "NEUTRO",
+  "biasNote": "Rebote de riesgo en la noche, pero sin catalizador hasta Oracle (después del cierre). Futuros del Nasdaq +0,3/0,4% y Asia firme con chips, aunque el 10 años sigue cerca de 4,9%, la Fed viene de subir y hay tensión en Ormuz. Hoy no hay datos oficiales en EE. UU.; PPI mañana. No es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "22:05",
+      "title": "Oracle publica resultados después del cierre (EPS est. 1,93)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.marketalleys.com/post/marketalleys-daily-brief-2026-12-14"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Oracle (ORCL)",
+      "when": "hoy después del cierre",
+      "note": "Termómetro del gasto en IA y data centers; puede mover chips y el NQ de noche",
+      "url": "https://www.marketalleys.com/post/marketalleys-daily-brief-2026-12-14"
+    }
+  ],
+  "overnight": [
+    "Futuros del Nasdaq 100 +0,3/0,4% (~26.400); S&P +0,5%.",
+    "Asia en verde: Nikkei +2,1% (Tankan +27, máximo desde 1991), Kospi +1,9%, Taiwán +1,2%; Nvidia +1,4% en premarket.",
+    "Ormuz: Irán dice que hubo buques minados, el CENTCOM lo niega; Brent ~84-85 USD (+0,7/1%).",
+    "Kashkari (Fed): la inflación sigue 'demasiado alta'; el mercado ve otra suba en enero."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,90%",
+      "note": "alto, presiona tech"
+    },
+    {
+      "name": "DXY",
+      "value": "105,5",
+      "note": "dólar firme (cierre viernes)"
+    },
+    {
+      "name": "VIX",
+      "value": "23,3",
+      "note": "elevado (cierre viernes)"
+    }
+  ],
+  "alerts": [
+    "Semana de bancos centrales: PPI mañana, BoE/ECB jueves, BoJ viernes.",
+    "Viernes triple witching: vencen futuros de diciembre; hoy se rolea a marzo."
+  ],
+  "sources": [
+    {
+      "title": "Goodreturns - Futuros del lunes y semana",
+      "url": "https://www.goodreturns.in/news/us-stock-market-dow-jones-nasdaq-s-p-500-futures-on-monday-wall-street-weekly-outlook-december-14-18-1553525.html"
+    },
+    {
+      "title": "AP - Asia sube tras el freno de la venta global",
+      "url": "https://www.clickondetroit.com/business/2026/12/14/asian-shares-mostly-gain-after-wall-street-halts-a-global-sell-off/"
+    },
+    {
+      "title": "investingLive - Nikkei +2% con Tankan",
+      "url": "https://investinglive.com/stock-market-update/nikkei-jumps-2-on-tankan-and-chip-rebound-as-oil-shrugs-off-rival-hormuz-mine-claims/"
+    },
+    {
+      "title": "investingLive - Resumen Asia-Pacífico",
+      "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-prop-firm-costs-could-jump-116-fold/"
+    },
+    {
+      "title": "Saxo - Asia Market Quick Take 14/12",
+      "url": "https://www.home.saxo/en-gb/content/articles/macro/asia-market-quick-take--14-december-2026-14122026"
+    },
+    {
+      "title": "MarketAlleys - Daily Brief 14/12",
+      "url": "https://www.marketalleys.com/post/marketalleys-daily-brief-2026-12-14"
+    },
+    {
+      "title": "Portfolio Terminal - Cierre 11/12",
+      "url": "https://portfolio-terminal.com/markets/stock-market-close/december-11-2026"
+    },
+    {
+      "title": "Finviz - Semana que viene",
+      "url": "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
+    }
+  ]
+}
