@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-14",
+  "slot": "pm",
+  "createdAt": "2026-12-14T13:47:18Z",
+  "bias": "NEUTRO",
+  "biasNote": "El NQ se desinfló antes de NY: de +0,4% a la madrugada a casi plano. Sin datos oficiales hoy en EE. UU.; el catalizador es Oracle después del cierre y mañana el PPI (14:30). Pesan las dudas sobre el financiamiento de la IA y una Fed que viene de subir; ayuda que el 10 años afloja algo. No es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "14:30",
+      "title": "Musalem (Fed) en CNBC",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    },
+    {
+      "time": "22:05",
+      "title": "Oracle publica resultados después del cierre (trimestre fiscal Q2 2027)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.hkmoneyclub.com/en/2026/12/14/us-stock-futures-rise-as-g-20-summit-opens-in-miami-oracle-gains-nearly-3-ahead-of-earnings/"
+    },
+    {
+      "time": "14:30",
+      "title": "Mañana: PPI de noviembre (est. general −0,2% m/m; núcleo +0,2%) y Empire State",
+      "impact": "high",
+      "confirmed": false,
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Oracle (ORCL)",
+      "when": "hoy después del cierre",
+      "note": "Termómetro del gasto en IA/data centers; +2,8% en premarket. Puede mover chips y el NQ de noche",
+      "url": "https://www.hkmoneyclub.com/en/2026/12/14/us-stock-futures-rise-as-g-20-summit-opens-in-miami-oracle-gains-nearly-3-ahead-of-earnings/"
+    }
+  ],
+  "overnight": [
+    "Futuros del Nasdaq 100 casi planos antes de NY (+0,06%) tras llegar a +0,4% de madrugada; S&P +0,3%.",
+    "Chips e IA se estabilizan tras la venta de la semana pasada, pero siguen las dudas por el financiamiento de data centers; Nvidia plana en premarket.",
+    "Anthropic −2/3% en premarket por fin del período de silencio post-IPO; lockup vence mañana.",
+    "Cumbre del G-20 en Miami (14-15/12): ojo a un encuentro EE. UU.-China por chips y comercio."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,88%",
+      "note": "afloja, sigue alto"
+    },
+    {
+      "name": "VIX",
+      "value": "23,6",
+      "note": "elevado, sin pánico"
+    }
+  ],
+  "alerts": [
+    "PPI mañana 14:30 y Bowman en el Senado a las 16:00: posible volatilidad en tasas.",
+    "Viernes triple witching: vencen los futuros de diciembre; operar el contrato de marzo."
+  ],
+  "sources": [
+    {
+      "title": "Reuters vía Yahoo - Futuros planos, la IA se estabiliza",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-muted-ai-111120884.html"
+    },
+    {
+      "title": "HK MoneyClub - Futuros, G-20 y Oracle",
+      "url": "https://www.hkmoneyclub.com/en/2026/12/14/us-stock-futures-rise-as-g-20-summit-opens-in-miami-oracle-gains-nearly-3-ahead-of-earnings/"
+    },
+    {
+      "title": "Upstox - Nasdaq futuros planos antes de la apertura",
+      "url": "https://upstox.com/news/market-news/us-stocks/dow-jones-s-and-p-500-futures-signal-positive-open-nasdaq-futures-hint-flat-start-on-dec-14-oracle-earnings-in-focus/article-205013/"
+    },
+    {
+      "title": "PreMarket Daily - Oracle y petróleo",
+      "url": "https://premarketdaily.com/2026/12/14/oracle-earnings-test-ai-trade-while-crude-oils-collapse-lifts-futures/"
+    },
+    {
+      "title": "TD Economics - Calendario de la semana",
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    },
+    {
+      "title": "Investrade - Calendario semanal",
+      "url": "https://investrade.com/weekly-event-calendar-12-14-2026-12-18-2026"
+    },
+    {
+      "title": "Finviz - Semana que viene",
+      "url": "https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026"
+    }
+  ]
+}

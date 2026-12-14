@@ -507,6 +507,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://www.goodreturns.in/news/us-stock-market-dow-jones-nasdaq-s-p-500-futures-on-monday-wall-street-weekly-outlook-december-14-18-1553525.html"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "am",
+      "bias": "NEUTRO",
+      "start": "2026-12-14T08:00:00+01:00",
+      "end": "2026-12-14T15:30:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-muted-ai-111120884.html"
     }
   ]
 }
