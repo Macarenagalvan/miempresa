@@ -518,6 +518,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-muted-ai-111120884.html"
+    },
+    {
+      "date": "2026-12-14",
+      "slot": "pm",
+      "bias": "NEUTRO",
+      "start": "2026-12-14T15:30:00+01:00",
+      "end": "2026-12-14T22:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/"
     }
   ]
 }

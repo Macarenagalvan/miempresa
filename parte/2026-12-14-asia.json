@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-14",
+  "slot": "asia",
+  "createdAt": "2026-12-14T22:42:40Z",
+  "bias": "NEUTRO",
+  "biasNote": "Wall Street se dio vuelta y cerró fuerte abajo (Nasdaq −1,18%), pero Oracle sube ~4% after hours con la nube creciendo 146%. Pesa una Fed que sigue subiendo (Musalem pide más) y el VIX arriba de 24; ayuda Oracle y un PPI que se espera blando mañana 14:30. Mañana no es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "02:30",
+      "title": "China: precios de viviendas de noviembre",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://investinglive.com/news/economic-and-event-calendar-in-asia-15-december-2026-china-data-preview/"
+    },
+    {
+      "time": "03:00",
+      "title": "China: producción industrial, ventas minoristas e inversión de noviembre (est. 4,9% / 0,7% / −8,3%)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://investinglive.com/news/economic-and-event-calendar-in-asia-15-december-2026-china-data-preview/"
+    },
+    {
+      "time": "13:00",
+      "title": "mañana: Bowman (Fed) habla",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://au.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-4833268"
+    },
+    {
+      "time": "14:30",
+      "title": "mañana: PPI de noviembre (est. general −0,2% m/m; núcleo +0,2%) y Empire State (est. 10,3)",
+      "impact": "high",
+      "confirmed": false,
+      "url": "https://au.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-4833268"
+    },
+    {
+      "time": "16:00",
+      "title": "mañana: Bowman (Fed), segunda intervención",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://au.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-4833268"
+    },
+    {
+      "time": "19:15",
+      "title": "mañana: Williams (Fed) habla (otra fuente lo pone el miércoles)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://au.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-4833268"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Oracle (ORCL)",
+      "when": "hoy después del cierre",
+      "note": "Ingresos +38% (~22.100 M), nube +146%, backlog 638.000 M; ~+4% after hours. Ojo: FCF −24.400 M y capex 90-95.000 M",
+      "url": "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/"
+    }
+  ],
+  "overnight": [
+    "Wall Street se dio vuelta tras abrir en verde: Nasdaq −1,18% (23.308), S&P −1,15%, Dow −1,01%; vendieron tech y bancos.",
+    "Oracle supera lo esperado y sube ~4% after hours; puede sostener chips/IA en Asia.",
+    "Fed halcón: Musalem dice que hacen falta más subas; el mercado ve ~85% de suba en enero.",
+    "Mañana vence el lockup de Anthropic (300M+ acciones) y Trump cena con Xi en el marco del G-20."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,86%",
+      "note": "afloja, sigue alto"
+    },
+    {
+      "name": "VIX",
+      "value": "24,5",
+      "note": "sube, cobertura cara"
+    }
+  ],
+  "alerts": [
+    "PPI mañana 14:30 con Fed en modo suba: posible volatilidad fuerte en tasas y NQ.",
+    "Semana cargada: Micron el jueves después del cierre, BOJ jueves-viernes y triple witching el viernes."
+  ],
+  "sources": [
+    {
+      "title": "Vista Partners - Resumen del cierre 14/12",
+      "url": "https://vistapglobal.com/stocks-reverse-hard-as-tech-and-banks-drag-with-oracle-earnings-and-the-fed-rate-path-in-focus-daily-market-summary-for-monday-december-14-2026-amc-ant-eprx-googl-meta-modd-mu-orcl-ser/"
+    },
+    {
+      "title": "Motley Fool - Oracle y cierre del lunes",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/"
+    },
+    {
+      "title": "Yahoo Finance - Mercado en vivo 14/12",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+    },
+    {
+      "title": "investingLive - Calendario Asia 15/12",
+      "url": "https://investinglive.com/news/economic-and-event-calendar-in-asia-15-december-2026-china-data-preview/"
+    },
+    {
+      "title": "Investing.com - Calendario EE. UU. martes",
+      "url": "https://au.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-4833268"
+    },
+    {
+      "title": "FX Broker Trust - Calendario semanal (PPI, BOJ)",
+      "url": "https://www.fxbrokertrust.com/insights/economic-calendar-us-nov-ppi-boe-ecb-and-boj-rate-decisions"
+    }
+  ]
+}
