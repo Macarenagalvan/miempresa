@@ -551,6 +551,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://ca.finance.yahoo.com/quote/NQ=F/"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "pm",
+      "bias": "EN_CONTRA",
+      "start": "2026-12-15T15:30:00+01:00",
+      "end": "2026-12-15T22:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://www.tradingview.com/symbols/CME_MINI-NQH2027"
     }
   ]
 }

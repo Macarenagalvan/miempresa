@@ -1,114 +1,128 @@
 {
   "date": "2026-12-15",
-  "slot": "pm",
-  "createdAt": "2026-12-15T13:53:57Z",
+  "slot": "asia",
+  "createdAt": "2026-12-15T22:47:55Z",
   "bias": "EN_CONTRA",
-  "biasNote": "El PPI núcleo salió caliente: +0,4% vs. +0,2% esperado. Con el Empire State también fuerte, refuerza a una Fed en modo suba y pesa sobre el NQ. En contra de ese sesgo: PPI general en baja por la nafta y rebote con Oracle. La reacción de los futuros después del dato no está confirmada. Hoy no es feriado. Contexto, no señal.",
+  "biasNote": "Wall Street cerró en rojo y la Fed sigue en modo suba. El rebote de la apertura se desarmó: pesaron el PPI núcleo caliente, Williams hablando de más ajuste y Nvidia en mínimos del año. En contra de ese sesgo: Oracle subió casi 10% y la tasa a 10 años aflojó un poco. No pude confirmar cómo vienen los futuros después del cierre. Mañana no es feriado en EE. UU. Contexto, no señal.",
   "events": [
     {
-      "time": "14:30",
-      "title": "PPI nov. YA SALIÓ: −0,1% m/m (est. −0,2%); 5,7% a/a (est. 5,9%); núcleo sin alimentos, energía ni comercio +0,4% (est. +0,2%)",
-      "impact": "high",
-      "confirmed": true,
-      "url": "https://www.bls.gov/ppi/"
-    },
-    {
-      "time": "14:30",
-      "title": "Empire State dic. YA SALIÓ: 15,9 (est. 9,5; previo 7,8)",
+      "time": "00:50",
+      "title": "mañana: Japón, balanza comercial nov. (exportaciones est. +15,1% a/a; previo +20,5%)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://tradingeconomics.com/united-states/ny-empire-state-manufacturing-index"
+      "url": "https://www.customs.go.jp/toukei/calendar/calend_e.htm"
     },
     {
-      "time": "16:00",
-      "title": "Bowman (Fed) testifica en el Senado; el texto habla de supervisión bancaria, no de tasas",
+      "time": "14:30",
+      "title": "mañana: EE. UU., ventas minoristas nov. (est. 0,0%; previo +0,2%)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://federalreserve.gov/newsevents/testimony/bowman20261215a.htm"
+      "url": "https://census.gov/retail/release_schedule.html"
     },
     {
-      "time": "19:15",
-      "title": "Williams (Fed) habla",
+      "time": "15:15",
+      "title": "mañana: EE. UU., producción industrial nov. (est. +0,1%; previo −0,4%)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.federalreserve.gov/Releases/G17"
+    },
+    {
+      "time": "15:45",
+      "title": "mañana: EE. UU., PMI flash dic. (manufacturas est. 54; servicios est. 54,4)",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://www.forexfactory.com/"
+      "url": "https://traderfactor.com/market-outlook-this-week-ecb-boe-boj-and-us-ppi/"
     }
   ],
   "earnings": [
     {
-      "company": "Oracle (ORCL)",
-      "when": "anoche, después del cierre",
-      "note": "Ingresos +38%, infraestructura en la nube +146%; sube más de 3% en el premarket (dato de las 10:30). No encontré otras grandes del Nasdaq-100 con resultados hoy",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-rise-ahead-ppi-104840260.html"
+      "company": "Jabil (JBL)",
+      "when": "mañana, antes de la apertura (según calendario, sin confirmar con la empresa)",
+      "note": "Fabricante de electrónica; BPA est. 3,54 USD. No encontré grandes del Nasdaq-100 con resultados hoy a la noche ni mañana temprano",
+      "url": "https://metacap.si/calendar/earnings/week/2026-12-14/"
+    },
+    {
+      "company": "Micron (MU)",
+      "when": "jueves 17, después del cierre",
+      "note": "El próximo resultado pesado para chips e IA",
+      "url": "https://www.el-fondo.com/en/news/wall-street-gears-up-for-oracle-nike-and-micron-reports"
     }
   ],
   "overnight": [
-    "Futuros Nasdaq-100: de +0,7% a las 10:30 a +0,42% a las 11:30, antes del PPI.",
-    "Europa en rojo a media mañana: el STOXX 600 cedía, con dudas por la IA.",
-    "Premarket (10:30): Nvidia +0,5% tras el −3,1% del lunes; Oracle más de +3%.",
-    "Brent en torno a 84 USD; hoy vence el lockup de Anthropic."
+    "Cierre: S&P 500 −1,30% (6.893), Dow −1,62%, Nasdaq Composite −0,87% (23.106). Dow y Nasdaq quedaron en negativo en 2026.",
+    "Nvidia −3,6%, cierre más bajo desde mayo de 2025; Oracle casi +10% tras sus resultados.",
+    "Williams (Fed): la inflación está demasiado alta y probablemente haga falta más ajuste el año que viene.",
+    "Después del cierre: Nvidia casi sin cambios (+0,3% a las 22:25). Sin dato confirmado de los futuros del NQ."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "4,86%",
-      "note": "previo al PPI"
+      "value": "4,84%",
+      "note": "baja 2 pb"
     },
     {
       "name": "DXY",
-      "value": "~106,0",
-      "note": "firme, dato de madrugada"
+      "value": "~105,8",
+      "note": "afloja apenas"
     },
     {
       "name": "VIX",
-      "value": "24,6",
-      "note": "elevado, dato de madrugada"
+      "value": "~25,3",
+      "note": "elevado, en suba"
     }
   ],
   "alerts": [
-    "PPI mixto: titular en baja, núcleo caliente. Posibles idas y vueltas en la apertura.",
-    "Mañana, ventas minoristas de EE. UU.; jueves, Micron, BCE y BoE."
+    "Semana de bancos centrales: BCE y BoE el jueves, BOJ el viernes (se espera suba a 1,50%). El yen puede mover al NQ.",
+    "Mañana 14:30, ventas minoristas: con la Fed en modo suba, un dato fuerte puede presionar las tasas."
   ],
   "sources": [
     {
-      "title": "BLS - PPI de noviembre",
-      "url": "https://www.bls.gov/ppi/"
+      "title": "The Company Chronicle - Cierre del 15/12",
+      "url": "https://thecompanychronicle.com/story/stocks-close-dow-nasdaq-negative-for-2026-december-15-2026"
     },
     {
-      "title": "Premarket Daily - PPI y núcleo",
-      "url": "https://premarketdaily.com/2026/12/15/november-ppi-falls-0-1-as-gasoline-slides-but-core-producer-prices-rise-0-4/"
+      "title": "Yahoo Finance - Mercado en vivo",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-15-dow-sp-500-nasdaq-093033322.html"
     },
     {
-      "title": "Trading Economics - Empire State",
-      "url": "https://tradingeconomics.com/united-states/ny-empire-state-manufacturing-index"
+      "title": "Vista Partners - Resumen del cierre",
+      "url": "https://vistapglobal.com/stock-market-today-december-15-2026-bearish-sp-500-falls-1-30-dow-sheds-786-points-as-hot-core-ppi-views-fuel-fed-hike-fears-ant-azn-eprx-kod-modd-net-orcl-ser-spcx-tsla/"
     },
     {
-      "title": "Fed - Testimonio de Bowman",
-      "url": "https://federalreserve.gov/newsevents/testimony/bowman20261215a.htm"
+      "title": "Trading Economics - DXY",
+      "url": "https://tradingeconomics.com/united-states/stock-market"
     },
     {
-      "title": "Forex Factory - Calendario",
-      "url": "https://www.forexfactory.com/"
+      "title": "Aduana de Japón - Calendario",
+      "url": "https://www.customs.go.jp/toukei/calendar/calend_e.htm"
     },
     {
-      "title": "Yahoo Finance - Premarket",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stock-futures-rise-ahead-ppi-104840260.html"
+      "title": "Census - Calendario ventas minoristas",
+      "url": "https://census.gov/retail/release_schedule.html"
     },
     {
-      "title": "TipRanks - Futuros y estimación del PPI",
-      "url": "https://www.tipranks.com/news/stock-market-today-dec-15-markets-gain-ahead-of-november-ppi-report"
+      "title": "Fed - G.17",
+      "url": "https://www.federalreserve.gov/Releases/G17"
     },
     {
-      "title": "MarketScreener/Reuters - Europa y US10Y",
-      "url": "https://www.marketscreener.com/news/european-shares-retreat-as-ai-doubts-linger-dollar-firms-ce7850ded18af320"
+      "title": "TraderFactor - Agenda semanal",
+      "url": "https://traderfactor.com/market-outlook-this-week-ecb-boe-boj-and-us-ppi/"
     },
     {
-      "title": "Saxo - VIX y agenda",
-      "url": "https://www.home.saxo/content/articles/macro/market-quick-take---risk-sentiment-brightens-on-oracle-earnings---15-december-2026-15122026"
+      "title": "Kaohoon - Estimaciones",
+      "url": "https://www.kaohooninternational.com/economics/596418"
     },
     {
-      "title": "MUFG - DXY",
-      "url": "https://www.mufgresearch.com/fx/asia-fx-talk-15-december-2026/"
+      "title": "MetaCap - Resultados",
+      "url": "https://metacap.si/calendar/earnings/week/2026-12-14/"
+    },
+    {
+      "title": "El Fondo - Micron",
+      "url": "https://www.el-fondo.com/en/news/wall-street-gears-up-for-oracle-nike-and-micron-reports"
+    },
+    {
+      "title": "investingLive - BOJ",
+      "url": "https://investinglive.com/central-banks/boj-tells-tokyo-it-will-lift-rates-to-1-5-next-week-with-2-in-sight-by-june/"
     }
   ]
 }
