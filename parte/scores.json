@@ -540,6 +540,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://za.investing.com/indices/nq-100-futures"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "am",
+      "bias": "NEUTRO",
+      "start": "2026-12-15T08:00:00+01:00",
+      "end": "2026-12-15T15:30:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://ca.finance.yahoo.com/quote/NQ=F/"
     }
   ]
 }
