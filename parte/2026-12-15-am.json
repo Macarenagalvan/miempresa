@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-15",
+  "slot": "am",
+  "createdAt": "2026-12-15T06:53:11Z",
+  "bias": "NEUTRO",
+  "biasNote": "Todo pasa por el PPI de las 14:30. Los futuros NQ rebotan ~0,7% con Oracle, pero Asia cae fuerte por los chips y la Fed sigue en modo suba (~83% de suba en enero). Fuerzas cruzadas, sin dirección clara. Hoy no es feriado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "13:00",
+      "title": "Bowman (Fed): palabras de apertura, video pregrabado",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "14:15",
+      "title": "ADP: empleo semanal (otra fuente lo pone 13:15)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-14"
+    },
+    {
+      "time": "14:30",
+      "title": "PPI de noviembre (est. −0,1/−0,2% m/m; 5,9% a/a; núcleo +0,2% m/m)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "14:30",
+      "title": "Empire State de diciembre (est. 9,5-10,3; previo 7,8)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://ca.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-5012756"
+    },
+    {
+      "time": "16:00",
+      "title": "Bowman (Fed) testifica en el Senado",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "19:15",
+      "title": "Williams (Fed) habla",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-14"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Oracle (ORCL)",
+      "when": "anoche, después del cierre",
+      "note": "Ingresos +38% (~22.100 M), infraestructura en la nube +146%; ~+2% fuera de hora. Dudas por el backlog y el gasto en IA",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-fall-chipmakers-slide-033148654.html"
+    }
+  ],
+  "overnight": [
+    "Futuros NQ ~+0,7% a las 07:00, rebotando tras el −1,2% del Nasdaq el lunes.",
+    "Asia en rojo por chips: KOSPI −4,3%, Taiwán −2,5%, Nikkei −1,1%.",
+    "China floja: industria y ventas minoristas de noviembre por debajo de lo esperado; inversión −8,9%.",
+    "Nvidia cayó 3,1% el lunes por dudas sobre exportación de chips; hoy vence el lockup de Anthropic (300M+ acciones)."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "4,86%",
+      "note": "estable, sigue alto"
+    },
+    {
+      "name": "DXY",
+      "value": "106,0",
+      "note": "firme, en máximos"
+    },
+    {
+      "name": "VIX",
+      "value": "24,6",
+      "note": "elevado, dato del lunes"
+    }
+  ],
+  "alerts": [
+    "PPI 14:30: posible volatilidad fuerte justo antes de la apertura de Wall Street.",
+    "Semana cargada: Micron y bancos centrales (BCE, BoE, BoJ) el jueves; triple witching el viernes."
+  ],
+  "sources": [
+    {
+      "title": "Bloomberg vía Swissinfo - Mercados 15/12",
+      "url": "https://www.swissinfo.ch/eng/us-futures-rebound-on-oracle-beat,-bitcoin-slumps:-markets-wrap/92541958"
+    },
+    {
+      "title": "Yahoo Finance - Asia, Oracle y VIX",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-fall-chipmakers-slide-033148654.html"
+    },
+    {
+      "title": "AP - Bolsas de Asia 15/12",
+      "url": "https://www.clickondetroit.com/business/2026/12/15/asian-stocks-drop-after-wall-street-ends-lower-in-a-shaky-day-of-trading/"
+    },
+    {
+      "title": "BLS - Calendario de diciembre",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "Fed - Calendario de diciembre",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "title": "Finviz - Calendario económico",
+      "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-14"
+    },
+    {
+      "title": "Investing.com - Calendario del martes",
+      "url": "https://ca.investing.com/news/stock-market-news/ppi-data-and-fed-speakers-headline-tuesdays-us-economic-calendar-93CH-5012756"
+    },
+    {
+      "title": "Stocktwits - Futuros, Fed y Anthropic",
+      "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-as-oracle-results-lift-sentiment-ahead-of-ppi-data-orcl-nflx-nvax-usar-stocks-in-focus/cN5UVsdRaG3"
+    },
+    {
+      "title": "Trading Economics - US10Y y DXY",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+    }
+  ]
+}
