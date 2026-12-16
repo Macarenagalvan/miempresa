@@ -59,10 +59,31 @@ export async function planTodayPanel(ctx) {
     const open = accs.filter((a) => !a.checks.some((c) => c.state === "stop"));
     const shut = accs.filter((a) => a.checks.some((c) => c.state === "stop"));
     const dayOff = globalStops.length > 0 || (accs.length > 0 && !open.length);
-    box.append(el("div", { className: "rt-status " + (dayOff ? "is-stop" : "is-ok"), role: dayOff ? "alert" : "status" }, [
-      el("strong", { text: dayOff ? "Hoy no operes" : "Podés operar" }),
-      el("span", { text: dayOff ? (globalStops.length ? globalStops[0].why : "Todas tus cuentas llegaron a un límite.") : `En ${open.length} ${open.length === 1 ? "cuenta" : "cuentas"}, con el riesgo indicado.` }),
+    // Semáforo: una sola línea grande. Amarillo antes de llegar al límite, no después.
+    const globalWarn = s.checks.filter((c) => c.state === "warn" && c.label !== "Señales");
+    const ideas = s.checks.find((c) => c.label === "Ideas");
+    const left = ideas ? Math.max(0, ideas.limit - ideas.value) : null;
+    const warnTxt = (c) => c.label === "Ideas" ? (left === 1 ? "Te queda 1 idea. Elegila bien." : `Te quedan ${left} ideas.`)
+      : c.label === "Pérdidas" ? "Una pérdida más y se cierra el gráfico." : c.why;
+    const light = dayOff ? "stop" : globalWarn.length ? "warn" : "ok";
+    const headline = { stop: "🔴 Hoy no operes", warn: "🟡 Cuidado", ok: "🟢 Podés operar" }[light];
+    const why = dayOff ? (globalStops.length ? globalStops[0].why : "Todas tus cuentas llegaron a un límite.")
+      : globalWarn.length ? warnTxt(globalWarn[0])
+      : left != null ? `Te quedan ${left} ${left === 1 ? "idea" : "ideas"} hoy.` : `En ${open.length} ${open.length === 1 ? "cuenta" : "cuentas"}.`;
+    box.append(el("div", { className: "rt-status " + (light === "stop" ? "is-stop" : light === "warn" ? "is-warn" : "is-ok"), role: light === "ok" ? "status" : "alert" }, [
+      el("strong", { text: headline }), el("span", { text: why }),
     ]));
+    // Solo las cuentas con problema, en una línea cada una.
+    const problems = accs.map((a) => {
+      const hit = a.checks.find((c) => c.state === "stop"), near = a.checks.find((c) => c.state === "warn");
+      if (hit) return `🔴 ${shortName(a.account.name)}: frenada (${REASON[hit.label] || hit.label})`;
+      if (near) return `🟡 ${shortName(a.account.name)}: cerca del ${NEAR[near.label] || near.label.toLowerCase()}`;
+      return null;
+    }).filter(Boolean);
+    if (problems.length && !globalStops.length) box.append(el("ul", { className: "rt-list" }, problems.map((t) => el("li", { className: "rt-item", text: t }))));
+    // Todo el detalle, escondido.
+    const detail = el("details", { className: "rt-detail" }, [el("summary", { text: "Ver detalle" })]);
+    box.append(detail);
     const row = (a, isShut) => {
       const hit = a.checks.find((c) => c.state === "stop");
       const near = a.checks.find((c) => c.state === "warn");
@@ -76,10 +97,10 @@ export async function planTodayPanel(ctx) {
         weekLine(a),
       ]);
     };
-    if (!globalStops.length && open.length) box.append(el("h3", { className: "rt-title", text: "Podés operar en" }), el("ul", { className: "rt-list" }, open.map((a) => row(a, false))));
-    if (shut.length) box.append(el("h3", { className: "rt-title", text: "No operes en" }), el("ul", { className: "rt-list is-shut" }, shut.map((a) => row(a, true))));
+    if (!globalStops.length && open.length) detail.append(el("h3", { className: "rt-title", text: "Podés operar en" }), el("ul", { className: "rt-list" }, open.map((a) => row(a, false))));
+    if (shut.length) detail.append(el("h3", { className: "rt-title", text: "No operes en" }), el("ul", { className: "rt-list is-shut" }, shut.map((a) => row(a, true))));
     const counters = s.checks.filter((c) => c.label !== "Señales");
-    if (counters.length) box.append(el("p", { className: "rt-counters", text: "Hoy: " + counters.map((c) => `${c.value} de ${c.limit} ${c.label.toLowerCase()}`).join(" · ") }));
+    if (counters.length) detail.append(el("p", { className: "rt-counters", text: "Hoy: " + counters.map((c) => `${c.value} de ${c.limit} ${c.label.toLowerCase()}`).join(" · ") }));
   };
   await paint();
   return box;
