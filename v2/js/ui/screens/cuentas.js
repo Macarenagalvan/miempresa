@@ -5,6 +5,9 @@ import { toR, toPct, rGoals } from "../../domain/r-units.js";
 import { listChallenges } from "../../storage/repos/challenges.js";
 
 let challengeById = {};
+let dayByAcc = {};
+import { loadDayStatus } from "../../domain/plan-rules.js";
+import { nextIdea } from "../../domain/next-idea.js";
 import { el } from "../render.js";
 import { deleteButton } from '../delete-button.js';
 import { field } from "../forms/observation.js";
@@ -40,6 +43,8 @@ export async function renderCuentas(ctx) {
   const movements = await listMovements();
   const trades = await listTrades();
   challengeById = Object.fromEntries((await listChallenges().catch(() => [])).map((c) => [c.id, c]));
+  const day = await loadDayStatus(ctx.stage.id).catch(() => null);
+  dayByAcc = Object.fromEntries((day?.accounts || []).map((x) => [x.account.id, x]));
   const list = rows.length ? accountGroups(rows, active, movements, trades) : [el("div", { className: "empty-block" }, [
       el("p", { className: "empty", text: "Todavía no agregaste una cuenta." }),
       el("p", { className: "hint", text: "Usá el capital inicial, antes de las operaciones que vas a importar." }),
@@ -155,6 +160,11 @@ function goalsLine(a, bal) {
     if (g.goal.progress != null) parts.push(el("span", { className: "acct-goal-bar" }, [el("i", { style: "width:" + Math.round(g.goal.progress * 100) + "%" })]));
   }
   if (g.floor) parts.push(el("span", { className: "acct-floor" + (g.floor.danger ? " is-danger" : "") }, [el("small", { text: "Colchón " }), el("strong", { text: r1(g.floor.roomR) }), g.daily ? el("small", { text: " · máx. por día " + r1(g.daily.r) }) : null]));
+  const st = dayByAcc[a.id];
+  const tip = nextIdea({ goals: g, checks: st?.checks || [], week: st?.week ?? null });
+  if (tip) parts.push(el("span", { className: "acct-next is-" + tip.tone, title: tip.why }, [
+    el("small", { text: "Próxima idea: " }), el("strong", { text: tip.icon + " " + tip.text }), tip.why ? el("small", { text: " · " + tip.why }) : null,
+  ]));
   if (!parts.length) {
     if (a.context !== "FUNDED" && a.context !== "PROP_CHALLENGE") return null;
     parts.push(el("small", { className: "acct-goal-empty", text: "Sin saldo meta cargado" }));

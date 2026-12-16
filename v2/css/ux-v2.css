@@ -282,6 +282,9 @@ button.plan-link span { color: var(--accent); font-size: 13px; font-weight: 500;
 .plan-today .rt-status.is-ok{border-color:#3fa66b55;background:#3fa66b12}.plan-today .rt-status.is-ok strong{color:var(--win)}
 .plan-today .rt-status.is-stop{border-color:#d9534f88;background:#d9534f14}.plan-today .rt-status.is-stop strong{color:var(--loss)}
 .plan-today .rt-status.is-warn{border-color:#e0a83a88;background:#e0a83a14}.plan-today .rt-status.is-warn strong{color:#e0a83a}
+.acct-next{display:block;margin-top:8px;padding:6px 8px;border-radius:8px;font-size:13px;border:1px solid var(--line)}
+.acct-next.is-ok{border-color:#3fa66b55;background:#3fa66b10}.acct-next.is-warn{border-color:#e0a83a88;background:#e0a83a12}
+.acct-next.is-danger,.acct-next.is-stop{border-color:#d9534f88;background:#d9534f12}
 .plan-today .rt-detail{margin-top:10px}.plan-today .rt-detail>summary{cursor:pointer;color:var(--muted);font-size:13px}
 .plan-today .rt-title{font-size:12px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 0 6px}
 .plan-today .rt-list{list-style:none;margin:0;padding:0}
