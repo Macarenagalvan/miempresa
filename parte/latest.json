@@ -1,58 +1,64 @@
 {
   "date": "2026-12-16",
-  "slot": "am",
-  "createdAt": "2026-12-16T06:53:45Z",
-  "bias": "EN_CONTRA",
-  "biasNote": "Asia cae fuerte y los futuros del NQ venían en rojo. Pesan Nvidia, que frenó envíos de chips a China, y una Fed en modo suba (81% de chance de otra en enero). Lo que puede darlo vuelta: ventas minoristas flojas a las 14:30, que aflojen las tasas. El último dato de futuros que confirmé es de la madrugada. Contexto, no señal.",
+  "slot": "pm",
+  "createdAt": "2026-12-16T13:52:43Z",
+  "bias": "NEUTRO",
+  "biasNote": "Rebotan los chips, pero la macro sigue en contra. A favor: Nvidia sube en el premarket y Jabil elevó su guía por la IA. En contra: dólar en máximos de unos 21 meses, 10 años cerca de 4,84% y ~80% de chance de otra suba de la Fed en enero. Las ventas minoristas salieron en línea y no definen. No confirmé futuros posteriores al dato. Contexto, no señal.",
   "events": [
     {
       "time": "14:30",
-      "title": "Ventas minoristas nov. (est. 0,0%; previo +0,2%)",
+      "title": "Ventas minoristas nov.: 0,0% vs 0,0% est.; sin autos 0,0% vs −0,1% est. (oct. revisado a +0,3%)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://www.census.gov/retail/release_schedule.html"
+      "url": "https://www.census.gov/retail/sales.html"
     },
     {
       "time": "15:00",
-      "title": "Bowman (Fed): política monetaria y supervisión, con preguntas",
+      "title": "Bowman (Fed): política monetaria y supervisión",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
       "time": "15:15",
-      "title": "Producción industrial nov. (est. +0,1%; previo −0,4%)",
+      "title": "Producción industrial nov.",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
       "time": "15:45",
-      "title": "PMI flash dic. (manufacturas est. 54,0; servicios est. 54,4)",
+      "title": "PMI flash dic. (previo: manufacturas 53,8; servicios 53,8)",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://helious.io/calendar/2026-w51"
+      "url": "https://www.home.saxo/content/articles/macro/market-quick-take---asian-tech-stocks-try-to-lift-the-mood---16-december-2026-16122026"
     }
   ],
   "earnings": [
     {
       "company": "Jabil (JBL)",
-      "when": "hoy, antes de la apertura (call 14:30)",
-      "note": "Electrónica y servidores para IA; BPA est. ~4,05 USD, ingresos ~11.010 M. No encontré grandes del Nasdaq-100 para hoy",
-      "url": "https://s27.q4cdn.com/276975351/files/doc_news/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set-2026.pdf"
+      "when": "ya reportó, antes de la apertura",
+      "note": "BPA core 4,96 USD (est. ~3,95), ingresos 12.546 M. Subió la guía anual a 50.400 M; +12,8% en el premarket",
+      "url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216ex991.htm"
+    },
+    {
+      "company": "Lennar (LEN)",
+      "when": "hoy, tras el cierre (~22:05)",
+      "note": "Constructora, impacto bajo en el NQ; BPA est. 1,44 USD. No encontré grandes del Nasdaq-100 para hoy",
+      "url": "https://www.earningswhispers.com/calendar/20261216/3"
     },
     {
       "company": "Micron (MU)",
-      "when": "mañana jueves 17, tras el cierre (call 22:30)",
+      "when": "mañana jueves 17, tras el cierre",
       "note": "El próximo resultado pesado para chips e IA",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx"
     }
   ],
   "overnight": [
-    "Futuros del NQ: −0,74% según Reuters (cerca de las 03:50); más temprano estaban casi planos.",
-    "Asia en rojo: Nikkei y Kospi caen más de 2% y Taiwán 3%, por las dudas sobre la IA y las tasas.",
-    "Nvidia: otro −1% fuera de hora, tras cerrar −3,5%. Según Reuters, suspendió envíos a China de varios chips permitidos.",
-    "Futuros europeos abajo más de 1%. Japón: exportaciones de nov. +11,5%, menos que el 15,1% esperado."
+    "Futuros del NQ: cerca de +1% en la mañana; el QQQ marcaba +1,4% a las 13:45, antes de las ventas minoristas. Se dio vuelta el rojo de la madrugada.",
+    "Nvidia: entre +1,5% y +1,8% en el premarket, tras caer 3,6% ayer. Según la versión china, Trump le prometió a Xi más chips; faltan detalles.",
+    "Europa en rojo: STOXX 600 −0,7% y DAX −0,8% al mediodía, con lujo, defensa y bancos abajo. Los chips europeos suben.",
+    "PMI flash de la eurozona: 51,3 vs 52,0 est. Inflación del Reino Unido: 3,6% vs 3,7% est."
   ],
   "gauges": [
     {
@@ -62,63 +68,75 @@
     },
     {
       "name": "DXY",
-      "value": "~105,8",
-      "note": "firme, cerca de máximos"
+      "value": "~106,3",
+      "note": "sube, en máximos"
     },
     {
       "name": "VIX",
-      "value": "25,40",
-      "note": "cierre de ayer, elevado"
+      "value": "~24,2",
+      "note": "afloja, sigue elevado"
     }
   ],
   "alerts": [
-    "14:30, ventas minoristas: con la Fed en modo suba, un dato fuerte puede presionar las tasas y al NQ.",
-    "Mañana: BCE, BoE y Micron. El viernes, BOJ."
+    "15:45, PMI flash: con la Fed en modo suba, precios o actividad fuertes pueden presionar las tasas y al NQ.",
+    "Mañana: BCE, BoE y Micron. El viernes, BOJ y vencimiento trimestral de opciones."
   ],
   "sources": [
     {
-      "title": "Reuters (Business Recorder) - Asia y futuros",
-      "url": "https://www.brecorder.com/news/40453875/asian-stocks-fall-sharply-as-worries-over-ai-trade-us-rate-hikes-swirl"
-    },
-    {
-      "title": "Dim Sum Daily - Asia",
-      "url": "https://www.dimsumdaily.hk/us-stock-futures-fall-as-sp-500-teeters-on-brink-of-losing-2026-gains-and-asian-markets-slide%EF%BF%BC/"
-    },
-    {
-      "title": "Reuters (Yahoo) - Nvidia y China",
-      "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-halts-china-shipments-050918960.html"
-    },
-    {
-      "title": "Rio Times - Tasas y VIX",
-      "url": "https://www.riotimesonline.com/global-economy-briefing-december-16-2026"
-    },
-    {
-      "title": "ATFX - Resumen diario",
-      "url": "https://atfxcapital.com/en/analysis/market-news/20261216-daily-market-highlight"
-    },
-    {
       "title": "Census - Ventas minoristas",
-      "url": "https://www.census.gov/retail/release_schedule.html"
+      "url": "https://www.census.gov/retail/sales.html"
     },
     {
-      "title": "Fed - Calendario",
-      "url": "https://www.federalreserve.gov/newsevents/calendar.htm"
+      "title": "Bloomingbit - Ventas vs. esperado",
+      "url": "https://en.bloomingbit.io/feed/news/126730"
     },
     {
-      "title": "Finviz - Estimaciones",
-      "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-14"
+      "title": "FXStreet - Ventas y dólar",
+      "url": "https://www.fxstreet.com/news/united-states-retail-sales-virtually-unchanged-at-7487-billion-in-november-202612161336"
     },
     {
-      "title": "Helious - Agenda semanal",
-      "url": "https://helious.io/calendar/2026-w51"
+      "title": "Fed - Calendario de diciembre",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
-      "title": "Jabil - Fecha de resultados",
-      "url": "https://s27.q4cdn.com/276975351/files/doc_news/Jabils-First-Quarter-of-Fiscal-Year-2027-Earnings-Announcement-Set-2026.pdf"
+      "title": "Yahoo Finance - Premarket, tasas y VIX",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-16-dow-sp-500-nasdaq-093640971.html"
     },
     {
-      "title": "Newsquawk - Estimaciones JBL",
-      "url": "https://www.newsquawk.com/headlines/daily-us-earnings-estimates---16th-december-2026-jbl-len"
+      "title": "Unusual Whales - Premarket",
+      "url": "https://unusualwhales.com/news/premarket-brief-stocks-jabil-heico-nordson-2026-12-16"
+    },
+    {
+      "title": "Invezz - Claves del día",
+      "url": "https://invezz.com/news/2026/12/16/nasdaq-futures-surge-250-points-5-things-to-know-before-wall-street-opens/"
+    },
+    {
+      "title": "TipRanks - Nvidia y futuros",
+      "url": "https://www.tipranks.com/news/stock-market-today-dec-16-futures-rise-as-chip-stocks-rally-ahead-of-retail-sales"
+    },
+    {
+      "title": "Saxo - Resumen y agenda",
+      "url": "https://www.home.saxo/content/articles/macro/market-quick-take---asian-tech-stocks-try-to-lift-the-mood---16-december-2026-16122026"
+    },
+    {
+      "title": "Saxo - Opciones",
+      "url": "https://www.home.saxo/content/articles/options/index-at-the-edge-skew-fades---options-brief---16-december-2026-16122026"
+    },
+    {
+      "title": "MLQ - Europa",
+      "url": "https://mlq.ai/news/european-stocks-fall-05-at-the-open-as-the-pound-slides-after-uk-cpi/"
+    },
+    {
+      "title": "The Trade Academy - PMI eurozona",
+      "url": "https://www.thetrade.academy/post/european-morning-brief-wednesday-16-december-2026"
+    },
+    {
+      "title": "Jabil - Resultados (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216ex991.htm"
+    },
+    {
+      "title": "Earnings Whispers - Tras el cierre",
+      "url": "https://www.earningswhispers.com/calendar/20261216/3"
     },
     {
       "title": "Micron - Fecha de resultados",
