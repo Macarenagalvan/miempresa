@@ -17,6 +17,7 @@ import { shortName } from "../account-name.js";
 import { getAllPrep } from "../../domain/day-prep.js";
 import { getAllMid } from "../../domain/day-mid.js";
 import { getAllClose } from "../../domain/day-close.js";
+import { worstMoments, currentContext } from "../../domain/worst-moments.js";
 
 const pad = (n) => String(n).padStart(2, "0");
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -156,6 +157,19 @@ export async function hoyPulse(ctx) {
     } }),
   ]) : null;
 
+  // Tus peores momentos: salen solos de tus trades reales. Si ahora mismo estás en uno, avisa arriba.
+  const wm = worstMoments(trades);
+  const nowCtx = currentContext(trades);
+  const pctW = (v) => Math.round(v * 100) + "%";
+  const active = wm.worst.filter((w) => w.now(nowCtx));
+  const worstBox = wm.worst.length ? el("div", { className: "pulse-backup", role: "status" }, [
+    el("span", {}, [
+      el("strong", { text: active.length ? "Ojo: ahora estás en uno de tus peores momentos. " : "Tus peores momentos para operar: " }),
+      ...wm.worst.slice(0, 3).map((w) => el("span", { text: `${w.now(nowCtx) ? "▶ " : "· "}${w.label}: ganás el ${pctW(w.winRate)} (${w.n} trades). ` })),
+      el("small", { text: `Tu promedio: ${pctW(wm.base)} en ${wm.n} trades reales.` }),
+    ]),
+  ]) : null;
+
   const reviewBtn = el("button", { type: "button", className: "pulse-review", onclick: () => openWeeklyReview(ctx) }, [
     el("strong", { text: "Revisión semanal" }),
     el("span", { text: today.getDay() === 0 || today.getDay() === 1 ? "Es buen momento: cerrá la semana" : "Resumen para que te lo explique la IA" }),
@@ -170,6 +184,7 @@ export async function hoyPulse(ctx) {
     ]),
     el("p", { className: "pulse-message", text: message }),
     backupBanner,
+    worstBox,
     el("div", { className: "pulse-actions" }, [
       quickCard("+ Trade", "Operación real o demo", "nuevo/trade", "is-gold"),
       quickCard("+ Backtest", "WIN / LOSS / BE en segundos", "backtesting?quick=bt", ""),
