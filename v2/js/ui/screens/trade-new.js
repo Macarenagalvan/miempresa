@@ -1,4 +1,5 @@
 import { quickBacktest } from "./backtest-quick.js";
+import { sounds, playResult } from "../sounds.js";
 import { label } from "../journal-insights.js";
 import { choiceButtons } from "../forms/choice-buttons.js";
 import { assertExecution } from "../../domain/execution.js";
@@ -359,6 +360,7 @@ export async function renderNuevoTrade(ctx) {
         writeLastTrade({ asset: assetVal, context: context.value, accountId: accountPick.value || null, session: session.value || "" });
         go("trade/" + trade.id + (historical() ? "?from=backtesting" : ""));
         toast("Operación guardada.", { tone: "ok", timeout: 2500 });
+        playResult(net.value);
         return;
       }
       const trade = await createTrade({
@@ -405,6 +407,7 @@ export async function renderNuevoTrade(ctx) {
       writeLastTrade({ asset: assetVal, context: context.value, accountId: accountPick.value || null, session: session.value || "" });
       go("trade/" + enriched.id + (historical() ? "?from=backtesting" : ""));
       toast(enriched.isDraft ? "Borrador guardado." : "Operación guardada.", { tone: "ok", timeout: 2500 });
+      if (enriched.isDraft) sounds.saved(); else playResult(net.value);
     } catch (e) {
       if (persistedTrade) {
         err.textContent = "El registro ya se guardó. No lo vuelvas a crear. Hubo un problema con los datos adicionales o capturas: " + e.message;

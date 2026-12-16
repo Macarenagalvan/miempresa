@@ -1,3 +1,4 @@
+import { sounds } from "../sounds.js";
 import { el } from '../render.js';
 import { field } from '../forms/observation.js';
 import { decodeMt5File, parseMt5Html } from '../../adapters/mt5-html.js';
@@ -102,6 +103,7 @@ export async function renderImportar(ctx){
    const current=await getMeta();await putMeta({...current,mt5Sync:{...pending.options,fileName:pending.name,lastSyncAt:new Date().toISOString(),report:result}});
    await saveImportPreference(pending.options.accountId,{timeZone:pending.options.timeZone,broker:pending.broker,login:pending.login});meta=await getMeta();restoreSettings();
    await setActiveAccount(pending.options.accountId);
+   if (result.created) sounds.saved();
    preview.replaceChildren(el('h2',{text:result.created+' operaciones importadas'}),el('p',{text:result.duplicates+' ya estaban cargadas. Tus resultados y el saldo ya están actualizados.'}),el('div',{className:'journal-actions'},[link('Ver operaciones','historial?account='+pending.options.accountId),link('Ver estadísticas','numeros?account='+pending.options.accountId+'&universe='+(pending.options.context==='DEMO'?'DEMO':'REAL')),link('Ver saldo','cuentas?account='+pending.options.accountId)]));
    confirm.textContent=BASE;note.textContent='';pending=null;picker.clear();
   }catch(e){err.textContent='No se completó la importación: '+e.message+'. Revisá el historial antes de repetir; las posiciones MT5 ya guardadas se omitirán.';pending=null;picker.clear();}
@@ -192,6 +194,7 @@ async function tradovatePanel(ctx, accounts, active) {
    const result = await syncTradovateCsv(pending.text, ctx.stage.id, pending.options);
    const current = await getMeta(); await putMeta({ ...current, tradovateImport: { timeZone: pending.options.timeZone, fee: pending.options.feePerContract ?? '', accountId: pending.options.accountId } });
    await setActiveAccount(pending.options.accountId);
+   if (result.created) sounds.saved();
    preview.replaceChildren(el('h2', { text: result.created + ' operaciones importadas' }), el('p', { text: result.duplicates + ' ya estaban cargadas. Tus resultados y el saldo ya están actualizados.' }), el('div', { className: 'journal-actions' }, [link('Ver operaciones', 'historial?account=' + pending.options.accountId), link('Ver estadísticas', 'numeros?account=' + pending.options.accountId + '&universe=' + (pending.options.context === 'DEMO' ? 'DEMO' : 'REAL')), link('Ver saldo', 'cuentas?account=' + pending.options.accountId)]));
    confirm.textContent = BASE; note.textContent = ''; pending = null; picker.clear(); refreshFees();
   } catch (e) { err.textContent = 'No se completó la importación: ' + e.message + '. Revisá el historial antes de repetir; los trades ya guardados se omitirán.'; pending = null; picker.clear(); }
@@ -288,6 +291,7 @@ async function vantagePanel(ctx, accounts, active) {
    const result = await syncVantagePaste(pending.text, ctx.stage.id, pending.options);
    const current = await getMeta(); await putMeta({ ...current, vantageImport: { timeZone: pending.options.timeZone, accountId: pending.options.accountId } });
    await setActiveAccount(pending.options.accountId);
+   if (result.created) sounds.saved();
    preview.replaceChildren(el('h2', { text: result.created + ' operaciones importadas' }), el('p', { text: result.duplicates + ' ya estaban cargadas. Tus resultados y el saldo ya están actualizados.' }), el('div', { className: 'journal-actions' }, [link('Ver operaciones', 'historial?account=' + pending.options.accountId), link('Ver saldo', 'cuentas?account=' + pending.options.accountId)]));
    confirm.textContent = BASE; note.textContent = ''; pending = null; text.value = '';
   } catch (e) { err.textContent = 'No se completó la importación: ' + e.message; pending = null; }
