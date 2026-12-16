@@ -562,6 +562,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://www.tradingview.com/symbols/CME_MINI-NQH2027"
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "asia",
+      "bias": "EN_CONTRA",
+      "start": "2026-12-16T00:00:00+01:00",
+      "end": "2026-12-16T08:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://www.brecorder.com/news/40453875/asian-stocks-fall-sharply-as-worries-over-ai-trade-us-rate-hikes-swirl"
     }
   ]
 }
