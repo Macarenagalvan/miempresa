@@ -63,17 +63,26 @@ export function rGoals({ account, balance, challenge = null, avgWinR = 2 }) {
     targetBalance = initial * (1 + Number(challenge.profitTargetPct) / 100);
     targetSource = "challenge";
   }
+  out.consistency = consistencyStatus({ profit: bal - initial, bestDay: account.bestDayProfit, limitPct: account.consistencyPct });
+  if (out.consistency) out.consistency.leftR = out.consistency.leftAmount / r;
+
   if (targetBalance != null) {
-    const leftAmount = targetBalance - bal;
+    const targetLeft = targetBalance - bal;
+    // La meta se pasa cuando se llega al saldo meta Y se cumple la consistencia.
+    const consLeft = out.consistency ? out.consistency.leftAmount : 0;
+    const leftAmount = Math.max(targetLeft, consLeft);
     const leftR = leftAmount / r;
+    const goalProfit = leftAmount + (bal - initial);
     out.goal = {
       targetBalance,
       source: targetSource,
       leftAmount,
       leftR,
       reached: leftAmount <= 0,
+      targetReached: targetLeft <= 0,
+      byConsistency: consLeft > 0 && consLeft >= targetLeft,
       winsNeeded: leftAmount <= 0 ? 0 : Math.ceil(leftR / (avgWinR > 0 ? avgWinR : 2) - 1e-9),
-      progress: targetBalance > initial ? Math.max(0, Math.min(1, (bal - initial) / (targetBalance - initial))) : null,
+      progress: goalProfit > 0 ? Math.max(0, Math.min(1, (bal - initial) / goalProfit)) : (targetBalance > initial ? 0 : null),
     };
   }
 
@@ -104,6 +113,43 @@ export function rGoals({ account, balance, challenge = null, avgWinR = 2 }) {
     out.daily = { amount, r: amount / r };
   }
   return out;
+}
+
+/**
+ * Regla de consistencia (Lucid): el mejor día no puede pasar limitPct% de la ganancia total.
+ * Devuelve null si la cuenta no tiene regla o no hay un día positivo.
+ * neededProfit = ganancia total necesaria con el mejor día actual (si ningún día nuevo lo supera).
+ */
+export function consistencyStatus({ profit, bestDay, limitPct }) {
+  const lim = num(limitPct);
+  const best = num(bestDay);
+  const p = num(profit);
+  if (lim == null || lim <= 0 || best == null || best <= 0 || p == null) return null;
+  const neededProfit = best * 100 / lim;
+  const leftAmount = Math.max(0, neededProfit - p);
+  const ratioPct = p > 0 ? (best / p) * 100 : null;
+  return {
+    limitPct: lim,
+    bestDay: best,
+    ratioPct,
+    neededProfit,
+    leftAmount,
+    ok: leftAmount <= 1e-6,
+  };
+}
+
+/** Mayor ganancia de un solo día (fecha local) con eventos [{ date, amount }]. null si no hay. */
+export function bestDayProfit(events = []) {
+  const byDay = new Map();
+  for (const e of events) {
+    const n = Number(e && e.amount);
+    if (!e || !e.date || !Number.isFinite(n)) continue;
+    const k = localDay(e.date);
+    byDay.set(k, (byDay.get(k) || 0) + n);
+  }
+  let best = null;
+  for (const v of byDay.values()) if (best == null || v > best) best = v;
+  return best == null ? null : Math.round(best * 100) / 100;
 }
 
 /** Tamaño de posición para que el stop valga 1R. */
@@ -145,6 +191,10 @@ const LUCID_DAILY = {
   25000: { target: 1250, mll: 1000, dll: 600 },
 };
 
+// Consistencia en las evaluaciones (mejor día ≤ X% de la ganancia). Las fondeadas Flex/Daily no la tienen.
+// Daily EOD: 40% (panel de Maca). Flex: 50% (panel de Maca, con el agregado de 50%; sin él es 40%).
+const LUCID_CONSISTENCY = { DAILY_EVAL: 40, EVAL: 50 };
+
 function localDay(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return String(iso || "").slice(0, 10);
@@ -181,5 +231,5 @@ export function lucidFlexSuggestion(account, events = []) {
   const floorRaw = kind === "DAILY_EVAL" ? peak - rules.mll : Math.min(peak - rules.mll, initial + 100);
   const floorBalance = Math.round(floorRaw * 100) / 100;
   const targetBalance = initial + (kind === "FUNDED" ? rules.payoutProfit : rules.target);
-  return { kind, targetBalance, floorBalance, dailyLoss: rules.dll ?? null };
+  return { kind, targetBalance, floorBalance, dailyLoss: rules.dll ?? null, consistencyPct: LUCID_CONSISTENCY[kind] ?? null };
 }
