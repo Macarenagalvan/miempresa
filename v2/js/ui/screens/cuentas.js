@@ -155,8 +155,17 @@ function goalsLine(a, bal) {
   if (g.goal) {
     parts.push(el("span", { className: "acct-goal" + (g.goal.reached ? " is-done" : "") }, [
       el("strong", { text: g.goal.reached ? "Meta alcanzada" : "Faltan " + r1(g.goal.leftR) }),
-      el("small", { text: g.goal.reached ? "" : " para " + word }),
+      el("small", { text: g.goal.reached ? "" : " para " + word + (g.goal.byConsistency ? " (por consistencia)" : "") }),
     ]));
+    const c = g.consistency;
+    if (c) {
+      const pct = (n) => Math.round(n).toLocaleString("es-AR") + "%";
+      parts.push(el("span", { className: "acct-cons" + (c.ok ? " is-ok" : " is-warn"), title: "Regla de consistencia: tu mejor día no puede pasar el " + pct(c.limitPct) + " de la ganancia total." }, [
+        el("small", { text: "Consistencia " }),
+        el("strong", { text: c.ok ? "✓ " + pct(c.ratioPct) : c.ratioPct == null ? "—" : pct(c.ratioPct) }),
+        el("small", { text: " · máx. " + pct(c.limitPct) + (g.goal.targetReached && !c.ok ? " · ya llegaste al saldo meta" : "") }),
+      ]));
+    }
     if (g.goal.progress != null) parts.push(el("span", { className: "acct-goal-bar" }, [el("i", { style: "width:" + Math.round(g.goal.progress * 100) + "%" })]));
   }
   if (g.floor) parts.push(el("span", { className: "acct-floor" + (g.floor.danger ? " is-danger" : "") }, [el("small", { text: "Colchón " }), el("strong", { text: r1(g.floor.roomR) }), g.daily ? el("small", { text: " · máx. por día " + r1(g.daily.r) }) : null]));

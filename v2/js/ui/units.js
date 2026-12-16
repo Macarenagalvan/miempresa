@@ -1,6 +1,6 @@
 // Botón «Ver en R / Ver en dinero» y paneles de R (metas, colchón y calculadora).
 import { el } from "./render.js";
-import { oneR, toR, toPct, rGoals, positionSize, lucidFlexSuggestion } from "../domain/r-units.js";
+import { oneR, toR, toPct, rGoals, positionSize, lucidFlexSuggestion, bestDayProfit } from "../domain/r-units.js";
 import { isMovementLive, isTradePnlForBalance } from "../domain/integrity.js";
 import { listMovements } from "../storage/repos/movements.js";
 import { listTrades } from "../storage/repos/trades.js";
@@ -83,6 +83,11 @@ export function effectiveAccount(account, movements, trades) {
   if (out.targetBalance == null || out.targetBalance === "") { out.targetBalance = sug.targetBalance; out.targetAuto = true; }
   if (out.floorBalance == null || out.floorBalance === "") { out.floorBalance = sug.floorBalance; out.floorAuto = true; }
   if (sug.dailyLoss != null && (out.dailyLossAmount == null || out.dailyLossAmount === "")) out.dailyLossAmount = sug.dailyLoss;
+  if (sug.consistencyPct != null && (out.consistencyPct == null || out.consistencyPct === "")) {
+    out.consistencyPct = sug.consistencyPct;
+    // Mejor día: solo operaciones (los ajustes de saldo no son un día de trading).
+    out.bestDayProfit = bestDayProfit((trades || []).filter((t) => isTradePnlForBalance(t, account.id)).map((t) => ({ date: t.closedAt || t.openedAt, amount: Number(t.netPnl) })));
+  }
   return out;
 }
 
@@ -159,9 +164,20 @@ export async function rGoalsPanel(rawAccount, balance, onSaved) {
         el("span", { className: "kicker", text: "Para " + goalWord }),
         el("strong", { className: "num", text: g.goal.reached ? "¡Llegaste!" : "Te faltan " + fmtR(g.goal.leftR, false) }),
         el("small", { className: "meta", text: g.goal.reached
-          ? "Ya estás en la meta (" + fmtMoney(g.goal.targetBalance, cur) + ")."
-          : "≈ " + g.goal.winsNeeded + " operación" + (g.goal.winsNeeded === 1 ? "" : "es") + " ganadora" + (g.goal.winsNeeded === 1 ? "" : "s") + " de 2R" + (g.goal.source === "challenge" ? " · meta tomada del challenge" : "") }),
+          ? "Ya estás en la meta (" + fmtMoney(g.goal.targetBalance, cur) + ")" + (g.consistency ? " y cumplís la consistencia." : ".")
+          : (g.goal.byConsistency ? (g.goal.targetReached ? "Ya llegaste al saldo meta, pero te falta la consistencia · " : "Por la consistencia · ") : "") + "≈ " + g.goal.winsNeeded + (g.goal.winsNeeded === 1 ? " operación" : " operaciones") + " ganadora" + (g.goal.winsNeeded === 1 ? "" : "s") + " de 2R" + (g.goal.source === "challenge" ? " · meta tomada del challenge" : "") }),
         bar,
+      ]));
+    }
+    if (g.consistency) {
+      const c = g.consistency;
+      const pct = (n) => Math.round(n).toLocaleString("es-AR") + "%";
+      lines.push(el("div", { className: "rg-row" + (c.ok ? "" : " is-warn") }, [
+        el("span", { className: "kicker", text: "Consistencia (máx. " + pct(c.limitPct) + ")" }),
+        el("strong", { className: "num", text: c.ratioPct == null ? "—" : (c.ok ? "✓ " : "") + pct(c.ratioPct) }),
+        el("small", { className: "meta", text: c.ok
+          ? "Tu mejor día es el " + pct(c.ratioPct) + " de lo que ganaste. Ojo: un día nuevo más grande puede romperla."
+          : (c.ratioPct == null ? "" : "Tu mejor día es el " + pct(c.ratioPct) + " de lo que ganaste. ") + "Ese día (" + fmtMoney(c.bestDay, cur) + ") no puede pasar el " + pct(c.limitPct) + " de lo que ganás. Necesitás " + fmtMoney(c.neededProfit, cur) + " de ganancia total: te faltan " + fmtR(c.leftR, false) + " (" + fmtMoney(c.leftAmount, cur) + "), sin que ningún día supere a ese." }),
       ]));
     }
     if (g.floor) {

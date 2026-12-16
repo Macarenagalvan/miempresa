@@ -61,4 +61,32 @@ export async function runLucid() {
   const gd = rGoals({ account: { initialAmount: 25000, riskPerTrade: 100, targetBalance: d.targetBalance, floorBalance: d.floorBalance, dailyLossAmount: 600 }, balance: 25175 });
   check(Math.abs(gd.goal.leftR - 10.75) < 1e-9 && Math.abs(gd.floor.roomR - 8.3) < 1e-9 && gd.daily.r === 6, "Daily como en Lucid: faltan 1.075, colchón 830");
   check(lucidFlexSuggestion({ name: "Vantage", initialAmount: 500 }, []) === null, "otras cuentas no");
+  await runConsistency();
+}
+
+export async function runConsistency() {
+  const { rGoals, consistencyStatus, bestDayProfit, lucidFlexSuggestion } = await import("../js/domain/r-units.js");
+  const check = (ok, text) => { if (!ok) throw new Error("Consistencia: " + text); };
+  const near = (a, b, e = 0.01) => Math.abs(a - b) < e;
+  check(lucidFlexSuggestion({ name: "LDE02597421420001", initialAmount: 25000 }, []).consistencyPct === 40, "Daily 40%");
+  check(lucidFlexSuggestion({ name: "LFE02597421420004", initialAmount: 25000 }, []).consistencyPct === 50, "Flex eval 50%");
+  check(lucidFlexSuggestion({ name: "LFF02597421420001", initialAmount: 25000 }, []).consistencyPct === null, "fondeada sin consistencia");
+  check(bestDayProfit([{ date: "2026-12-10T15:00:00", amount: 800 }, { date: "2026-12-10T17:00:00", amount: 465 }, { date: "2026-12-11T15:00:00", amount: 40 }]) === 1265, "mejor día suma el día");
+  check(bestDayProfit([]) === null, "sin operaciones");
+  // Caso Daily 001: ganancia 1.305, mejor día 1.265, máx. 40% → necesita 3.162,50, faltan 1.857,50.
+  const c = consistencyStatus({ profit: 1305, bestDay: 1265, limitPct: 40 });
+  check(!c.ok && near(c.ratioPct, 96.93) && near(c.neededProfit, 3162.5) && near(c.leftAmount, 1857.5), "Daily 001");
+  const acc = { initialAmount: 25000, riskPerTrade: 100, targetBalance: 26250, consistencyPct: 40, bestDayProfit: 1265 };
+  const g = rGoals({ account: acc, balance: 26305 });
+  check(!g.goal.reached && g.goal.targetReached && g.goal.byConsistency, "meta de saldo sí, consistencia no");
+  check(near(g.goal.leftR, 18.575) && g.goal.winsNeeded === 10 && near(g.consistency.leftR, 18.575), "faltan 18,6R");
+  check(g.goal.progress < 0.5, "la barra no se llena");
+  const ok = rGoals({ account: { ...acc, bestDayProfit: 500 }, balance: 26305 });
+  check(ok.goal.reached && ok.consistency.ok, "pasa con mejor día chico");
+  const notYet = rGoals({ account: { ...acc, bestDayProfit: 300 }, balance: 25500 });
+  check(!notYet.goal.byConsistency && near(notYet.goal.leftR, 7.5) && notYet.consistency.ok === false && near(notYet.consistency.leftAmount, 250), "si falta más meta que consistencia, manda la meta");
+  const exact = rGoals({ account: { ...acc, bestDayProfit: 500 }, balance: 26250 });
+  check(exact.goal.reached && exact.consistency.ok, "40% exacto pasa");
+  check(rGoals({ account: { ...acc, consistencyPct: null }, balance: 26305 }).goal.reached, "sin regla, como antes");
+  check(rGoals({ account: { ...acc, bestDayProfit: null }, balance: 26305 }).consistency === null, "sin días positivos no hay regla");
 }

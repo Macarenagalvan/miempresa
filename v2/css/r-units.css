@@ -44,3 +44,10 @@
 .period-rows { display: grid; grid-template-columns: minmax(130px, 1.4fr) 60px 80px 1fr 1fr; gap: 8px 16px; align-items: center; margin-top: 10px; }
 .period-rows .is-up { color: var(--win); }
 .period-rows .is-down { color: var(--loss); }
+
+.acct-cons small { color: var(--muted); font-size: 12px; }
+.acct-cons strong { font-size: 13px; }
+.acct-cons.is-ok strong { color: var(--win); }
+.acct-cons.is-warn strong { color: #e0a83a; }
+.r-goals .rg-row.is-warn { border-color: #e0a83a; }
+.r-goals .rg-row.is-warn strong { color: #e0a83a; }
