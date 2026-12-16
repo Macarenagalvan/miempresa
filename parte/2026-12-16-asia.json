@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-16",
+  "slot": "asia",
+  "createdAt": "2026-12-16T22:55:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "El Nasdaq rebotó fuerte con los chips, pero mañana mandan los bancos centrales. A favor: el Nasdaq cerró +1,4%, con el índice de semiconductores cerca de +7%, Micron +7% por el acuerdo con Apple y Nvidia +3,4%. En contra: el dólar está en máximos desde marzo de 2025, el 10 años sube a ~4,87% y el mercado ve ~83% de chance de otra suba de la Fed en enero. Mañana suben tasas el BoE y el BCE, y el viernes el BOJ. No confirmé futuros posteriores al cierre. Contexto, no señal.",
+  "events": [
+    {
+      "time": "01:30",
+      "title": "Australia: empleo nov. (est. +25K; previo −43,5K)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://forexfundamentals.com/economic-calendar/au-employment/2026-12-17"
+    },
+    {
+      "time": "13:00",
+      "title": "mañana BoE: decisión de tasas (se espera suba a 4,25%, voto dividido)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.babypips.com/news/headline-boe-ecb-boj-decide-three-hikes-fed-edge-2026-12-14"
+    },
+    {
+      "time": "14:15",
+      "title": "mañana BCE: decisión de tasas (se espera suba de 25 pb); Lagarde a las 14:45",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.babypips.com/news/headline-boe-ecb-boj-decide-three-hikes-fed-edge-2026-12-14"
+    },
+    {
+      "time": "14:30",
+      "title": "mañana EE. UU.: pedidos de subsidio por desempleo, permisos de construcción e inicios de viviendas nov.",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    },
+    {
+      "time": "16:00",
+      "title": "mañana EE. UU.: ventas pendientes de viviendas nov.",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Micron (MU)",
+      "when": "mañana jueves 17, tras el cierre",
+      "note": "El resultado clave para chips e IA; hoy subió ~7% por el acuerdo de 8.500 M USD con Apple",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx"
+    },
+    {
+      "company": "Lennar (LEN)",
+      "when": "hoy, tras el cierre",
+      "note": "Constructora, impacto bajo en el NQ; no confirmé cifras ni reacción",
+      "url": "https://www.earningswhispers.com/calendar/20261216/3"
+    }
+  ],
+  "overnight": [
+    "Wall Street en verde: Nasdaq +1,44% (23.439), S&P 500 +1,11% y Dow +0,40%. El índice de semiconductores subió cerca de 7%.",
+    "Micron +7% por el acuerdo de 8.500 M USD con Apple para fabricar memorias en EE. UU. AMD +9,3%, Nvidia +3,4% y Broadcom +3,1%.",
+    "Nvidia tocó un mínimo de 52 semanas en 118,25 y cerró en 123,28 por versiones de más acceso de China a chips de IA.",
+    "Ventas minoristas planas en noviembre. La chance de suba de la Fed en enero pasó a ~83% (74% hace una semana)."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~4,87%",
+      "note": "sube, nivel alto"
+    },
+    {
+      "name": "DXY",
+      "value": "~106,6",
+      "note": "máximo desde marzo 2025"
+    }
+  ],
+  "alerts": [
+    "Jueves cargado: BoE a las 13:00, BCE a las 14:15 y datos de EE. UU. a las 14:30. Micron sale tras el cierre.",
+    "El viernes: decisión del BOJ (hora no fija, ~04:00 Italia) y vencimiento trimestral de opciones."
+  ],
+  "sources": [
+    {
+      "title": "Invezz - Cierre del Nasdaq",
+      "url": "https://invezz.com/news/2026/12/16/nasdaq-closes-1-4-higher-as-chipmakers-rally-micron-jumps-on-apple-deal/"
+    },
+    {
+      "title": "Motley Fool - Nvidia y cierre",
+      "url": "https://fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports"
+    },
+    {
+      "title": "GV Wire - Tasas y dólar",
+      "url": "https://gvwire.com/2026/12/16/us-stocks-inch-higher-with-tech-longer-dated-us-treasury-yields-up/"
+    },
+    {
+      "title": "Swissinfo/Bloomberg - Treasuries",
+      "url": "https://www.swissinfo.ch/eng/us-stocks-extend-gains;-treasuries-decline:-markets-wrap/92549032"
+    },
+    {
+      "title": "Babypips - BoE, BCE y BOJ",
+      "url": "https://www.babypips.com/news/headline-boe-ecb-boj-decide-three-hikes-fed-edge-2026-12-14"
+    },
+    {
+      "title": "TD Economics - Calendario EE. UU.",
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    },
+    {
+      "title": "Forex Fundamentals - Empleo Australia",
+      "url": "https://forexfundamentals.com/economic-calendar/au-employment/2026-12-17"
+    },
+    {
+      "title": "Micron - Fecha de resultados",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx"
+    }
+  ]
+}
