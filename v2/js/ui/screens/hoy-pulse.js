@@ -112,7 +112,7 @@ export async function hoyPulse(ctx) {
   const recent = trades.filter((t) => t.context !== "BACKTEST" && !t.isDraft && t.lifecycle === "CLOSED" && Date.parse(t.createdAt) >= fromMs && Date.parse(t.openedAt || t.createdAt) >= since)
     .sort((a, b) => String(b.openedAt || b.createdAt).localeCompare(String(a.openedAt || a.createdAt)));
   const pending = [];
-  for (const t of recent) {
+  for (const t of []) { // ya no se muestra: no hace falta revisar cada trade (ni sus capturas)
     const miss = [];
     if (!t.process?.emotion) miss.push("cómo estabas");
     if (!t.process?.plan) miss.push("plan");
@@ -198,9 +198,8 @@ export async function hoyPulse(ctx) {
         el("p", { className: "meta wk-hint", text: weekHint }),
       ]),
       el("div", { className: "pulse-box" }, [
-        pending.length ? el("h2", { text: `Para completar (${pending.length})` }) : null,
-        pending.length ? el("p", { className: "meta todo-hint", text: "Completarlas alimenta tus estadísticas." }) : null,
-        todoList,
+        // "Para completar" se sacó (16/12/2026): Maca importa todo por CSV y no completa trade por trade.
+        // Cómo estaba y si respetó el plan salen del cierre del día (ya se usan en Estadísticas).
         reviewBtn,
       ]),
     ]),
