@@ -6,6 +6,7 @@ import { getAllPrep } from "../../domain/day-prep.js";
 import { getAllMid } from "../../domain/day-mid.js";
 import { getAllClose } from "../../domain/day-close.js";
 import { fetchScores, accuracy, SLOT_LABEL } from "../../domain/parte.js";
+import { measurable, loadVelas, excursion, summary as excursionSummary } from "../../domain/excursion.js";
 import { el } from "../render.js";
 import { listTrades } from "../../storage/repos/trades.js";
 import { listSignals } from "../../storage/repos/signals.js";
@@ -175,6 +176,26 @@ export async function renderNumeros(ctx) {
     ]))),
     el("p", { className: "meta", text: "Cada parte se corrige solo con lo que hizo el NQ después: sube más de 0,25% = alcista, baja más de 0,25% = bajista, si no, neutro. Con 20 o más partes el número ya dice algo." }),
   ]) : null;
+  // Ida y vuelta: cuánto fue en contra y a favor cada trade (velas de 1 min del NQ, automático).
+  let idaBox = null;
+  if (universe !== "BACKTEST") {
+    const cand = measurable(filterTrades(allTrades, { ...filters, includeVoid: false }));
+    const velas = cand.length ? await loadVelas(cand).catch(() => []) : [];
+    const items = cand.map((t) => excursion(t, velas)).filter(Boolean);
+    const s = excursionSummary(items);
+    const p = (v) => (v == null ? "—" : v.toFixed(1) + " pts");
+    idaBox = el("section", { className: "panel parte-acc" }, [
+      el("h2", { text: "Ida y vuelta de tus trades" }),
+      s.n ? el("div", { className: "pa-grid" }, [
+        el("div", { className: "pa-cell" }, [el("span", { className: "meta", text: "Ganadoras: cuánto fueron en contra" }), el("strong", { text: p(s.winAgainstAvg) }), el("small", { text: `promedio · 9 de cada 10 no pasaron de ${p(s.winAgainst90)}` })]),
+        el("div", { className: "pa-cell" }, [el("span", { className: "meta", text: "Ganadoras: cuánto te dio vs. cuánto te llevaste" }), el("strong", { text: `${p(s.winFavorAvg)} → ${p(s.winGotAvg)}` }), el("small", { text: s.captured == null ? "—" : `te quedás con el ${Math.round(s.captured * 100)}% de lo que fue a favor` })]),
+        el("div", { className: "pa-cell" }, [el("span", { className: "meta", text: "Perdedoras: cuánto fueron a favor antes" }), el("strong", { text: p(s.lossFavorAvg) }), el("small", { text: `${s.nLosses} perdedoras medidas` })]),
+      ]) : null,
+      el("p", { className: "meta", text: s.n
+        ? `Medido solo, con el precio del NQ minuto a minuto, en ${s.n} de ${cand.length} trades del Nasdaq. Con 30 o más ya dice algo.`
+        : "Todavía sin datos: se calcula solo con los trades del Nasdaq desde el 10/12/2026 (aparece al día siguiente de cada trade). No tenés que cargar nada." }),
+    ]);
+  }
   return [
     el("section", { className: "panel" }, [
       el("p", { className: "kicker", text: universe === "BACKTEST" ? "Pruebas históricas" : "Tus operaciones ejecutadas" }),
@@ -204,6 +225,7 @@ export async function renderNumeros(ctx) {
       universe !== "BACKTEST" ? periodTable(periodClosed, accById) : null,
       (!mixed || (rMode && !rMode.missing)) ? resultCharts(allTrades, filters, currency, await getAllPrep(), await getAllMid(), await getAllClose(), partScores, accById) : null,
       parteBox,
+      idaBox,
       el("p", { className: "hint", text: "R mide el resultado respecto del riesgo inicial. Si falta ese dato, se muestra —; no impide calcular el saldo ni el resultado neto." }),
     ]),
   ];
