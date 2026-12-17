@@ -595,6 +595,17 @@
       "movePct": null,
       "hit": null,
       "source": "https://query1.finance.yahoo.com/v8/finance/chart/NQ=F?interval=5m&range=60d"
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "asia",
+      "bias": "NEUTRO",
+      "start": "2026-12-17T00:00:00+01:00",
+      "end": "2026-12-17T08:00:00+01:00",
+      "outcome": "SIN_DATO",
+      "movePct": null,
+      "hit": null,
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/NQ=F?interval=5m&range=60d"
     }
   ]
 }
