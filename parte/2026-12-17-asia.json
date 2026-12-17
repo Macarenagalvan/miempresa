@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-17",
+  "slot": "asia",
+  "createdAt": "2026-12-17T23:50:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "Tras el rally enorme, Micron enfría y el BOJ define esta noche. A favor: Nasdaq +4,1% con Nvidia cerca de +12%, y el dólar bajó desde máximos. En contra: Micron le ganó a lo esperado pero cae ~4% tras el cierre, el 10 años roza 5% y el petróleo sube por ataques a buques en Ormuz. Se espera que el BOJ suba a 1,50%. Mañana es el vencimiento trimestral de opciones. Contexto, no señal.",
+  "events": [
+    {
+      "time": "00:30",
+      "title": "Japón: IPC nacional nov. (subyacente est. 2,6% vs 2,2% previo)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+    },
+    {
+      "time": "03:30",
+      "title": "BOJ: decisión de tasas (se espera suba a 1,50%; hora no fija, entre 03:30 y 04:30 o más tarde)",
+      "impact": "high",
+      "confirmed": false,
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+    },
+    {
+      "time": "07:30",
+      "title": "BOJ: conferencia de Ueda",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+    },
+    {
+      "time": "15:30",
+      "title": "mañana EE. UU.: vencimiento trimestral de opciones y futuros (sin datos macro fuertes)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Micron (MU)",
+      "when": "ya reportó, hoy tras el cierre",
+      "note": "Ingresos 63.610 M USD (est. 62.160 M), BPA 39,93 (est. 38,44); guía T2 de 68.000 M sobre lo esperado. Igual cae ~4% tras el cierre",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+    }
+  ],
+  "overnight": [
+    "Wall Street voló: Nasdaq +4,14% (24.420), S&P 500 +3,19% y Dow +2,2%. Segundo mejor día del año para el S&P.",
+    "Nvidia cerca de +12% por la demanda de chips de IA y versiones de que Anthropic busca 17.000 M USD para comprar sus chips.",
+    "BCE subió 25 pb a 2,75%; el BoE sorprendió y mantuvo en 4,00% (5-4). Pedidos de subsidio: 181K vs 194K est.",
+    "Petróleo WTI +2,9% (~81,5) tras ataques a por lo menos cinco buques en el Golfo y Ormuz."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~4,99%",
+      "note": "sube, roza 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "~106,0",
+      "note": "afloja desde máximos"
+    }
+  ],
+  "alerts": [
+    "BOJ esta madrugada: una suba ya está descontada; el tono de Ueda puede mover el yen y los futuros.",
+    "Mañana vence el trimestral de opciones: posibles saltos de volumen y volatilidad."
+  ],
+  "sources": [
+    {
+      "title": "Motley Fool - Cierre y Nvidia",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/"
+    },
+    {
+      "title": "Babypips - Tasas, dólar y petróleo",
+      "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-17"
+    },
+    {
+      "title": "TMGM - BCE, BoE y subsidios",
+      "url": "https://www.tmgm.com/en-in/analysis/market-news/article/fx-today-ecb-raises-boe-holds-and-the-boj-decides-on-friday-202612171749"
+    },
+    {
+      "title": "Stock Analysis - Micron",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+    },
+    {
+      "title": "Micron - Comunicado (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
+    },
+    {
+      "title": "investingLive - Calendario Asia y BOJ",
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+    },
+    {
+      "title": "TD Economics - Calendario EE. UU.",
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+    }
+  ]
+}

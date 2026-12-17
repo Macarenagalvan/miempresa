@@ -1,179 +1,97 @@
 {
   "date": "2026-12-17",
-  "slot": "pm",
-  "createdAt": "2026-12-17T13:54:43Z",
-  "bias": "A_FAVOR",
-  "biasNote": "Los chips empujan: futuros del NQ +1,7% y Nvidia +4,4% en premarket. A favor: el VIX baja a ~22 y la Fed de Filadelfia mostró menos presión de precios. En contra: el 10 años ronda 4,95% y los pedidos de desempleo muy bajos no alivian a la Fed. El riesgo de la sesión es Lutnick en el Senado desde las 15:00, por los chips de Nvidia que llegaron a China. Micron sale tras el cierre. Contexto, no señal.",
+  "slot": "asia",
+  "createdAt": "2026-12-17T23:50:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "Tras el rally enorme, Micron enfría y el BOJ define esta noche. A favor: Nasdaq +4,1% con Nvidia cerca de +12%, y el dólar bajó desde máximos. En contra: Micron le ganó a lo esperado pero cae ~4% tras el cierre, el 10 años roza 5% y el petróleo sube por ataques a buques en Ormuz. Se espera que el BOJ suba a 1,50%. Mañana es el vencimiento trimestral de opciones. Contexto, no señal.",
   "events": [
     {
-      "time": "13:00",
-      "title": "BoE: mantuvo en 4,00% (se esperaba suba a 4,25%), voto 5-4",
+      "time": "00:30",
+      "title": "Japón: IPC nacional nov. (subyacente est. 2,6% vs 2,2% previo)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://stockanalysis.com/news/bank-of-england-holds-rates-december-2026/"
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
     },
     {
-      "time": "14:15",
-      "title": "BCE: subió 25 pb a 2,75%, como se esperaba. No se compromete con más subas",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-raises-interest-rates-third-133049037.html"
-    },
-    {
-      "time": "14:30",
-      "title": "Pedidos de desempleo: 181K vs. ~195K est. (previo 195K revisado). Muy bajos",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://investinglive.com/news/us-initial-claims-for-the-current-week-181k-vs-195k-estimate/"
-    },
-    {
-      "time": "14:30",
-      "title": "Fed de Filadelfia dic.: 2,3 vs. ~12 est. (previo 6,3). Nuevos pedidos suben a 21,5; precios pagados bajan a 51,3",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/mbos-2026-12"
-    },
-    {
-      "time": "14:30",
-      "title": "Inicios de viviendas nov.: 1,191 M vs. 1,254 M est. Permisos: 1,191 M, −8,2% mensual. Flojos",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.tokenpost.com/news/insights/77387"
-    },
-    {
-      "time": "15:00",
-      "title": "Lutnick (Comercio) declara en el Senado sobre controles a la exportación de chips. Riesgo de titulares para Nvidia",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
-    },
-    {
-      "time": "16:00",
-      "title": "Ventas pendientes de viviendas nov. (est. +0,3%; previo −4,7%)",
-      "impact": "medium",
+      "time": "03:30",
+      "title": "BOJ: decisión de tasas (se espera suba a 1,50%; hora no fija, entre 03:30 y 04:30 o más tarde)",
+      "impact": "high",
       "confirmed": false,
-      "url": "https://www.tipranks.com/news/u-s-stocks-rise-ahead-of-housing-starts-jobless-claims-philly-fed-data-and-micron-earnings-today"
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+    },
+    {
+      "time": "07:30",
+      "title": "BOJ: conferencia de Ueda",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+    },
+    {
+      "time": "15:30",
+      "title": "mañana EE. UU.: vencimiento trimestral de opciones y futuros (sin datos macro fuertes)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
     }
   ],
   "earnings": [
     {
       "company": "Micron (MU)",
-      "when": "hoy, tras el cierre (call 22:30)",
-      "note": "El resultado clave para chips e IA. BPA est. ~38,3 USD, ingresos ~62.000 M; la empresa guió 61.500 M ± 1.500 M",
-      "url": "https://www.nacionale.com/en/articles/what-time-does-micron-report-earnings-today-december-17-fiscal-q1-2027"
-    },
-    {
-      "company": "Accenture (ACN)",
-      "when": "ya salió, premarket",
-      "note": "Superó: BPA 4,06 USD vs. 3,95 est.; ingresos 19.440 M vs. ~19.330 M. Bajó la guía de BPA anual por el dólar. Sube en premarket",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/accenture-tops-q1-estimates-shares-121415708.html"
-    },
-    {
-      "company": "Nike (NKE)",
-      "when": "hoy, tras el cierre",
-      "note": "Impacto bajo en el NQ",
-      "url": "https://thecompanychronicle.com/story/before-the-bell-december-17-2026"
+      "when": "ya reportó, hoy tras el cierre",
+      "note": "Ingresos 63.610 M USD (est. 62.160 M), BPA 39,93 (est. 38,44); guía T2 de 68.000 M sobre lo esperado. Igual cae ~4% tras el cierre",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
     }
   ],
   "overnight": [
-    "Futuros del NQ: de casi planos a la mañana a +1,7% cerca de las 14:40, ya con los datos publicados.",
-    "Chips en premarket: Nvidia +4,4%, AMD ~+3% y Broadcom +1,6%.",
-    "Europa rebota: STOXX 600 +0,75% a media mañana, con ASML y otras de chips entre +4% y +6%.",
-    "El petróleo sigue arriba: Brent ~87,5 USD (+1,6%) por las tensiones en Medio Oriente."
+    "Wall Street voló: Nasdaq +4,14% (24.420), S&P 500 +3,19% y Dow +2,2%. Segundo mejor día del año para el S&P.",
+    "Nvidia cerca de +12% por la demanda de chips de IA y versiones de que Anthropic busca 17.000 M USD para comprar sus chips.",
+    "BCE subió 25 pb a 2,75%; el BoE sorprendió y mantuvo en 4,00% (5-4). Pedidos de subsidio: 181K vs 194K est.",
+    "Petróleo WTI +2,9% (~81,5) tras ataques a por lo menos cinco buques en el Golfo y Ormuz."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "~4,95%",
-      "note": "sube, juega en contra"
+      "value": "~4,99%",
+      "note": "sube, roza 5%"
     },
     {
       "name": "DXY",
-      "value": "~106,6",
-      "note": "dato de la madrugada"
-    },
-    {
-      "name": "VIX",
-      "value": "~22,0",
-      "note": "baja 7%"
+      "value": "~106,0",
+      "note": "afloja desde máximos"
     }
   ],
   "alerts": [
-    "Lutnick declara desde las 15:00: cualquier titular sobre chips a China puede mover a Nvidia y al NQ de golpe.",
-    "Micron sale tras el cierre. Mañana: decisión del BOJ (se espera suba) y vencimiento trimestral de opciones."
+    "BOJ esta madrugada: una suba ya está descontada; el tono de Ueda puede mover el yen y los futuros.",
+    "Mañana vence el trimestral de opciones: posibles saltos de volumen y volatilidad."
   ],
   "sources": [
     {
-      "title": "Yahoo Finance - Chips y futuros",
-      "url": "https://finance.yahoo.com/markets/article/nvidia-and-other-chipmaker-stocks-gain-as-investors-eye-lutnick-hearing-micron-earnings-133646597.html"
+      "title": "Motley Fool - Cierre y Nvidia",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/"
     },
     {
-      "title": "Invezz - Premarket",
-      "url": "https://invezz.com/news/2026/12/17/nasdaq-100-futures-jump-460-points-5-things-to-know-before-wall-street-opens/"
+      "title": "Babypips - Tasas, dólar y petróleo",
+      "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-17"
     },
     {
-      "title": "investingLive - Pedidos de desempleo",
-      "url": "https://investinglive.com/news/us-initial-claims-for-the-current-week-181k-vs-195k-estimate/"
+      "title": "TMGM - BCE, BoE y subsidios",
+      "url": "https://www.tmgm.com/en-in/analysis/market-news/article/fx-today-ecb-raises-boe-holds-and-the-boj-decides-on-friday-202612171749"
     },
     {
-      "title": "Fed de Filadelfia - Informe dic.",
-      "url": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/mbos-2026-12"
+      "title": "Stock Analysis - Micron",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
     },
     {
-      "title": "TokenPost - Viviendas",
-      "url": "https://www.tokenpost.com/news/insights/77387"
+      "title": "Micron - Comunicado (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
     },
     {
-      "title": "investingLive - Viviendas",
-      "url": "https://investinglive.com/news/us-november-housing-starts-vs-1-254m-expected/"
+      "title": "investingLive - Calendario Asia y BOJ",
+      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
     },
     {
-      "title": "Senado - Audiencia",
-      "url": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
-    },
-    {
-      "title": "Nacionale - Audiencia de Lutnick",
-      "url": "https://www.nacionale.com/en/articles/when-is-howard-lutnick-senate-hearing-time-how-to-watch-nvidia-chips-china-questions"
-    },
-    {
-      "title": "StockAnalysis - BoE",
-      "url": "https://stockanalysis.com/news/bank-of-england-holds-rates-december-2026/"
-    },
-    {
-      "title": "Euronews/Yahoo - BCE",
-      "url": "https://finance.yahoo.com/economy/policy/articles/ecb-raises-interest-rates-third-133049037.html"
-    },
-    {
-      "title": "Reuters/WTBX - Europa",
-      "url": "https://wtbx.com/2026/12/17/european-shares-rebound-on-tech-boost-ahead-of-ecb-decision/"
-    },
-    {
-      "title": "Reuters/WHBL - Dólar",
-      "url": "https://whbl.com/2026/12/16/dollar-holds-near-21-month-high-as-focus-turns-to-ecb-boe-meetings/"
-    },
-    {
-      "title": "Nacionale - Micron",
-      "url": "https://www.nacionale.com/en/articles/what-time-does-micron-report-earnings-today-december-17-fiscal-q1-2027"
-    },
-    {
-      "title": "SEC - Accenture",
-      "url": "https://www.sec.gov/Archives/edgar/data/0001467373/000146737326000056/q1fy27earnings8-kexhibit.htm"
-    },
-    {
-      "title": "Investing/Yahoo - Accenture",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/accenture-tops-q1-estimates-shares-121415708.html"
-    },
-    {
-      "title": "TipRanks - Calendario",
-      "url": "https://www.tipranks.com/news/u-s-stocks-rise-ahead-of-housing-starts-jobless-claims-philly-fed-data-and-micron-earnings-today"
-    },
-    {
-      "title": "Crystal Ball - BOJ",
-      "url": "https://crystalballmarkets.com/blog/ecb-bank-of-england-bank-of-japan-december-2026"
-    },
-    {
-      "title": "Company Chronicle - Resultados",
-      "url": "https://thecompanychronicle.com/story/before-the-bell-december-17-2026"
+      "title": "TD Economics - Calendario EE. UU.",
+      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
     }
   ]
 }
