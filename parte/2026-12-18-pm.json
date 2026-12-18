@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-18",
+  "slot": "pm",
+  "createdAt": "2026-12-18T13:47:13Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Micron frena el rally de chips: futuros del Nasdaq-100 entre -0,25% y -0,6% antes de NY. Micron cae ~5-6% premarket pese a superar lo esperado (crecimiento secuencial que se desacelera y advertencias por China y controles de exportación). Pesan el 10 años en ~4,99% y la Fed con sesgo de subas; el vencimiento trimestral récord puede dar latigazos. Atenúa: venimos de +4% del Nasdaq ayer y Microsoft/Apple suben premarket. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:30",
+      "title": "Apertura NY con vencimiento trimestral de opciones y futuros (brujería, ~7,6 billones USD nocional)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://wncy.com/2026/12/18/us-stock-futures-dip-as-chip-rally-pauses-micron-nike-slide-after-results/"
+    },
+    {
+      "time": "16:00",
+      "title": "Confianza del consumidor U. de Michigan (final dic.)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://wncy.com/2026/12/18/us-stock-futures-dip-as-chip-rally-pauses-micron-nike-slide-after-results/"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Micron (MU)",
+      "when": "reportó ayer tras el cierre",
+      "note": "Ingresos 63.600 M USD, guía ~68.000 M; cae 5-6% premarket y arrastra semis (Intel -2,5%, Nvidia/AMD en rojo)",
+      "url": "https://thecompanychronicle.com/story/before-the-bell-december-18-2026"
+    },
+    {
+      "company": "Nike (NKE)",
+      "when": "reportó ayer tras el cierre",
+      "note": "Ventas debajo de lo esperado y China en caída fuerte; -3% premarket",
+      "url": "https://wncy.com/2026/12/18/us-stock-futures-dip-as-chip-rally-pauses-micron-nike-slide-after-results/"
+    }
+  ],
+  "overnight": [
+    "Ayer Nasdaq +4,1% y SOX +8,6%, mayor suba diaria desde 2002; hoy toma de ganancias en chips.",
+    "Futuros NQ -0,25/-0,6%, S&P -0,1/-0,4%; Microsoft +0,8%, Apple +0,3%, Alphabet -0,7% premarket.",
+    "Europa mixta-positiva tras subir >1% ayer (Stoxx 600 entre plano y +0,6%).",
+    "Oro -1,5% (~3.668) por apuestas de subas de tasas; WTI ~80 (-0,6%)."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~4,99%",
+      "note": "pegado a 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "~105,7",
+      "note": "firme, cerca de máximos"
+    },
+    {
+      "name": "VIX",
+      "value": "~20,3 (cierre jueves)",
+      "note": "bajó fuerte ayer"
+    }
+  ],
+  "alerts": [
+    "Vencimiento trimestral récord: volatilidad y saltos bruscos en la apertura y en la última hora de NY.",
+    "Sin datos macro fuertes: mandan los chips y el flujo de vencimientos."
+  ],
+  "sources": [
+    {
+      "title": "Reuters vía WNCY - Futuros bajan, Micron y Nike",
+      "url": "https://wncy.com/2026/12/18/us-stock-futures-dip-as-chip-rally-pauses-micron-nike-slide-after-results/"
+    },
+    {
+      "title": "The Company Chronicle - Before the bell 18/12",
+      "url": "https://thecompanychronicle.com/story/before-the-bell-december-18-2026"
+    },
+    {
+      "title": "TipRanks - Stock market today 18/12",
+      "url": "https://www.tipranks.com/news/stock-market-today-dec-18-micron-mu-slides-despite-q1-earnings-beat-weighing-on-futures-after-tech-rally"
+    },
+    {
+      "title": "Le Private Banker - Micron y futuros Nasdaq-100",
+      "url": "https://leprivatebanker.com/2026/12/18/micron-slides-more-than-5-premarket-as-record-results-fail-to-hold-the-chip-rally-leaving-nasdaq-100-futures-down-0-5/"
+    }
+  ]
+}
