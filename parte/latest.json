@@ -1,97 +1,84 @@
 {
-  "date": "2026-12-17",
-  "slot": "asia",
-  "createdAt": "2026-12-17T23:50:00Z",
-  "bias": "NEUTRO",
-  "biasNote": "Tras el rally enorme, Micron enfría y el BOJ define esta noche. A favor: Nasdaq +4,1% con Nvidia cerca de +12%, y el dólar bajó desde máximos. En contra: Micron le ganó a lo esperado pero cae ~4% tras el cierre, el 10 años roza 5% y el petróleo sube por ataques a buques en Ormuz. Se espera que el BOJ suba a 1,50%. Mañana es el vencimiento trimestral de opciones. Contexto, no señal.",
+  "date": "2026-12-18",
+  "slot": "am",
+  "createdAt": "2026-12-18T06:47:06Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Micron pincha el rally: futuros del Nasdaq-100 caen ~1% antes de Europa. Micron le ganó a lo esperado pero su guía de 68.000 M USD quedó debajo de las estimaciones más altas y cae 6-7% fuera de hora. Pesan también el 10 años cerca de 5% y el vencimiento de opciones más grande de la historia (~7,6 billones USD). A favor: el BOJ subió a 1,50% sin sobresaltos y Asia sube. Contexto, no señal.",
   "events": [
     {
-      "time": "00:30",
-      "title": "Japón: IPC nacional nov. (subyacente est. 2,6% vs 2,2% previo)",
+      "time": "14:30",
+      "title": "Cuenta corriente 3T",
       "impact": "medium",
-      "confirmed": true,
-      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
-    },
-    {
-      "time": "03:30",
-      "title": "BOJ: decisión de tasas (se espera suba a 1,50%; hora no fija, entre 03:30 y 04:30 o más tarde)",
-      "impact": "high",
       "confirmed": false,
-      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
-    },
-    {
-      "time": "07:30",
-      "title": "BOJ: conferencia de Ueda",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
+      "url": "https://www.investing.com/news/stock-market-news/consumer-sentiment-and-current-account-data-headline-fridays-us-economic-slate-93CH-5093306"
     },
     {
       "time": "15:30",
-      "title": "mañana EE. UU.: vencimiento trimestral de opciones y futuros (sin datos macro fuertes)",
+      "title": "Vencimiento trimestral de opciones y futuros (cuádruple brujería)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
+    },
+    {
+      "time": "16:00",
+      "title": "Confianza del consumidor U. de Michigan (final dic.)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+      "url": "https://www.icmarkets.com.au/blog/nasdaq-futures-slide-as-micron-shares-weigh-on-tech-18th-december-2026-ic-markets/"
     }
   ],
   "earnings": [
     {
       "company": "Micron (MU)",
-      "when": "ya reportó, hoy tras el cierre",
-      "note": "Ingresos 63.610 M USD (est. 62.160 M), BPA 39,93 (est. 38,44); guía T2 de 68.000 M sobre lo esperado. Igual cae ~4% tras el cierre",
-      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+      "when": "reportó anoche tras el cierre",
+      "note": "Superó lo esperado, guía T2 ~68.000 M USD debajo de algunas estimaciones de más de 70.000 M; cae 6-7% fuera de hora y arrastra a los chips",
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
+    },
+    {
+      "company": "Nike (NKE)",
+      "when": "reportó anoche",
+      "note": "Ventas por debajo de lo esperado",
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
     }
   ],
   "overnight": [
-    "Wall Street voló: Nasdaq +4,14% (24.420), S&P 500 +3,19% y Dow +2,2%. Segundo mejor día del año para el S&P.",
-    "Nvidia cerca de +12% por la demanda de chips de IA y versiones de que Anthropic busca 17.000 M USD para comprar sus chips.",
-    "BCE subió 25 pb a 2,75%; el BoE sorprendió y mantuvo en 4,00% (5-4). Pedidos de subsidio: 181K vs 194K est.",
-    "Petróleo WTI +2,9% (~81,5) tras ataques a por lo menos cinco buques en el Golfo y Ormuz."
+    "Futuros Nasdaq-100 -0,9/-1,1% y S&P -0,5% tras el +4,4% del Nasdaq-100 de ayer (Nvidia casi +12%).",
+    "BOJ subió 25 pb a 1,50%, máximo desde 1995; el yen sube 0,4% a 160,89 por dólar.",
+    "Asia en verde: Nikkei +1,1%, Hang Seng +0,9%, Topix +0,7%.",
+    "Bitcoin -2,6% (~44.760 USD) y oro -0,6/-1%; petróleo plano (WTI ~81)."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "~4,99%",
-      "note": "sube, roza 5%"
+      "value": "~4,98%",
+      "note": "casi en 5%"
     },
     {
       "name": "DXY",
-      "value": "~106,0",
-      "note": "afloja desde máximos"
+      "value": "~106",
+      "note": "estable, alto"
     }
   ],
   "alerts": [
-    "BOJ esta madrugada: una suba ya está descontada; el tono de Ueda puede mover el yen y los futuros.",
-    "Mañana vence el trimestral de opciones: posibles saltos de volumen y volatilidad."
+    "Hoy vencimiento trimestral récord de opciones: volumen y saltos fuertes, sobre todo en la apertura y el cierre de EE. UU.",
+    "Sin datos macro fuertes en EE. UU.: manda el flujo y los chips."
   ],
   "sources": [
     {
-      "title": "Motley Fool - Cierre y Nvidia",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-nvidia-jumps-on-renewed-ai-chip-demand-ahead-of-micron-earnings/"
+      "title": "Bloomberg vía Swissinfo - Futuros caen por Micron",
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
     },
     {
-      "title": "Babypips - Tasas, dólar y petróleo",
-      "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-17"
+      "title": "IC Markets - Nasdaq futuros y calendario",
+      "url": "https://www.icmarkets.com.au/blog/nasdaq-futures-slide-as-micron-shares-weigh-on-tech-18th-december-2026-ic-markets/"
     },
     {
-      "title": "TMGM - BCE, BoE y subsidios",
-      "url": "https://www.tmgm.com/en-in/analysis/market-news/article/fx-today-ecb-raises-boe-holds-and-the-boj-decides-on-friday-202612171749"
+      "title": "Benzinga - Micron y vencimiento de opciones",
+      "url": "https://www.benzinga.com/markets/equities/26/12/64248331/micron-earnings-quadruple-witching-volatility-friday-ackman"
     },
     {
-      "title": "Stock Analysis - Micron",
-      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
-    },
-    {
-      "title": "Micron - Comunicado (SEC)",
-      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
-    },
-    {
-      "title": "investingLive - Calendario Asia y BOJ",
-      "url": "https://investinglive.com/central-banks/economic-calendar-in-asia-december-18-2026-bank-of-japan-rate-hike-expected/"
-    },
-    {
-      "title": "TD Economics - Calendario EE. UU.",
-      "url": "https://economics.td.com/domains/economics.td.com/documents/reports/bottom-line/tables/2026-12-11/upcoming.htm"
+      "title": "Fed - Calendario diciembre 2026",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     }
   ]
 }

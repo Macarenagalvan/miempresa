@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-18",
+  "slot": "am",
+  "createdAt": "2026-12-18T06:47:06Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Micron pincha el rally: futuros del Nasdaq-100 caen ~1% antes de Europa. Micron le ganó a lo esperado pero su guía de 68.000 M USD quedó debajo de las estimaciones más altas y cae 6-7% fuera de hora. Pesan también el 10 años cerca de 5% y el vencimiento de opciones más grande de la historia (~7,6 billones USD). A favor: el BOJ subió a 1,50% sin sobresaltos y Asia sube. Contexto, no señal.",
+  "events": [
+    {
+      "time": "14:30",
+      "title": "Cuenta corriente 3T",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.investing.com/news/stock-market-news/consumer-sentiment-and-current-account-data-headline-fridays-us-economic-slate-93CH-5093306"
+    },
+    {
+      "time": "15:30",
+      "title": "Vencimiento trimestral de opciones y futuros (cuádruple brujería)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
+    },
+    {
+      "time": "16:00",
+      "title": "Confianza del consumidor U. de Michigan (final dic.)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.icmarkets.com.au/blog/nasdaq-futures-slide-as-micron-shares-weigh-on-tech-18th-december-2026-ic-markets/"
+    }
+  ],
+  "earnings": [
+    {
+      "company": "Micron (MU)",
+      "when": "reportó anoche tras el cierre",
+      "note": "Superó lo esperado, guía T2 ~68.000 M USD debajo de algunas estimaciones de más de 70.000 M; cae 6-7% fuera de hora y arrastra a los chips",
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
+    },
+    {
+      "company": "Nike (NKE)",
+      "when": "reportó anoche",
+      "note": "Ventas por debajo de lo esperado",
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
+    }
+  ],
+  "overnight": [
+    "Futuros Nasdaq-100 -0,9/-1,1% y S&P -0,5% tras el +4,4% del Nasdaq-100 de ayer (Nvidia casi +12%).",
+    "BOJ subió 25 pb a 1,50%, máximo desde 1995; el yen sube 0,4% a 160,89 por dólar.",
+    "Asia en verde: Nikkei +1,1%, Hang Seng +0,9%, Topix +0,7%.",
+    "Bitcoin -2,6% (~44.760 USD) y oro -0,6/-1%; petróleo plano (WTI ~81)."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~4,98%",
+      "note": "casi en 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "~106",
+      "note": "estable, alto"
+    }
+  ],
+  "alerts": [
+    "Hoy vencimiento trimestral récord de opciones: volumen y saltos fuertes, sobre todo en la apertura y el cierre de EE. UU.",
+    "Sin datos macro fuertes en EE. UU.: manda el flujo y los chips."
+  ],
+  "sources": [
+    {
+      "title": "Bloomberg vía Swissinfo - Futuros caen por Micron",
+      "url": "https://www.swissinfo.ch/eng/us-futures-drop-on-micron,-bitcoin-resumes-slide:-markets-wrap/92564074"
+    },
+    {
+      "title": "IC Markets - Nasdaq futuros y calendario",
+      "url": "https://www.icmarkets.com.au/blog/nasdaq-futures-slide-as-micron-shares-weigh-on-tech-18th-december-2026-ic-markets/"
+    },
+    {
+      "title": "Benzinga - Micron y vencimiento de opciones",
+      "url": "https://www.benzinga.com/markets/equities/26/12/64248331/micron-earnings-quadruple-witching-volatility-friday-ackman"
+    },
+    {
+      "title": "Fed - Calendario diciembre 2026",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ]
+}
