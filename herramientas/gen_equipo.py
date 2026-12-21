@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Genera equipo.js (window.TORRE_EQUIPO) para el piso EQUIPO de RGM Virtual Headquarters.
 
-Uso: python3 gen_equipo.py triggers.json equipo.js
+Uso: python3 gen_equipo.py triggers.json equipo.js [integridad.json]
+  integridad.json (opcional): salida de integridad/rgm_integridad.py auditar. Si el Operador no pudo
+  leer o verificar los datos, su piso dice "sin datos" en vez de "ok" (protocolo P0 del 20/12/2026).
   triggers.json: lista (o {"data":[...]}) de tareas programadas con name, cron_expression,
   next_run_at y last_run {status, fired_at}. Sale de list_triggers.
 Lee el buzón (pull requests hacia rgm-buzon y sus comentarios) con `gh api`.
@@ -76,10 +78,25 @@ def veredicto(texto):
     return "COMENTÓ"
 
 
+def es_auditor(c):
+    """Comentario del auditor: lo pega Maca (el repo es público) y empieza con 'Auditor RGM ALGO'
+    o con 'VEREDICTO DEL AUDITOR' (a veces en negrita). Antes solo se reconocía el primero."""
+    if (c.get("user") or {}).get("login", "").lower() != "macarenagalvan":
+        return False
+    t = re.sub(r"^[\s*#_>]+", "", c.get("body", "")).upper()
+    return t.startswith("AUDITOR RGM ALGO") or t.startswith("VEREDICTO DEL AUDITOR")
+
+
 def main():
     raw = json.load(open(sys.argv[1]))
     trig = raw.get("data", raw) if isinstance(raw, dict) else raw
     por_nombre = {t["name"]: t for t in trig}
+    integ = None
+    if len(sys.argv) > 3:
+        try:
+            integ = json.load(open(sys.argv[3], encoding="utf-8"))
+        except Exception:
+            integ = {"estado_integridad": "NO_VERIFICABLE", "fuentes": [{"limitaciones": ["no se pudo leer integridad.json"]}]}
 
     # Buzón y auditor
     buzon, ult_aud, ult_prop, ult_res = [], None, None, None
@@ -91,7 +108,7 @@ def main():
             continue
         aud = None
         for c in gh(f"repos/{REPO}/issues/{pr['number']}/comments") or []:
-            if c.get("body", "").lstrip().startswith("Auditor RGM ALGO"):
+            if es_auditor(c):
                 aud = {"v": veredicto(c["body"]), "fecha": roma(c["created_at"])}
         estado = "abierto" if pr["state"] == "open" else ("aceptado" if pr.get("merged_at") else "cerrado")
         fila = {"n": pr["number"], "fecha": f"{roma(pr['created_at']):%d/%m}", "titulo": titulo,
@@ -119,6 +136,14 @@ def main():
         st = lr.get("status", "")
         estado = "ok" if st.endswith("SUCCEEDED") else ("falló" if st.endswith("FAILED") else ("espera" if not st else "revisar"))
         hizo = rol
+        if nombre == "Operador + Riesgo":
+            if integ is None:
+                estado, hizo = ("sin datos" if estado == "ok" else estado), "Corrió, pero no dejó estado de integridad: no se sabe si pudo leer MT5."
+            elif integ.get("estado_integridad") in ("NO_VERIFICABLE", "DESACTUALIZADO"):
+                lim = "; ".join(l for f in integ.get("fuentes", []) for l in f.get("limitaciones", []))[:200]
+                estado, hizo = "sin datos", f"Corrió, pero no pudo verificar los robots: {lim}"
+            else:
+                hizo = f"Revisó los robots · integridad {integ.get('estado_integridad')}"
         if nombre == "Investigador":
             hizo = f"Última propuesta: {ult_prop['titulo'][12:].strip()} · auditor: {ult_prop['auditor']}" if ult_prop else "Todavía no trajo propuestas."
         elif nombre == "Backtester":
