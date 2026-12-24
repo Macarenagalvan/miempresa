@@ -25,7 +25,7 @@ El tercer viernes de cada mes vencen las opciones del índice, y se liquidan con
 **Entrada:** VENTA a las 9:30 NY (primer precio disponible de la vela de 9:30; en la simulación, apertura de esa vela + costos).
 **Stop:** ninguno (el autor no usa). Se mide la excursión adversa y la pérdida máxima real.
 **Objetivo:** ninguno.
-**Salida por tiempo:** se cierra a las **16:00 NY** (cierre de la vela 15:59), igual que la estrategia del autor (venta apertura → cierre del viernes). En sesiones reducidas, 10 min antes del cierre real.
+**Salida por tiempo:** orden de cierre **preprogramada a las 15:59:00 NY** (no se espera a ver el cierre): en la simulación se llena a la **apertura de la vela M1 de 15:59** + costos. Es lo más cerca posible del cierre del autor (venta apertura → cierre del viernes) sin usar un precio conocido después. En sesiones reducidas, la orden va 10 min antes del cierre real.
 **Tamaño:** como no hay stop, exposición fija por volatilidad: tamaño tal que una pérdida de **1 × ATR14 diario** (ATR de Wilder sobre velas diarias RTH, solo días anteriores) = **0,5 % del capital**, con tope de apalancamiento 2×, redondeando hacia abajo al lote/contrato mínimo y comprobando margen. **Ojo: 0,5 % por ATR NO es la pérdida máxima** (sin stop, un día puede moverse más de 1 ATR).
 - Capital inicial de la prueba: **10.000 USD**; además se reporta la versión **500 USD** con lote mínimo (para ver si el tamaño mínimo ya supera el riesgo).
 - Valor por punto: NAS100 según la especificación del símbolo en MT5 Vantage (leerla antes de probar, no suponerla); MNQ = 2 USD por punto.
@@ -45,7 +45,12 @@ El tercer viernes de cada mes vencen las opciones del índice, y se liquidan con
 - Control "otros viernes": la misma venta 9:30 → 16:00 en todos los viernes que **no** son de vencimiento (el paper la usa como comparación: debería dar ≈ 0 o negativo).
 - Vencimientos trimestrales (marzo, junio, septiembre, diciembre) vs. el resto, por separado.
 
-**Ejecución y datos:** M1 OHLC no tiene primer tick ni bid/ask real: simulación aproximada conservadora (fill a la apertura de la vela + spread variable del CFD, o 1,1 pts fijo si no hay datos, + 0,5 pts de deslizamiento por lado; la apertura de las 9:30 suele tener spread más ancho, así que también se reporta con 2 pts por lado). MNQ con comisión real y rollover (en marzo/junio/sept/dic el vencimiento cae en la semana del rollover: usar el contrato con más volumen ese día). Antes de probar, verificar que la vela de 9:30 de Vantage coincide con la apertura real de NY (horario de verano incluido).
+**Ejecución y datos:** M1 OHLC no tiene primer tick ni bid/ask real: simulación aproximada conservadora. Todas las órdenes (entrada y salida) son a mercado y a hora fija, y se llenan a la **apertura de la vela M1** de esa hora; nunca a un precio que se conoce después.
+- **Costos base, por lado (entrada y salida cada una):** NAS100 = mitad del spread histórico de Vantage en ese minuto si existe, si no 0,55 pts (mitad de 1,1) + 0,5 pts de deslizamiento. MNQ = comisión real por lado + 0,5 pts de deslizamiento por lado (1 tick = 0,25 pts, así que son 2 ticks).
+- **Estrés de apertura:** se repite todo con **2 pts por lado** y con **3 pts por lado** (spread + deslizamiento juntos) y se reportan los dos.
+- **Costos ×2:** se duplica todo lo anterior (spread, deslizamiento y comisión).
+- **MNQ:** vale solo la regla de la sección MNQ de arriba (contrato siguiente elegido con el volumen del día anterior). No se usa el volumen de ese mismo día para nada.
+- Antes de probar, verificar que la vela de 9:30 de Vantage coincide con la apertura real de NY (horario de verano incluido).
 
 ## Qué evidencia hay
 - **Resultados del autor (2003–2021):** el precio de liquidación del viernes queda en promedio **+18,5 pb** sobre el cierre del jueves (contra +2,3 pb en días normales). En el E-mini S&P la noche sube ~14 pb (t = 3,5) y el viernes de la apertura al cierre baja ~**−13 pb** (t = −2,4); en vencimientos trimestrales la bajada es ~−37 pb, en los otros meses ~−6 pb.
@@ -74,8 +79,11 @@ El tercer viernes de cada mes vencen las opciones del índice, y se liquidan con
 - Sigue positiva sin las 10 mejores operaciones.
 - Caída máxima dentro del 20 % con el riesgo que se usaría (0,5 % por ATR).
 - Extra RGM por la poca muestra: con menos de 60 operaciones en NAS100 el resultado se informa como "muestra insuficiente", no como GO.
-- **Ajuste del auditor (21/12):** 2022–nov 2026 tiene como máximo **59 vencimientos**, así que esa parte sola **no puede dar GO**. Regla: GO solo si (1) el total NAS100 2019–nov 2026 pasa todos los criterios y (2) 2022–nov 2026 por separado tiene PF ≥ 1,0 y el mismo signo. Si (2) falla o queda dudosa → **OBSERVACIÓN**, no GO. MNQ (≤ 35 operaciones) es solo confirmación.
-- Se reporta: resultado por año, trimestrales vs. no trimestrales, intervalo de confianza (bootstrap) de la media por operación, y control **emparejado por calendario** (los otros viernes del mismo mes, misma regla). B y C son diagnósticos: no se elige uno después de ver los resultados.
+- **Ajuste del auditor (21/12 y 23/12):** 2022–nov 2026 tiene como máximo **59 vencimientos**, así que esa parte sola no alcanza, y el total 2019–2026 incluye años del paper (la ventaja podría venir toda del tramo viejo). Por eso, con datos históricos, el mejor resultado posible es **"PASA EL FILTRO DE INVESTIGACIÓN"**, **no GO operativo**. Pasa el filtro solo si (1) el total NAS100 2019–nov 2026 cumple todos los criterios y (2) 2022–nov 2026 por separado tiene PF ≥ 1,0 y el mismo signo. Si no, DESCARTADA u OBSERVACIÓN.
+- El GO operativo solo puede salir de **evidencia prospectiva reservada**: los vencimientos desde el 01/12/2026 en adelante (reserva que no se toca en esta prueba), con un mínimo a fijar por Maca antes de mirarlos. MNQ (≤ 35 eventos) se reporta como descripción, **no confirma estadísticamente** nada por sí solo.
+- Se reporta: resultado por año, trimestrales vs. no trimestrales, e intervalo de confianza del 95 % de la media por operación con **bootstrap estratificado** (estratos = trimestral / no trimestral; remuestreo de operaciones dentro de cada estrato, 10.000 repeticiones, semilla 20261221). B y C son diagnósticos: no se elige uno después de ver los resultados.
+- **Control emparejado por calendario:** para cada vencimiento, los otros días de la misma semana-tipo del mismo mes (los demás viernes; si el vencimiento se trasladó a jueves, los demás jueves del mes), misma regla y horario. Se compara la media de vencimientos contra la de esos días.
+- **Control de dirección al azar:** mismos días, mismos horarios y mismo tamaño, con dirección compra/venta al azar 50/50; 10.000 repeticiones, semilla 20261221; p = proporción de repeticiones con PF neto ≥ al real.
 - Estrés extra: spread de apertura de 3 pts por lado, costos ×2 completos (spread + deslizamiento + comisión) y la peor pérdida intradía (excursión adversa) por operación.
 
 ## Datos con los que se probaría
