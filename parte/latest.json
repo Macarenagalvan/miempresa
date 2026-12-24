@@ -1,68 +1,55 @@
 {
-  "date": "2026-12-21",
-  "slot": "am",
-  "createdAt": "2026-12-21T06:46:46Z",
+  "date": "2026-12-23",
+  "slot": "asia",
+  "createdAt": "2026-12-24T01:10:00Z",
   "bias": "NEUTRO",
-  "biasNote": "Lunes sin datos fuertes: el NQ sigue el impulso del rally, pero el 10 años en ~5% y el petróleo en ~90 USD ponen techo. A favor: futuros NQ +0,2% (~28.180) y hoy entra Anthropic al Nasdaq-100 con fuertes compras indexadas. En contra: más ataques a petroleros en Ormuz y el Senado aprobó limitar exportaciones de chips de IA a China. Semana corta: miércoles PCE y PIB 14:30, jueves cierre 19:00, viernes cerrado. Contexto, no señal.",
+  "biasNote": "Mañana es media jornada de Nochebuena con poco volumen, y el viernes 25 el mercado de EE. UU. está cerrado. A favor: el Nasdaq subió 1,1% por la tecnología y la baja del petróleo, y el Dow pasó los 50.000. En contra: el PCE subyacente subió a 3,4%, máximo en tres años, el 10 años está en ~5,02% y el mercado ve ~85% de chance de suba de la Fed en enero. Trump dijo que la ley de chips con China podría desatar una guerra comercial. Contexto, no señal.",
   "events": [
     {
-      "time": "14:30",
-      "title": "EE. UU.: índice de actividad de la Fed de Chicago (nov.)",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/"
-    },
-    {
       "time": "15:30",
-      "title": "Primera rueda del Nasdaq-100 rebalanceado (entran Anthropic, GM, Hilton y Kimberly-Clark)",
+      "title": "mañana: NYSE y Nasdaq abren y cierran temprano, a las 19:00 (Nochebuena)",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://api.finexus.net/api/news/earnings/139960/html"
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    },
+    {
+      "time": "19:15",
+      "title": "mañana: cierre temprano de los futuros de índices del CME; viernes 25 todo cerrado",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
     }
   ],
   "earnings": [],
   "overnight": [
-    "Futuros NQ +0,2% (~28.180), ES +0,1%, Dow arriba de 50.000.",
-    "Asia en verde: futuros Nikkei +1,5%, Kospi +1,2%, ASX +0,9%; Hang Seng Tech presionado por las trabas a chips.",
-    "Ormuz: Irán reportó más petroleros en llamas; CENTCOM dice que las rutas siguen abiertas. WTI ~81 USD, Brent ~90.",
-    "Anthropic subió 13% fuera de hora antes de entrar al índice; el Senado aprobó límites a la exportación de chips de IA a China."
+    "Wall Street en verde: Nasdaq +1,14% (25.029), S&P 500 +0,82% (7.378) y Dow +0,65%, por arriba de 50.000.",
+    "PIB del tercer trimestre: +4,3% anualizado. PCE nov.: 3,8% interanual y subyacente 3,4%, máximo en tres años.",
+    "Trump le dijo al WSJ que la ley de chips con China podría causar una guerra comercial grande. Tiene hasta el 1 de enero para decidir.",
+    "Nvidia casi plana después del cierre."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "~4,98%",
-      "note": "roza el 5%"
-    },
-    {
-      "name": "DXY",
-      "value": "~106,1",
-      "note": "firme, 8 semanas arriba"
+      "value": "~5,02%",
+      "note": "arriba de 5%"
     }
   ],
   "alerts": [
-    "Semana corta: jueves cierre temprano (19:00) y viernes cerrado. Menos liquidez.",
-    "Primera rueda con Anthropic en el Nasdaq-100: posible volatilidad en la apertura."
+    "Nochebuena: poca liquidez y cierre a las 19:00; los movimientos pueden exagerarse.",
+    "Ley de chips con China: una noticia de Trump puede mover fuerte a los semiconductores."
   ],
   "sources": [
     {
-      "title": "Finexus - Futuros del domingo y Anthropic",
-      "url": "https://api.finexus.net/api/news/earnings/139960/html"
+      "title": "Motley Fool - Cierre, PIB y PCE",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-dow-tops-50-000-nasdaq-surges-as-falling-oil-prices-fuel-a-holiday-market-rebound/"
     },
     {
-      "title": "Saxo - Asia Market Quick Take 21 dic.",
-      "url": "https://www.home.saxo/en-hk/content/articles/macro/asia-market-quick-take-21-december-2026-21122026"
+      "title": "Eurasia Business News - Ley de chips y tasas",
+      "url": "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
     },
     {
-      "title": "ChainCatcher - Apertura futuros Nasdaq",
-      "url": "https://www.chaincatcher.com/en/article/2314398"
-    },
-    {
-      "title": "Investrade - Calendario semanal",
-      "url": "https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/"
-    },
-    {
-      "title": "Newsquawk - Agenda 21-25 dic.",
-      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-21st---25th-december-2026"
+      "title": "The Optimist - Horarios de Nochebuena",
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
     }
   ]
 }

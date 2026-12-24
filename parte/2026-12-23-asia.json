@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-23",
+  "slot": "asia",
+  "createdAt": "2026-12-24T01:10:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "Mañana es media jornada de Nochebuena con poco volumen, y el viernes 25 el mercado de EE. UU. está cerrado. A favor: el Nasdaq subió 1,1% por la tecnología y la baja del petróleo, y el Dow pasó los 50.000. En contra: el PCE subyacente subió a 3,4%, máximo en tres años, el 10 años está en ~5,02% y el mercado ve ~85% de chance de suba de la Fed en enero. Trump dijo que la ley de chips con China podría desatar una guerra comercial. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:30",
+      "title": "mañana: NYSE y Nasdaq abren y cierran temprano, a las 19:00 (Nochebuena)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    },
+    {
+      "time": "19:15",
+      "title": "mañana: cierre temprano de los futuros de índices del CME; viernes 25 todo cerrado",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Wall Street en verde: Nasdaq +1,14% (25.029), S&P 500 +0,82% (7.378) y Dow +0,65%, por arriba de 50.000.",
+    "PIB del tercer trimestre: +4,3% anualizado. PCE nov.: 3,8% interanual y subyacente 3,4%, máximo en tres años.",
+    "Trump le dijo al WSJ que la ley de chips con China podría causar una guerra comercial grande. Tiene hasta el 1 de enero para decidir.",
+    "Nvidia casi plana después del cierre."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,02%",
+      "note": "arriba de 5%"
+    }
+  ],
+  "alerts": [
+    "Nochebuena: poca liquidez y cierre a las 19:00; los movimientos pueden exagerarse.",
+    "Ley de chips con China: una noticia de Trump puede mover fuerte a los semiconductores."
+  ],
+  "sources": [
+    {
+      "title": "Motley Fool - Cierre, PIB y PCE",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-dow-tops-50-000-nasdaq-surges-as-falling-oil-prices-fuel-a-holiday-market-rebound/"
+    },
+    {
+      "title": "Eurasia Business News - Ley de chips y tasas",
+      "url": "https://eurasiabusinessnews.com/2026/12/24/stock-market-today-december-23-2026-wall-street-edges-higher-as-trump-casts-doubt-on-chip-bill/"
+    },
+    {
+      "title": "The Optimist - Horarios de Nochebuena",
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    }
+  ]
+}
