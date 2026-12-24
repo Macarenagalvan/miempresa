@@ -1,48 +1,35 @@
 {
   "date": "2026-12-24",
-  "slot": "am",
-  "createdAt": "2026-12-24T06:55:00Z",
+  "slot": "pm",
+  "createdAt": "2026-12-24T13:55:00Z",
   "bias": "A_FAVOR",
-  "biasNote": "Leve a favor por la extensión de la tregua comercial EE. UU.-China, en una Nochebuena de poco volumen. Bessent anunció 6 meses más del acuerdo de Busan, hasta el 10 de julio. Asia y los futuros suben un poco, y Nvidia ganó 4,4% ayer. En contra: el PCE subyacente está en 3,4%, máximo en tres años, el mercado espera una suba de la Fed en enero y China evalúa restringir tierras raras por la ley de chips. Hoy no hay datos. Cierre temprano a las 19:00; mañana 25 el mercado de EE. UU. está cerrado. Contexto, no señal.",
+  "biasNote": "Leve a favor: China confirmó la extensión de la tregua comercial. Los futuros del NQ suben ~0,3% antes de la apertura, en una Nochebuena de poco volumen y sin datos. En contra: el 10 años sigue en ~5% y la ley de chips no está firmada, así que un titular de China o de Trump puede pesar. Sesión corta: el cash cierra a las 19:00 y el NQ a las 19:15. Mañana 25 el mercado está cerrado. Contexto, no señal.",
   "events": [
-    {
-      "time": "15:30",
-      "title": "Nochebuena: NYSE y Nasdaq abren normal y cierran temprano a las 19:00",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar"
-    },
-    {
-      "time": "19:15",
-      "title": "Cierre temprano de los futuros de índices del CME; viernes 25 todo cerrado",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://theoptimist.news/stock-market-christmas-eve/"
-    }
+    {"time": "15:30", "title": "Nochebuena: NYSE y Nasdaq abren normal y cierran temprano a las 19:00; mañana 25 cerrado", "impact": "medium", "confirmed": true, "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar"},
+    {"time": "19:15", "title": "Cierre temprano de los futuros de índices del CME (NQ/MNQ); reabren el domingo 27 a las 00:00", "impact": "medium", "confirmed": false, "url": "https://www.quantvps.com/market-hours/christmas-eve"},
+    {"time": "20:00", "title": "Cierre temprano del mercado de bonos (recomendación de SIFMA)", "impact": "medium", "confirmed": false, "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html"}
   ],
   "earnings": [],
   "overnight": [
-    "EE. UU. y China extendieron 6 meses la tregua arancelaria de Busan, hasta el 10 de julio. Lo anunció Bessent.",
-    "Asia en verde con poco volumen: Taiwán +1,7%, Nikkei +0,8% y Kospi +0,6%. Los futuros de EE. UU. suben un poco.",
-    "Ayer el Nasdaq subió 1,1% y Nvidia 4,4%. China evalúa restringir tierras raras como respuesta a la ley de chips.",
-    "El Brent cae a ~90 USD después de que Trump dijera que no tiene un plan inmediato sobre Irán."
+    "China confirmó la extensión de 6 meses de la tregua. Según EE. UU., llega hasta el 10 de julio de 2027.",
+    "Futuros de EE. UU. en verde: NQ ~+0,3% y ES ~+0,2%. Los pedidos por desempleo salieron ayer: 181 mil, por debajo de los 190 mil esperados.",
+    "En Europa, el FTSE 100 y el CAC 40 suben ~0,3% en una sesión corta. Alemania está cerrada.",
+    "El oro sube ~0,7% y el petróleo baja un poco (Brent ~88 USD)."
   ],
   "gauges": [
-    { "name": "US10Y", "value": "~4,9-5,0%", "note": "las fuentes difieren" },
-    { "name": "DXY", "value": "~106", "note": "dato del 23/12" },
-    { "name": "VIX", "value": "~17", "note": "dato del 23/12" }
+    {"name": "US10Y", "value": "~5,03%", "note": "alto, estable"},
+    {"name": "DXY", "value": "~106", "note": "dato del 23/12"},
+    {"name": "VIX", "value": "~15,6", "note": "calma navideña"}
   ],
   "alerts": [
-    "Nochebuena: poca liquidez y cierre a las 19:00; los movimientos pueden exagerarse.",
-    "Tierras raras y ley de chips: un titular de China o de Trump puede mover a los semiconductores."
+    "Nochebuena: poca liquidez y sesión corta (el NQ cierra a las 19:15); los movimientos pueden exagerarse.",
+    "La ley de chips sigue sin firmar: un titular de Trump o de China puede mover a los semiconductores."
   ],
   "sources": [
-    { "title": "Reuters vía Business Recorder - Tregua EE. UU.-China", "url": "https://www.brecorder.com/news/40455139/us-china-trade-truce-lends-christmas-lift-to-stocks" },
-    { "title": "MLQ - Apertura de Asia", "url": "https://mlq.ai/news/nikkei-opens-09-higher-and-kospi-13-as-us-china-truce-lifts-asia/" },
-    { "title": "Business Upturn - Cierre del Nikkei", "url": "https://businessupturn.com/asia/east-asia/japan/nikkei-225-rises-on-christmas-eve-as-festive-trading-keeps-volumes-thin/" },
-    { "title": "ABC News - Mercados 24/12", "url": "https://www.abc.net.au/news/2026-12-24/asx-markets-business-news-live-updates-thursday-24-december/107534058" },
-    { "title": "Nasdaq Trader - Calendario de feriados", "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar" },
-    { "title": "BLS - Calendario de diciembre", "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm" },
-    { "title": "StrongBuy Analytics - Datos del 23/12", "url": "https://strongbuyanalytics.com/stock-market-outlook" }
+    {"title": "Yahoo Finance - Mercado en vivo 24/12", "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html"},
+    {"title": "The Company Chronicle - Before the bell 24/12", "url": "https://thecompanychronicle.com/story/before-the-bell-december-24-2026"},
+    {"title": "Trading Economics - Pedidos por desempleo", "url": "https://tradingeconomics.com/united-states/jobless-claims/news/512400"},
+    {"title": "QuantVPS - Horarios de Nochebuena 2026", "url": "https://www.quantvps.com/market-hours/christmas-eve"},
+    {"title": "Nasdaq Trader - Calendario de feriados", "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar"}
   ]
 }
