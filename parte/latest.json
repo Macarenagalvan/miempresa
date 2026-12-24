@@ -1,35 +1,47 @@
 {
   "date": "2026-12-24",
-  "slot": "pm",
-  "createdAt": "2026-12-24T13:55:00Z",
-  "bias": "A_FAVOR",
-  "biasNote": "Leve a favor: China confirmó la extensión de la tregua comercial. Los futuros del NQ suben ~0,3% antes de la apertura, en una Nochebuena de poco volumen y sin datos. En contra: el 10 años sigue en ~5% y la ley de chips no está firmada, así que un titular de China o de Trump puede pesar. Sesión corta: el cash cierra a las 19:00 y el NQ a las 19:15. Mañana 25 el mercado está cerrado. Contexto, no señal.",
+  "slot": "asia",
+  "createdAt": "2026-12-24T22:55:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "Mañana, viernes 25, es feriado de Navidad: la bolsa de EE. UU. y los futuros del CME están cerrados y vuelven el lunes 28. En Nochebuena el Nasdaq subió 0,63% por la extensión de la tregua comercial con China hasta julio de 2027. En contra: Trump dijo que va a firmar la ley que prohíbe vender los chips de IA más potentes a China, China amenaza con represalias y los chips cayeron 0,9%. El 10 años sigue en ~5,03%. Contexto, no señal.",
   "events": [
-    {"time": "15:30", "title": "Nochebuena: NYSE y Nasdaq abren normal y cierran temprano a las 19:00; mañana 25 cerrado", "impact": "medium", "confirmed": true, "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar"},
-    {"time": "19:15", "title": "Cierre temprano de los futuros de índices del CME (NQ/MNQ); reabren el domingo 27 a las 00:00", "impact": "medium", "confirmed": false, "url": "https://www.quantvps.com/market-hours/christmas-eve"},
-    {"time": "20:00", "title": "Cierre temprano del mercado de bonos (recomendación de SIFMA)", "impact": "medium", "confirmed": false, "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html"}
+    {
+      "time": "00:00",
+      "title": "Viernes 25: feriado de Navidad; NYSE, Nasdaq y CME cerrados todo el día",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    }
   ],
   "earnings": [],
   "overnight": [
-    "China confirmó la extensión de 6 meses de la tregua. Según EE. UU., llega hasta el 10 de julio de 2027.",
-    "Futuros de EE. UU. en verde: NQ ~+0,3% y ES ~+0,2%. Los pedidos por desempleo salieron ayer: 181 mil, por debajo de los 190 mil esperados.",
-    "En Europa, el FTSE 100 y el CAC 40 suben ~0,3% en una sesión corta. Alemania está cerrada.",
-    "El oro sube ~0,7% y el petróleo baja un poco (Brent ~88 USD)."
+    "Media jornada en verde: Nasdaq +0,63% (25.187), S&P 500 +0,7% (~7.431) y Dow +0,86% (50.539).",
+    "EE. UU. y China extendieron la tregua comercial hasta el 10 de julio de 2027.",
+    "Trump dijo que va a firmar la ley que prohíbe vender a China los chips de IA más avanzados. China amenaza con limitar las tierras raras y el índice de semiconductores cayó 0,9%."
   ],
   "gauges": [
-    {"name": "US10Y", "value": "~5,03%", "note": "alto, estable"},
-    {"name": "DXY", "value": "~106", "note": "dato del 23/12"},
-    {"name": "VIX", "value": "~15,6", "note": "calma navideña"}
+    {
+      "name": "US10Y",
+      "value": "~5,03%",
+      "note": "sube, arriba de 5%"
+    }
   ],
   "alerts": [
-    "Nochebuena: poca liquidez y sesión corta (el NQ cierra a las 19:15); los movimientos pueden exagerarse.",
-    "La ley de chips sigue sin firmar: un titular de Trump o de China puede mover a los semiconductores."
+    "Chips y China: la firma de la ley y la respuesta de China pueden pegar en semiconductores en la reapertura del lunes.",
+    "Fin de año con poca liquidez: los movimientos pueden exagerarse."
   ],
   "sources": [
-    {"title": "Yahoo Finance - Mercado en vivo 24/12", "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-24-dow-sp-500-nasdaq-santa-claus-rally-121804405.html"},
-    {"title": "The Company Chronicle - Before the bell 24/12", "url": "https://thecompanychronicle.com/story/before-the-bell-december-24-2026"},
-    {"title": "Trading Economics - Pedidos por desempleo", "url": "https://tradingeconomics.com/united-states/jobless-claims/news/512400"},
-    {"title": "QuantVPS - Horarios de Nochebuena 2026", "url": "https://www.quantvps.com/market-hours/christmas-eve"},
-    {"title": "Nasdaq Trader - Calendario de feriados", "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar"}
+    {
+      "title": "Motley Fool - Cierre de Nochebuena",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
+    },
+    {
+      "title": "StockTitan - Chips, China y próxima semana",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
+    },
+    {
+      "title": "The Optimist - Horarios de Navidad",
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    }
   ]
 }
