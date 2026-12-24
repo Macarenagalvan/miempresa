@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-24",
+  "slot": "am",
+  "createdAt": "2026-12-24T06:55:00Z",
+  "bias": "A_FAVOR",
+  "biasNote": "Leve a favor por la extensión de la tregua comercial EE. UU.-China, en una Nochebuena de poco volumen. Bessent anunció 6 meses más del acuerdo de Busan, hasta el 10 de julio. Asia y los futuros suben un poco, y Nvidia ganó 4,4% ayer. En contra: el PCE subyacente está en 3,4%, máximo en tres años, el mercado espera una suba de la Fed en enero y China evalúa restringir tierras raras por la ley de chips. Hoy no hay datos. Cierre temprano a las 19:00; mañana 25 el mercado de EE. UU. está cerrado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:30",
+      "title": "Nochebuena: NYSE y Nasdaq abren normal y cierran temprano a las 19:00",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar"
+    },
+    {
+      "time": "19:15",
+      "title": "Cierre temprano de los futuros de índices del CME; viernes 25 todo cerrado",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "EE. UU. y China extendieron 6 meses la tregua arancelaria de Busan, hasta el 10 de julio. Lo anunció Bessent.",
+    "Asia en verde con poco volumen: Taiwán +1,7%, Nikkei +0,8% y Kospi +0,6%. Los futuros de EE. UU. suben un poco.",
+    "Ayer el Nasdaq subió 1,1% y Nvidia 4,4%. China evalúa restringir tierras raras como respuesta a la ley de chips.",
+    "El Brent cae a ~90 USD después de que Trump dijera que no tiene un plan inmediato sobre Irán."
+  ],
+  "gauges": [
+    { "name": "US10Y", "value": "~4,9-5,0%", "note": "las fuentes difieren" },
+    { "name": "DXY", "value": "~106", "note": "dato del 23/12" },
+    { "name": "VIX", "value": "~17", "note": "dato del 23/12" }
+  ],
+  "alerts": [
+    "Nochebuena: poca liquidez y cierre a las 19:00; los movimientos pueden exagerarse.",
+    "Tierras raras y ley de chips: un titular de China o de Trump puede mover a los semiconductores."
+  ],
+  "sources": [
+    { "title": "Reuters vía Business Recorder - Tregua EE. UU.-China", "url": "https://www.brecorder.com/news/40455139/us-china-trade-truce-lends-christmas-lift-to-stocks" },
+    { "title": "MLQ - Apertura de Asia", "url": "https://mlq.ai/news/nikkei-opens-09-higher-and-kospi-13-as-us-china-truce-lifts-asia/" },
+    { "title": "Business Upturn - Cierre del Nikkei", "url": "https://businessupturn.com/asia/east-asia/japan/nikkei-225-rises-on-christmas-eve-as-festive-trading-keeps-volumes-thin/" },
+    { "title": "ABC News - Mercados 24/12", "url": "https://www.abc.net.au/news/2026-12-24/asx-markets-business-news-live-updates-thursday-24-december/107534058" },
+    { "title": "Nasdaq Trader - Calendario de feriados", "url": "https://www.nasdaqtrader.com/trader.aspx?id=calendar" },
+    { "title": "BLS - Calendario de diciembre", "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm" },
+    { "title": "StrongBuy Analytics - Datos del 23/12", "url": "https://strongbuyanalytics.com/stock-market-outlook" }
+  ]
+}
