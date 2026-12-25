@@ -1,47 +1,44 @@
 {
-  "date": "2026-12-24",
-  "slot": "asia",
-  "createdAt": "2026-12-24T22:55:00Z",
+  "date": "2026-12-25",
+  "slot": "am",
+  "createdAt": "2026-12-25T06:51:34Z",
   "bias": "NEUTRO",
-  "biasNote": "Mañana, viernes 25, es feriado de Navidad: la bolsa de EE. UU. y los futuros del CME están cerrados y vuelven el lunes 28. En Nochebuena el Nasdaq subió 0,63% por la extensión de la tregua comercial con China hasta julio de 2027. En contra: Trump dijo que va a firmar la ley que prohíbe vender los chips de IA más potentes a China, China amenaza con represalias y los chips cayeron 0,9%. El 10 años sigue en ~5,03%. Contexto, no señal.",
+  "biasNote": "Hoy es feriado de Navidad: Wall Street y los futuros del CME cerrados, sin sesión ni datos. Se vuelve el lunes 28. Lo que queda abierto para la reapertura: la tregua comercial con China extendida (a favor) contra la ley de chips de IA y la amenaza de China con las tierras raras (en contra). Contexto, no señal.",
   "events": [
     {
       "time": "00:00",
-      "title": "Viernes 25: feriado de Navidad; NYSE, Nasdaq y CME cerrados todo el día",
+      "title": "Feriado de Navidad: la Fed corre sus publicaciones al lunes 28; bolsas de EE. UU. cerradas",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://theoptimist.news/stock-market-christmas-eve/"
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "20:00",
+      "title": "Miércoles 30: actas del FOMC (reunión 8-9 dic)",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     }
   ],
   "earnings": [],
   "overnight": [
-    "Media jornada en verde: Nasdaq +0,63% (25.187), S&P 500 +0,7% (~7.431) y Dow +0,86% (50.539).",
-    "EE. UU. y China extendieron la tregua comercial hasta el 10 de julio de 2027.",
-    "Trump dijo que va a firmar la ley que prohíbe vender a China los chips de IA más avanzados. China amenaza con limitar las tierras raras y el índice de semiconductores cayó 0,9%."
+    "Sin sesión: Navidad. La mayoría de las bolsas de Europa y Asia están cerradas o con poco volumen.",
+    "Cierre del 24 (media jornada): Nasdaq +0,63% por la extensión de la tregua con China hasta julio de 2027.",
+    "Queda pendiente la firma de la ley que restringe la venta de chips de IA a China."
   ],
-  "gauges": [
-    {
-      "name": "US10Y",
-      "value": "~5,03%",
-      "note": "sube, arriba de 5%"
-    }
-  ],
+  "gauges": [],
   "alerts": [
-    "Chips y China: la firma de la ley y la respuesta de China pueden pegar en semiconductores en la reapertura del lunes.",
-    "Fin de año con poca liquidez: los movimientos pueden exagerarse."
+    "Feriado en EE. UU.: no hay sesión del NQ hoy.",
+    "Semana corta de fin de año con poca liquidez; actas del FOMC el miércoles 30."
   ],
   "sources": [
     {
+      "title": "Federal Reserve - Calendario diciembre 2026",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
       "title": "Motley Fool - Cierre de Nochebuena",
       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
-    },
-    {
-      "title": "StockTitan - Chips, China y próxima semana",
-      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
-    },
-    {
-      "title": "The Optimist - Horarios de Navidad",
-      "url": "https://theoptimist.news/stock-market-christmas-eve/"
     }
   ]
 }
