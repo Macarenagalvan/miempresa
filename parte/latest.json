@@ -1,13 +1,13 @@
 {
   "date": "2026-12-25",
-  "slot": "am",
-  "createdAt": "2026-12-25T06:51:34Z",
+  "slot": "pm",
+  "createdAt": "2026-12-25T13:46:07Z",
   "bias": "NEUTRO",
-  "biasNote": "Hoy es feriado de Navidad: Wall Street y los futuros del CME cerrados, sin sesión ni datos. Se vuelve el lunes 28. Lo que queda abierto para la reapertura: la tregua comercial con China extendida (a favor) contra la ley de chips de IA y la amenaza de China con las tierras raras (en contra). Contexto, no señal.",
+  "biasNote": "Feriado de Navidad: hoy no hay sesión de NY, Wall Street y los futuros del CME cerrados. Nada cambió desde la mañana; se vuelve el lunes 28. Para la reapertura pesan la tregua con China extendida (a favor) contra la ley de chips de IA y el tema tierras raras (en contra). Contexto, no señal.",
   "events": [
     {
       "time": "00:00",
-      "title": "Feriado de Navidad: la Fed corre sus publicaciones al lunes 28; bolsas de EE. UU. cerradas",
+      "title": "Feriado de Navidad: bolsas de EE. UU. cerradas; la Fed corre sus publicaciones al lunes 28",
       "impact": "medium",
       "confirmed": true,
       "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
@@ -22,9 +22,8 @@
   ],
   "earnings": [],
   "overnight": [
-    "Sin sesión: Navidad. La mayoría de las bolsas de Europa y Asia están cerradas o con poco volumen.",
-    "Cierre del 24 (media jornada): Nasdaq +0,63% por la extensión de la tregua con China hasta julio de 2027.",
-    "Queda pendiente la firma de la ley que restringe la venta de chips de IA a China."
+    "Sin sesión: Navidad. Europa también cerrada (incluida Borsa Italiana).",
+    "Cierre del 24 (media jornada): Nasdaq +0,63% por la extensión de la tregua con China hasta julio de 2027."
   ],
   "gauges": [],
   "alerts": [
@@ -39,6 +38,10 @@
     {
       "title": "Motley Fool - Cierre de Nochebuena",
       "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/"
+    },
+    {
+      "title": "Fidelity - Feriados del mercado",
+      "url": "https://www.fidelity.com/learning-center/smart-money/stock-market-holidays"
     }
   ]
 }
