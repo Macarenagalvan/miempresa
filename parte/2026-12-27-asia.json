@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "slot": "asia",
+  "createdAt": "2026-12-27T22:55:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "Reabren los futuros después de Navidad, con poca agenda y poca liquidez. A favor: el Nasdaq cerró en verde el jueves 24 (+0,63%) por la tregua comercial con China, y el VIX está bajo, en ~14,8. En contra: el 10 años sigue arriba de 5% y la ley de chips con China está pendiente: Trump dijo que la firma, tiene plazo al 1 de enero y Pekín amenaza con represalias. Mañana el mercado abre normal. Contexto, no señal.",
+  "events": [
+    {
+      "time": "00:00",
+      "title": "Reabren los futuros de EE. UU. después del feriado de Navidad",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.regardsofwallstreet.com/premarket"
+    },
+    {
+      "time": "14:30",
+      "title": "mañana EE. UU.: balanza comercial de bienes e inventarios nov. (adelanto)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Última rueda (jueves 24, media jornada): Nasdaq +0,63% (25.187), S&P 500 +0,7% y Dow +0,86%. El viernes 25 estuvo cerrado.",
+    "Ley de chips con China: hasta el 27 no había firma reportada. Trump dijo el 24 que la va a firmar; el plazo vence el 1 de enero.",
+    "Sin noticias de peso confirmadas en el fin de semana."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,03%",
+      "note": "alto, sin cambios"
+    },
+    {
+      "name": "VIX",
+      "value": "~14,8",
+      "note": "bajo, calma"
+    }
+  ],
+  "alerts": [
+    "La firma de la ley de chips y la respuesta de China pueden mover fuerte a los semiconductores.",
+    "Semana de fin de año: el miércoles salen las minutas de la Fed y el viernes 1 está cerrado. Poca liquidez."
+  ],
+  "sources": [
+    {
+      "title": "Regards of Wall Street - Reapertura y niveles",
+      "url": "https://www.regardsofwallstreet.com/premarket"
+    },
+    {
+      "title": "Investing Muse - Agenda de la semana",
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    },
+    {
+      "title": "StockTitan - Cierre del 24 y chips",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
+    }
+  ]
+}
