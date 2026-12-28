@@ -1,34 +1,34 @@
 {
   "date": "2026-12-28",
-  "slot": "am",
-  "createdAt": "2026-12-28T06:46:47Z",
-  "bias": "NEUTRO",
-  "biasNote": "Lunes de fin de año con agenda floja y poca liquidez: sin dirección clara. En contra: el NQ arrancó la semana -0,3%, Asia en rojo con los chips (SK Hynix -2%) y el 10 años sigue arriba de 5%. A favor: VIX bajo (~14,8) y tono de cierre de año. El dato fuerte de la semana son las minutas de la Fed del miércoles. Contexto, no señal.",
+  "slot": "pm",
+  "createdAt": "2026-12-28T13:47:18Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Cambió el día: NQ ~-1% por el ataque de EE. UU. a Cuba y la ley de control de exportaciones de chips. AMD ~-13% en premarket y caen los semis; también golpeadas ORCL/CRWV/NBIS por reporte de OpenAI. VIX salta a ~17 y el 10 años sigue en ~5,03%. Agenda floja y poca liquidez de fin de año; ojo con rebotes bruscos. Contexto, no señal.",
   "events": [
     {
       "time": "14:30",
-      "title": "Balanza comercial de bienes nov. (adelanto) e inventarios mayoristas/minoristas",
+      "title": "Balanza comercial de bienes nov. (adelanto): -162,7 MM vs -145,7 MM esperado (peor)",
       "impact": "medium",
-      "confirmed": false,
-      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262362136-week-ahead-fed-minutes-tesla-deliveries-spacex-launches-year-end-options-roll-tradingkey"
+      "confirmed": true,
+      "url": "https://www.actionforex.com/live-comments/665256-us-goods-trade-deficit-widens-to-usd-162-7b-as-capital-goods-imports-surge/"
     },
     {
       "time": "16:30",
-      "title": "Encuesta manufacturera de la Fed de Dallas (dic.)",
+      "title": "Encuesta manufacturera Fed de Dallas (dic.): esp. 4,5 (prev. 6,8)",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262362136-week-ahead-fed-minutes-tesla-deliveries-spacex-launches-year-end-options-roll-tradingkey"
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-122857576.html"
     },
     {
       "time": "17:30",
-      "title": "Subasta de notas a 2 años (USD 69.000 M)",
+      "title": "Subasta de notas a 2 años",
       "impact": "medium",
       "confirmed": false,
       "url": "https://helious.io/news/week-ahead-2026-w53/week-ahead-fomc-minutes-wednesday-us-data-auctions-w-c-28"
     },
     {
       "time": "19:00",
-      "title": "Subasta de notas a 5 años (USD 70.000 M)",
+      "title": "Subasta de notas a 5 años",
       "impact": "medium",
       "confirmed": false,
       "url": "https://helious.io/news/week-ahead-2026-w53/week-ahead-fomc-minutes-wednesday-us-data-auctions-w-c-28"
@@ -36,10 +36,10 @@
   ],
   "earnings": [],
   "overnight": [
-    "Futuros a la reapertura del domingo: Nasdaq 100 -0,31% (~28.185), S&P -0,2%.",
-    "Asia floja: KOSPI -1,3%, Nikkei apenas abajo; SK Hynix -2% y SoftBank -4%.",
-    "Ley de chips con China: no se encontró confirmación de la firma.",
-    "Sin discursos de la Fed esta semana; el viernes 1 de enero el mercado está cerrado."
+    "EE. UU. atacó instalaciones militares en La Habana; Trump dice que no planea más ataques salvo represalia.",
+    "Ley de control de exportaciones de chips: Trump no la firma pero igual se vuelve ley; China promete contramedidas.",
+    "Futuros: Nasdaq 100 ~-0,9/-1,1% (~28.000), S&P ~-0,6%; AMD ~-13% premarket.",
+    "Europa plana (Stoxx 600 +0,1%); Asia en rojo (Kospi -2%, Hang Seng -1,6%)."
   ],
   "gauges": [
     {
@@ -49,35 +49,43 @@
     },
     {
       "name": "DXY",
-      "value": "~106,0",
-      "note": "dato del jueves 24"
+      "value": "s/d (+0,3%)",
+      "note": "dólar firme"
     },
     {
       "name": "VIX",
-      "value": "~14,8",
-      "note": "bajo, calma"
+      "value": "~17,2",
+      "note": "sube fuerte (+16%)"
     }
   ],
   "alerts": [
-    "Miércoles 30, 20:00 (Italia): minutas de la Fed.",
-    "Semana corta y de poca liquidez: el viernes 1 de enero no hay mercado."
+    "Riesgo geopolítico (Cuba) y titulares de chips/China pueden generar velas bruscas con poca liquidez.",
+    "Miércoles 30, 20:00 (Italia): minutas de la Fed; viernes 1 de enero sin mercado."
   ],
   "sources": [
     {
-      "title": "TradingKey - Agenda de la semana",
-      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262362136-week-ahead-fed-minutes-tesla-deliveries-spacex-launches-year-end-options-roll-tradingkey"
+      "title": "Yahoo Finance - Stock market today 28/12",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-28-dow-sp-500-nasdaq-122857576.html"
+    },
+    {
+      "title": "ActionForex - Balanza comercial nov.",
+      "url": "https://www.actionforex.com/live-comments/665256-us-goods-trade-deficit-widens-to-usd-162-7b-as-capital-goods-imports-surge/"
+    },
+    {
+      "title": "SquawkNews - Brief 28/12",
+      "url": "https://squawknews.com/brief/livecast/2026-12-28"
+    },
+    {
+      "title": "DailyLetter - Nasdaq futures -1,1%",
+      "url": "https://dailyletter.us/story/nasdaq-futures-fall-1-1-percent-amd-slumps-13-percent-cuba-strikes-chip-curbs"
+    },
+    {
+      "title": "Goodreturns - Semana 28/12-1/1",
+      "url": "https://www.goodreturns.in/news/us-stock-market-weekly-outlook-dec-28-jan-1-dow-jones-nasdaq-sp-500-futures-fall-chips-wall-street-1556697.html"
     },
     {
       "title": "Helious - Agenda y subastas",
       "url": "https://helious.io/news/week-ahead-2026-w53/week-ahead-fomc-minutes-wednesday-us-data-auctions-w-c-28"
-    },
-    {
-      "title": "Regards of Wall Street - Futuros y niveles",
-      "url": "https://www.regardsofwallstreet.com/premarket"
-    },
-    {
-      "title": "Global Macro Week Ahead",
-      "url": "https://analysisofficial.substack.com/p/global-macro-week-ahead-dec-28-2026jan"
     }
   ]
 }
