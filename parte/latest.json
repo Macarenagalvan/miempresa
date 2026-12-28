@@ -1,30 +1,45 @@
 {
-  "date": "2026-12-27",
-  "slot": "asia",
-  "createdAt": "2026-12-27T22:55:00Z",
+  "date": "2026-12-28",
+  "slot": "am",
+  "createdAt": "2026-12-28T06:46:47Z",
   "bias": "NEUTRO",
-  "biasNote": "Reabren los futuros después de Navidad, con poca agenda y poca liquidez. A favor: el Nasdaq cerró en verde el jueves 24 (+0,63%) por la tregua comercial con China, y el VIX está bajo, en ~14,8. En contra: el 10 años sigue arriba de 5% y la ley de chips con China está pendiente: Trump dijo que la firma, tiene plazo al 1 de enero y Pekín amenaza con represalias. Mañana el mercado abre normal. Contexto, no señal.",
+  "biasNote": "Lunes de fin de año con agenda floja y poca liquidez: sin dirección clara. En contra: el NQ arrancó la semana -0,3%, Asia en rojo con los chips (SK Hynix -2%) y el 10 años sigue arriba de 5%. A favor: VIX bajo (~14,8) y tono de cierre de año. El dato fuerte de la semana son las minutas de la Fed del miércoles. Contexto, no señal.",
   "events": [
     {
-      "time": "00:00",
-      "title": "Reabren los futuros de EE. UU. después del feriado de Navidad",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.regardsofwallstreet.com/premarket"
-    },
-    {
       "time": "14:30",
-      "title": "mañana EE. UU.: balanza comercial de bienes e inventarios nov. (adelanto)",
+      "title": "Balanza comercial de bienes nov. (adelanto) e inventarios mayoristas/minoristas",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262362136-week-ahead-fed-minutes-tesla-deliveries-spacex-launches-year-end-options-roll-tradingkey"
+    },
+    {
+      "time": "16:30",
+      "title": "Encuesta manufacturera de la Fed de Dallas (dic.)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262362136-week-ahead-fed-minutes-tesla-deliveries-spacex-launches-year-end-options-roll-tradingkey"
+    },
+    {
+      "time": "17:30",
+      "title": "Subasta de notas a 2 años (USD 69.000 M)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://helious.io/news/week-ahead-2026-w53/week-ahead-fomc-minutes-wednesday-us-data-auctions-w-c-28"
+    },
+    {
+      "time": "19:00",
+      "title": "Subasta de notas a 5 años (USD 70.000 M)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://helious.io/news/week-ahead-2026-w53/week-ahead-fomc-minutes-wednesday-us-data-auctions-w-c-28"
     }
   ],
   "earnings": [],
   "overnight": [
-    "Última rueda (jueves 24, media jornada): Nasdaq +0,63% (25.187), S&P 500 +0,7% y Dow +0,86%. El viernes 25 estuvo cerrado.",
-    "Ley de chips con China: hasta el 27 no había firma reportada. Trump dijo el 24 que la va a firmar; el plazo vence el 1 de enero.",
-    "Sin noticias de peso confirmadas en el fin de semana."
+    "Futuros a la reapertura del domingo: Nasdaq 100 -0,31% (~28.185), S&P -0,2%.",
+    "Asia floja: KOSPI -1,3%, Nikkei apenas abajo; SK Hynix -2% y SoftBank -4%.",
+    "Ley de chips con China: no se encontró confirmación de la firma.",
+    "Sin discursos de la Fed esta semana; el viernes 1 de enero el mercado está cerrado."
   ],
   "gauges": [
     {
@@ -33,27 +48,36 @@
       "note": "alto, sin cambios"
     },
     {
+      "name": "DXY",
+      "value": "~106,0",
+      "note": "dato del jueves 24"
+    },
+    {
       "name": "VIX",
       "value": "~14,8",
       "note": "bajo, calma"
     }
   ],
   "alerts": [
-    "La firma de la ley de chips y la respuesta de China pueden mover fuerte a los semiconductores.",
-    "Semana de fin de año: el miércoles salen las minutas de la Fed y el viernes 1 está cerrado. Poca liquidez."
+    "Miércoles 30, 20:00 (Italia): minutas de la Fed.",
+    "Semana corta y de poca liquidez: el viernes 1 de enero no hay mercado."
   ],
   "sources": [
     {
-      "title": "Regards of Wall Street - Reapertura y niveles",
+      "title": "TradingKey - Agenda de la semana",
+      "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262362136-week-ahead-fed-minutes-tesla-deliveries-spacex-launches-year-end-options-roll-tradingkey"
+    },
+    {
+      "title": "Helious - Agenda y subastas",
+      "url": "https://helious.io/news/week-ahead-2026-w53/week-ahead-fomc-minutes-wednesday-us-data-auctions-w-c-28"
+    },
+    {
+      "title": "Regards of Wall Street - Futuros y niveles",
       "url": "https://www.regardsofwallstreet.com/premarket"
     },
     {
-      "title": "Investing Muse - Agenda de la semana",
-      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
-    },
-    {
-      "title": "StockTitan - Cierre del 24 y chips",
-      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
+      "title": "Global Macro Week Ahead",
+      "url": "https://analysisofficial.substack.com/p/global-macro-week-ahead-dec-28-2026jan"
     }
   ]
 }
