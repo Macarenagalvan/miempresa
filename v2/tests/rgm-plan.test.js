@@ -52,6 +52,16 @@ export async function run() {
   check(s.closed && s.stops[0].includes("+5%"), "techo semanal Vantage en %");
   s = evaluateDay({ trades: [tr("v", "NAS100", at(10, 0, 16), -29)], accounts: acc2, rules: r2, now });
   check(!s.closed, "Vantage −29 no llega al −5% de 600");
+  // Límite semanal propio de una cuenta: manda sobre el general y no toca a las demás
+  const own50 = [{ id: "a", name: "F50", context: "PROP_CHALLENGE", initialAmount: 50000, weeklyStop: 800, weeklyCap: 1500 }, { id: "b", name: "F25", context: "PROP_CHALLENGE", initialAmount: 25000 }];
+  const week = (id, pnl) => evaluateDay({ trades: [tr(id, "MNQZ6", at(10, 0, 16), pnl)], accounts: own50, rules: r2, now });
+  check(!week("a", -500).closed && week("a", -800).stops[0].includes("−$800"), "stop semanal propio −800");
+  check(!week("a", 1000).closed && week("a", 1500).stops[0].includes("+$1500"), "techo semanal propio +1500");
+  check(week("b", -400).stops[0].includes("−$400") && week("b", 750).stops[0].includes("+$750"), "la otra cuenta sigue con el general");
+  s = evaluateDay({ trades: [], accounts: own50, rules: r2, now });
+  check(Math.abs(s.accounts[0].weekStopPct - 1.6) < 1e-9 && Math.abs(s.accounts[0].weekCapPct - 3) < 1e-9, "límite propio en % de la cuenta");
+  const partial = evaluateDay({ trades: [], accounts: [{ ...own50[0], weeklyCap: null }, { id: "f", name: "FD", context: "FUNDED", weeklyStop: "" }], rules: r2, now });
+  check(partial.accounts[0].checks.find((c) => c.label === "Techo semanal").limit === 750 && partial.accounts[1].checks.find((c) => c.label === "Stop semanal").limit === -300, "límite vacío usa el general");
   // Semana en % y en R (sin dólares en la vista)
   const acc3 = [{ id: "f", name: "FD", context: "FUNDED", initialAmount: 25000 }];
   const withR = (o) => ({ ...tr("f", "MNQZ6", at(10, 0, 16), o.pnl), entry: 100, initialSL: 90, exit: o.exit });

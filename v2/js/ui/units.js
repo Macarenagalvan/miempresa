@@ -203,6 +203,9 @@ export async function rGoalsPanel(rawAccount, balance, onSaved) {
   const riskIn = numInput(account.riskPerTrade, "ej. 100");
   const targetIn = numInput(rawAccount.targetBalance, account.targetAuto ? "automático: " + account.targetBalance : "ej. " + (Number(account.initialAmount) + 1250));
   const floorIn = numInput(rawAccount.floorBalance, account.floorAuto ? "automático: " + account.floorBalance : "ej. " + (Number(account.initialAmount) - 1000));
+  const hasWeek = account.context === "PROP_CHALLENGE" || account.context === "FUNDED";
+  const weekStopIn = numInput(rawAccount.weeklyStop, "el de Mi plan");
+  const weekCapIn = numInput(rawAccount.weeklyCap, "el de Mi plan");
   const err = el("p", { className: "err", text: "" });
   const save = el("button", { type: "button", text: "Guardar" });
   save.addEventListener("click", async () => {
@@ -210,18 +213,24 @@ export async function rGoalsPanel(rawAccount, balance, onSaved) {
     try {
       const risk = parseNum(riskIn.value);
       if (risk != null && risk <= 0) throw new Error("El 1R tiene que ser mayor a 0.");
+      const weekLimit = (input) => { const n = parseNum(input.value); if (n === 0) throw new Error("El límite semanal tiene que ser distinto de 0. Vacío = usa el de Mi plan."); return n == null ? null : Math.abs(n); };
+      const week = hasWeek ? { weeklyStop: weekLimit(weekStopIn), weeklyCap: weekLimit(weekCapIn) } : {};
       const current = await getAccount(account.id);
-      await putAccount({ ...current, riskPerTrade: risk, targetBalance: parseNum(targetIn.value), floorBalance: parseNum(floorIn.value), updatedAt: nowIso() });
+      await putAccount({ ...current, riskPerTrade: risk, targetBalance: parseNum(targetIn.value), floorBalance: parseNum(floorIn.value), ...week, updatedAt: nowIso() });
       if (onSaved) onSaved(); else window.dispatchEvent(new HashChangeEvent("hashchange"));
     } catch (e) { err.textContent = e.message; }
   });
   const lab = (text, input, hint) => el("label", { className: "rg-field" }, [el("span", { text }), input, hint ? el("small", { className: "meta", text: hint }) : null]);
   const settings = el("details", { className: "rg-settings" }, [
-    el("summary", { text: g.oneR == null ? "Configurar mi 1R" : "Cambiar 1R, meta o saldo mínimo" }),
+    el("summary", { text: g.oneR == null ? "Configurar mi 1R" : hasWeek ? "Cambiar 1R, meta, saldo mínimo o límite semanal" : "Cambiar 1R, meta o saldo mínimo" }),
     el("div", { className: "rg-form" }, [
       lab("Mi 1R (" + cur + ")", riskIn, "Lo que arriesgás por operación en esta cuenta."),
       lab("Saldo meta (" + cur + ")", targetIn, account.context === "FUNDED" ? "El saldo en el que podés pedir el retiro." : "El saldo con el que pasás el challenge."),
       lab("Saldo mínimo (" + cur + ")", floorIn, "Si el saldo llega acá, perdés la cuenta. Si tu firma lo mueve (trailing), actualizalo."),
+      ...(hasWeek ? [
+        lab("Stop semanal (" + cur + ")", weekStopIn, "Solo para esta cuenta. Vacío = usa el de Mi plan."),
+        lab("Techo semanal (" + cur + ")", weekCapIn, "Solo para esta cuenta. Vacío = usa el de Mi plan."),
+      ] : []),
     ]),
     err,
     save,

@@ -43,6 +43,7 @@ function rulesPanel(rules) {
     el('h3', { text: 'Para mí (todas las cuentas juntas)' }),
     grid([['Ideas máximas por día', f.maxIdeas], ['Pérdidas que cierran el día', f.maxLosses], ['Señales que cierran el día', f.signalsLimit]]),
     el('h3', { text: 'Challenge y fondeada (cada cuenta)' }),
+    el('p', { className: 'meta', text: 'Si una cuenta tiene su propio límite semanal (se carga al abrir la cuenta), manda ese.' }),
     grid([['Riesgo por trade', f.propRisk], ['Stop diario', f.propStop], ['Techo diario', f.propCap], ['Stop semanal', f.propWeek], ['Techo semanal', f.propWeekCap]]),
     el('h3', { text: 'Capital propio' }),
     grid([['Riesgo por trade', f.ownRisk], ['Stop diario', f.ownStop], ['Stop semanal (%)', f.ownWeekPct], ['Techo semanal (%)', f.ownWeekCapPct]]),

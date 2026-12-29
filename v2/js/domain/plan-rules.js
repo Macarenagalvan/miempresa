@@ -21,6 +21,8 @@ export const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.g
 const num = (v) => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
 const pos = (v) => { const n = num(v); return n == null ? null : Math.abs(n); };
 
+const limit = (v) => { const n = pos(v); return n ? n : null; };
+
 /** Limpia reglas: números positivos o null (regla apagada). */
 export function normalizeRules(input = {}) {
   const prop = input.prop || {}, own = input.own || {}, funded = input.funded || {};
@@ -151,8 +153,9 @@ export function evaluateDay({ trades, accounts, rules, signals = [], now = new D
       if (p.dailyStop != null) rows.push({ label: "Stop diario", value: day, limit: -p.dailyStop, state: day <= -p.dailyStop ? "stop" : day <= -p.dailyStop * 0.5 ? "warn" : "ok", why: `${acc.name}: tocaste el stop diario (−$${p.dailyStop}).` });
       if (p.dailyCap != null) rows.push({ label: "Techo diario", value: day, limit: p.dailyCap, state: day >= p.dailyCap ? "stop" : day >= p.dailyCap * 0.8 ? "warn" : "ok", why: `${acc.name}: llegaste al techo (+$${p.dailyCap}). Terminaste el día.` });
       const funded = acc.context === "FUNDED";
-      const wStop = funded && rules.funded.weeklyStop != null ? rules.funded.weeklyStop : p.weeklyStop;
-      const wCap = funded && rules.funded.weeklyCap != null ? rules.funded.weeklyCap : p.weeklyCap;
+      // El límite propio de la cuenta manda; si no tiene, el de fondeadas; si no, el general.
+      const wStop = limit(acc.weeklyStop) ?? (funded ? rules.funded.weeklyStop : null) ?? p.weeklyStop;
+      const wCap = limit(acc.weeklyCap) ?? (funded ? rules.funded.weeklyCap : null) ?? p.weeklyCap;
       if (base) { weekStopPct = wStop != null ? (wStop / base) * 100 : null; weekCapPct = wCap != null ? (wCap / base) * 100 : null; }
       if (wStop != null) rows.push({ label: "Stop semanal", value: week, limit: -wStop, state: week <= -wStop ? "stop" : week <= -wStop * 0.5 ? "warn" : "ok", why: `${acc.name}: stop semanal (−$${wStop}). El resto de la semana, solo backtest.` });
       if (wCap != null) rows.push({ label: "Techo semanal", value: week, limit: wCap, state: week >= wCap ? "stop" : week >= wCap * 0.8 ? "warn" : "ok", why: `${acc.name}: llegaste al techo semanal (+$${wCap}). El resto de la semana, solo backtest.` });
