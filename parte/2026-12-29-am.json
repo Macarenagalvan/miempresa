@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-29",
+  "slot": "am",
+  "createdAt": "2026-12-29T06:55:00Z",
+  "bias": "NEUTRO",
+  "biasNote": "Sin dirección clara: futuros planos y agenda casi vacía. A favor: Asia en verde y fin de año con poco volumen. En contra: el 10 años arriba de 5% (~5,07%), la ley de chips con China y la tensión por Cuba. Las minutas de la Fed salen mañana miércoles. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:00",
+      "title": "EE. UU.: precios de viviendas (HPI / Case-Shiller)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.icmarkets.com.au/blog/u-s-stock-futures-hold-steady-as-markets-enter-final-week-of-2026-29th-december-2026-ic-markets/"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Futuros del Nasdaq-100 casi planos (+0,1% como mucho); S&P y Dow apenas abajo.",
+    "Asia en verde: Nikkei, Kospi y Hang Seng suben entre 0,7% y 1,2%.",
+    "Siguen el ataque de EE. UU. a Cuba y la ley de controles a chips con China; golpea a tecnológicas ligadas a China (Baidu, SK Hynix).",
+    "Petróleo arriba: Brent ~89 USD, WTI ~81 USD (+1,3%). Oro ~3.620 USD."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,07%",
+      "note": "alto, presiona a tech"
+    },
+    {
+      "name": "DXY",
+      "value": "~106,4",
+      "note": "firme, sin cambios"
+    }
+  ],
+  "alerts": [
+    "Fin de año con poca liquidez: movimientos bruscos con poco volumen.",
+    "Minutas de la Fed el miércoles; el viernes 1/1 EE. UU. cerrado."
+  ],
+  "sources": [
+    {
+      "title": "IC Markets - Futuros, Asia y agenda 29/12",
+      "url": "https://www.icmarkets.com.au/blog/u-s-stock-futures-hold-steady-as-markets-enter-final-week-of-2026-29th-december-2026-ic-markets/"
+    },
+    {
+      "title": "Trading Economics - Semana del 28/12",
+      "url": "https://tradingeconomics.com/articles/12242026175241.htm"
+    },
+    {
+      "title": "TickerSpark - Datos de la última semana de 2026",
+      "url": "https://tickerspark.ai/market/final-week-of-2026-brings-key-u-s-data-on-growth-and-rates-1798389985987"
+    }
+  ]
+}
