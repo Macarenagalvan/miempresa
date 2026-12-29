@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-29",
+  "slot": "pm",
+  "createdAt": "2026-12-29T13:47:14Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Chips golpeados y 10 años en 5,10%. Desde la mañana el NQ pasó de plano a ~-0,3%: AMD cae más de 6% y Broadcom 3% antes de la apertura, por la ley de chips con China que entra en vigor el viernes. Agenda liviana; las minutas de la Fed salen mañana y el mercado descuenta ~82% de suba de tasas en enero. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:00",
+      "title": "EE. UU.: índice de precios de viviendas FHFA (oct.), esperado +0,1% m/m",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+    },
+    {
+      "time": "16:30",
+      "title": "EE. UU.: actividad de servicios de la Fed de Dallas (dic.), previo -2,1",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Futuros del Nasdaq-100 ~-0,3% (~28.100); S&P y Dow -0,1%.",
+    "Europa plana: DAX ~26.465, CAC y FTSE sin cambios. Asia cerró en verde (Nikkei +1,4%, Kospi +1,9%).",
+    "Premarket: AMD -6%, Broadcom -3%, Astera -4%, Nvidia abajo; cruceros y aéreas caen.",
+    "Cuba: Trump habla de \"fase uno\"; Brent ~89-90 USD con nuevos ataques a petroleros en Ormuz."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,08-5,10%",
+      "note": "máximo en 4 semanas"
+    },
+    {
+      "name": "DXY",
+      "value": "s/d",
+      "note": "dólar firme, refugio"
+    },
+    {
+      "name": "VIX",
+      "value": "~15,9",
+      "note": "sube, todavía bajo"
+    }
+  ],
+  "alerts": [
+    "Fin de año con poca liquidez: movimientos bruscos con poco volumen.",
+    "Minutas de la Fed mañana miércoles; viernes 1/1 EE. UU. cerrado."
+  ],
+  "sources": [
+    {
+      "title": "Yahoo Finance - Mercado hoy 29/12",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+    },
+    {
+      "title": "AP vía WPTF - Before the bell 29/12",
+      "url": "https://www.wptf.com/2026/12/29/20266/"
+    },
+    {
+      "title": "PremarketDaily - 29/12",
+      "url": "https://premarketdaily.com/2026/12/29/treasuries-fall-while-nasdaq-futures-edge-higher-after-u-s-strike-on-cuba/"
+    },
+    {
+      "title": "Upstox - Futuros EE. UU. 29/12",
+      "url": "https://upstox.com/news/market-news/us-stocks/dow-jones-s-and-p-500-nasdaq-futures-hint-at-a-weak-open-on-dec-29-amid-cautious-wall-st-sentiment-key-things-to-know/article-205774/"
+    }
+  ]
+}
