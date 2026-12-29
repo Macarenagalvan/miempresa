@@ -8,7 +8,6 @@ import { listMovements } from "../storage/repos/movements.js";
 import { listTrades } from "../storage/repos/trades.js";
 import { nowIso } from "../domain/ids.js";
 import { createChallenge, listStageChallenges, moveAccountToChallenge, updateChallenge } from "../domain/challenge.js";
-import { oneR } from "../domain/r-units.js";
 import { ChallengeStatus } from "../domain/enums.js";
 
 const STATUS_LABEL = { ACTIVE: "Activa", PHASE1_PASSED: "Fase 1 pasada", FUNDED: "Fondeada" };
@@ -17,10 +16,14 @@ function decode(raw) {
   const b64 = String(raw).replace(/-/g, "+").replace(/_/g, "/");
   const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
   const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
-  if (data && Array.isArray(data.risks)) {
-    const risks = data.risks.slice(0, 20).map((r) => ({ account: String(r?.account || ""), risk: r?.risk }));
-    if (!risks.length || risks.some((r) => !r.account || typeof r.risk !== "number" || !Number.isFinite(r.risk) || r.risk <= 0)) throw new Error("Link inválido.");
-    return { risks };
+  if (data && (Array.isArray(data.risks) || Array.isArray(data.weekLimits))) {
+    const good = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
+    const values = [
+      ...(data.risks || []).slice(0, 20).map((r) => ({ account: String(r?.account || ""), patch: { riskPerTrade: r?.risk } })),
+      ...(data.weekLimits || []).slice(0, 20).map((w) => ({ account: String(w?.account || ""), patch: { ...(w?.stop != null ? { weeklyStop: w.stop } : {}), ...(w?.cap != null ? { weeklyCap: w.cap } : {}) } })),
+    ];
+    if (!values.length || values.some((v) => !v.account || !Object.keys(v.patch).length || !Object.values(v.patch).every(good))) throw new Error("Link inválido.");
+    return { values };
   }
   if (data && (Array.isArray(data.balances) || Array.isArray(data.newAccounts))) {
     const balances = (data.balances || []).slice(0, 20).map((b) => ({ account: String(b.account || ""), target: Number(b.target), note: typeof b.note === "string" ? b.note.slice(0, 120) : "" }));
@@ -55,7 +58,7 @@ export async function applyAccountLink(raw, stageId) {
   let pack;
   try { pack = decode(raw); } catch (_) { toast("El link no se pudo leer.", { tone: "error" }); return; }
   const accounts = await listStageAccounts(stageId, { includeArchived: true });
-  if (pack.risks) return applyRisks(pack.risks, accounts);
+  if (pack.values) return applyValues(pack.values, accounts);
   if (pack.newAccounts && pack.newAccounts.length) return applyBundle(pack, accounts, stageId);
   if (pack.balances) return applyBalances(pack.balances, accounts, stageId);
   let acc = accounts.find((a) => a.name === pack.account);
@@ -143,23 +146,33 @@ async function applyBalances(list, accounts, stageId) {
   toast("Saldos igualados.", { tone: "ok", timeout: 3000 });
 }
 
-// Carga el 1R (lo que se arriesga por operación) solo en las cuentas nombradas en el link.
-async function applyRisks(list, accounts) {
-  const fmt = (v) => v.toLocaleString("es-AR", { maximumFractionDigits: 2 });
-  const rows = list.map((r) => ({ ...r, acc: accounts.find((a) => a.name === r.account) }));
-  const body = rows.map((r) => {
-    if (!r.acc) return `${r.account}: no la encontré, se saltea.`;
-    const now = oneR(r.acc);
-    if (now === r.risk) return `${r.acc.name}: tu 1R ya es ${fmt(r.risk)} ${r.acc.currency}.`;
-    return `${r.acc.name}: tu 1R ${now == null ? "pasa a ser" : `cambia de ${fmt(now)} a`} ${fmt(r.risk)} ${r.acc.currency}`;
-  });
-  const todo = rows.filter((r) => r.acc && oneR(r.acc) !== r.risk);
+const VALUE_LABEL = { riskPerTrade: "tu 1R", weeklyStop: "stop semanal", weeklyCap: "techo semanal" };
+
+// Carga el 1R y los límites semanales propios, solo en las cuentas nombradas en el link.
+async function applyValues(list, accounts) {
+  const body = [];
+  const todo = [];
+  for (const { account, patch } of list) {
+    const acc = accounts.find((a) => a.name === account);
+    if (!acc) { body.push(`${account}: no la encontré, se saltea.`); continue; }
+    const fresh = {};
+    for (const [key, value] of Object.entries(patch)) {
+      if (key !== "riskPerTrade" && acc.context !== "PROP_CHALLENGE" && acc.context !== "FUNDED") { body.push(`${acc.name}: el límite semanal propio es solo para challenges y fondeadas, se saltea.`); continue; }
+      const sign = key === "weeklyStop" ? "−" : key === "weeklyCap" ? "+" : "";
+      const fmt = (v) => `${sign}${Number(v).toLocaleString("es-AR", { maximumFractionDigits: 2 })}`;
+      const now = Number(acc[key]) > 0 ? Number(acc[key]) : null;
+      if (now === value) { body.push(`${acc.name}: ${VALUE_LABEL[key]} ya es ${fmt(value)} ${acc.currency}.`); continue; }
+      body.push(`${acc.name}: ${VALUE_LABEL[key]} ${now == null ? "pasa a ser" : `cambia de ${fmt(now)} a`} ${fmt(value)} ${acc.currency}`);
+      fresh[key] = value;
+    }
+    if (Object.keys(fresh).length) todo.push({ id: acc.id, fresh });
+  }
   if (!todo.length) { await confirmDialog({ title: "No hay nada para cambiar", body, confirmText: "Listo", cancelText: "Cerrar" }); return; }
-  const ok = await confirmDialog({ title: "¿Cargar tu 1R?", body, confirmText: "Sí, cargar" });
+  const ok = await confirmDialog({ title: "¿Cargar estos valores?", body, confirmText: "Sí, cargar" });
   if (!ok) return;
-  for (const r of todo) { const cur = await getAccount(r.acc.id); if (cur) await putAccount({ ...cur, riskPerTrade: r.risk, updatedAt: nowIso() }); }
+  for (const t of todo) { const cur = await getAccount(t.id); if (cur) await putAccount({ ...cur, ...t.fresh, updatedAt: nowIso() }); }
   window.dispatchEvent(new HashChangeEvent("hashchange"));
-  toast("1R cargado.", { tone: "ok", timeout: 3000 });
+  toast("Valores cargados.", { tone: "ok", timeout: 3000 });
 }
 
 // Varias cuentas nuevas (cada una con su propio fondeo) y, opcionalmente, saldos a igualar: un solo aviso.
