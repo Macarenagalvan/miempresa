@@ -8,6 +8,7 @@ import { listMovements } from "../storage/repos/movements.js";
 import { listTrades } from "../storage/repos/trades.js";
 import { nowIso } from "../domain/ids.js";
 import { createChallenge, listStageChallenges, moveAccountToChallenge, updateChallenge } from "../domain/challenge.js";
+import { oneR } from "../domain/r-units.js";
 import { ChallengeStatus } from "../domain/enums.js";
 
 const STATUS_LABEL = { ACTIVE: "Activa", PHASE1_PASSED: "Fase 1 pasada", FUNDED: "Fondeada" };
@@ -16,6 +17,11 @@ function decode(raw) {
   const b64 = String(raw).replace(/-/g, "+").replace(/_/g, "/");
   const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
   const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+  if (data && Array.isArray(data.risks)) {
+    const risks = data.risks.slice(0, 20).map((r) => ({ account: String(r?.account || ""), risk: r?.risk }));
+    if (!risks.length || risks.some((r) => !r.account || typeof r.risk !== "number" || !Number.isFinite(r.risk) || r.risk <= 0)) throw new Error("Link inválido.");
+    return { risks };
+  }
   if (data && (Array.isArray(data.balances) || Array.isArray(data.newAccounts))) {
     const balances = (data.balances || []).slice(0, 20).map((b) => ({ account: String(b.account || ""), target: Number(b.target), note: typeof b.note === "string" ? b.note.slice(0, 120) : "" }));
     if (balances.some((b) => !b.account || !Number.isFinite(b.target))) throw new Error("Link inválido.");
@@ -49,6 +55,7 @@ export async function applyAccountLink(raw, stageId) {
   let pack;
   try { pack = decode(raw); } catch (_) { toast("El link no se pudo leer.", { tone: "error" }); return; }
   const accounts = await listStageAccounts(stageId, { includeArchived: true });
+  if (pack.risks) return applyRisks(pack.risks, accounts);
   if (pack.newAccounts && pack.newAccounts.length) return applyBundle(pack, accounts, stageId);
   if (pack.balances) return applyBalances(pack.balances, accounts, stageId);
   let acc = accounts.find((a) => a.name === pack.account);
@@ -134,6 +141,25 @@ async function applyBalances(list, accounts, stageId) {
   for (const r of todo) await createMovement({ accountId: r.acc.id, type: "ADJUSTMENT", amount: r.diff, date: d, note: r.b.note || "Ajuste para igualar el saldo de la plataforma" }, stageId);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
   toast("Saldos igualados.", { tone: "ok", timeout: 3000 });
+}
+
+// Carga el 1R (lo que se arriesga por operación) solo en las cuentas nombradas en el link.
+async function applyRisks(list, accounts) {
+  const fmt = (v) => v.toLocaleString("es-AR", { maximumFractionDigits: 2 });
+  const rows = list.map((r) => ({ ...r, acc: accounts.find((a) => a.name === r.account) }));
+  const body = rows.map((r) => {
+    if (!r.acc) return `${r.account}: no la encontré, se saltea.`;
+    const now = oneR(r.acc);
+    if (now === r.risk) return `${r.acc.name}: tu 1R ya es ${fmt(r.risk)} ${r.acc.currency}.`;
+    return `${r.acc.name}: tu 1R ${now == null ? "pasa a ser" : `cambia de ${fmt(now)} a`} ${fmt(r.risk)} ${r.acc.currency}`;
+  });
+  const todo = rows.filter((r) => r.acc && oneR(r.acc) !== r.risk);
+  if (!todo.length) { await confirmDialog({ title: "No hay nada para cambiar", body, confirmText: "Listo", cancelText: "Cerrar" }); return; }
+  const ok = await confirmDialog({ title: "¿Cargar tu 1R?", body, confirmText: "Sí, cargar" });
+  if (!ok) return;
+  for (const r of todo) { const cur = await getAccount(r.acc.id); if (cur) await putAccount({ ...cur, riskPerTrade: r.risk, updatedAt: nowIso() }); }
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+  toast("1R cargado.", { tone: "ok", timeout: 3000 });
 }
 
 // Varias cuentas nuevas (cada una con su propio fondeo) y, opcionalmente, saldos a igualar: un solo aviso.
