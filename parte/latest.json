@@ -1,69 +1,60 @@
 {
   "date": "2026-12-29",
-  "slot": "pm",
-  "createdAt": "2026-12-29T13:47:14Z",
+  "slot": "asia",
+  "createdAt": "2026-12-29T22:55:00Z",
   "bias": "EN_CONTRA",
-  "biasNote": "Chips golpeados y 10 años en 5,10%. Desde la mañana el NQ pasó de plano a ~-0,3%: AMD cae más de 6% y Broadcom 3% antes de la apertura, por la ley de chips con China que entra en vigor el viernes. Agenda liviana; las minutas de la Fed salen mañana y el mercado descuenta ~82% de suba de tasas en enero. Contexto, no señal.",
+  "biasNote": "Segundo día en rojo para el Nasdaq, con los chips abajo y las tasas en máximos del mes. En contra: Micron cayó ~4,8% por la competencia de la china CXMT y la ley de chips con China que se hace ley; el 10 años subió a ~5,06% y el dólar está cerca de máximos del año. A favor: el VIX sigue tranquilo (~15,5) y las caídas fueron moderadas, con poco volumen. Mañana a las 20:00 salen las minutas de la Fed. Contexto, no señal.",
   "events": [
     {
-      "time": "15:00",
-      "title": "EE. UU.: índice de precios de viviendas FHFA (oct.), esperado +0,1% m/m",
+      "time": "15:45",
+      "title": "mañana EE. UU.: PMI de Chicago dic. (est. 56,1; previo 57,4)",
       "impact": "medium",
       "confirmed": false,
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
     },
     {
-      "time": "16:30",
-      "title": "EE. UU.: actividad de servicios de la Fed de Dallas (dic.), previo -2,1",
-      "impact": "medium",
-      "confirmed": false,
-      "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
+      "time": "20:00",
+      "title": "mañana Fed: minutas de la reunión del 8 y 9 de diciembre",
+      "impact": "high",
+      "confirmed": true,
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     }
   ],
   "earnings": [],
   "overnight": [
-    "Futuros del Nasdaq-100 ~-0,3% (~28.100); S&P y Dow -0,1%.",
-    "Europa plana: DAX ~26.465, CAC y FTSE sin cambios. Asia cerró en verde (Nikkei +1,4%, Kospi +1,9%).",
-    "Premarket: AMD -6%, Broadcom -3%, Astera -4%, Nvidia abajo; cruceros y aéreas caen.",
-    "Cuba: Trump habla de \"fase uno\"; Brent ~89-90 USD con nuevos ataques a petroleros en Ormuz."
+    "Cierre en rojo: Nasdaq −0,61% (24.936), S&P 500 −0,34% (7.393) y Dow −0,05%.",
+    "Micron −4,8% y los chips abajo, por la competencia de CXMT y la ley de controles de chips que se hace ley cerca del 2 de enero.",
+    "El riesgo es que China responda con tierras raras, conectores o hardware para centros de datos.",
+    "El 10 años subió a ~5,06%, su máximo desde principios de diciembre."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "~5,08-5,10%",
-      "note": "máximo en 4 semanas"
-    },
-    {
-      "name": "DXY",
-      "value": "s/d",
-      "note": "dólar firme, refugio"
+      "value": "~5,06%",
+      "note": "sube, máximo del mes"
     },
     {
       "name": "VIX",
-      "value": "~15,9",
-      "note": "sube, todavía bajo"
+      "value": "~15,5",
+      "note": "estable, bajo"
     }
   ],
   "alerts": [
-    "Fin de año con poca liquidez: movimientos bruscos con poco volumen.",
-    "Minutas de la Fed mañana miércoles; viernes 1/1 EE. UU. cerrado."
+    "Minutas de la Fed mañana a las 20:00: un tono de más subas puede presionar las tasas y al NQ.",
+    "Fin de año con poca liquidez: el jueves 31 los bonos cierran temprano y el viernes 1 está todo cerrado."
   ],
   "sources": [
     {
-      "title": "Yahoo Finance - Mercado hoy 29/12",
+      "title": "Yahoo Finance - Cierre, chips y tasas",
       "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-29-dow-sp-500-nasdaq-123917494.html"
     },
     {
-      "title": "AP vía WPTF - Before the bell 29/12",
-      "url": "https://www.wptf.com/2026/12/29/20266/"
+      "title": "Fed - Calendario de diciembre",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
     },
     {
-      "title": "PremarketDaily - 29/12",
-      "url": "https://premarketdaily.com/2026/12/29/treasuries-fall-while-nasdaq-futures-edge-higher-after-u-s-strike-on-cuba/"
-    },
-    {
-      "title": "Upstox - Futuros EE. UU. 29/12",
-      "url": "https://upstox.com/news/market-news/us-stocks/dow-jones-s-and-p-500-nasdaq-futures-hint-at-a-weak-open-on-dec-29-amid-cautious-wall-st-sentiment-key-things-to-know/article-205774/"
+      "title": "Investing Muse - Agenda de la semana",
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
     }
   ]
 }
