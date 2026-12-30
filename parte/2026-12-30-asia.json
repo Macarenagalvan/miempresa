@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-30",
+  "slot": "asia",
+  "createdAt": "2026-12-30T22:55:00Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Las minutas de la Fed confirmaron más subas en 2027 y el Nasdaq encadenó la tercera baja. En contra: casi todos los miembros ven más subas como lo esperable y la mayoría dice que la inflación se estancó; el 10 años sigue en ~5,06% y el VIX subió a ~16,9. A favor: el petróleo cae (WTI −2,3%) y las bajas son ordenadas, con poco volumen. Mañana, 31, el mercado abre; el viernes 1 de enero es feriado y está todo cerrado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "02:30",
+      "title": "China: PMI oficial manufacturero dic. (est. 49,3; previo 49,4)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    },
+    {
+      "time": "14:30",
+      "title": "mañana EE. UU.: pedidos de subsidio por desempleo (est. 189K; previo 181K)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    },
+    {
+      "time": "20:00",
+      "title": "mañana: los bonos de EE. UU. cierran temprano (14:00 de NY); el viernes 1 todo cerrado",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Cierre en rojo: Nasdaq −0,83% (24.730), Nasdaq-100 −0,72%, S&P 500 −0,84% y Dow −0,98%, debajo de 50.000. Cayeron los 11 sectores.",
+    "Minutas de la Fed: casi todos ven más subas como lo esperable, la mayoría dice que la inflación se estancó y algunos no descartan subas más grandes.",
+    "SpaceX −2,3% tras un informe de que Anthropic le cortó a su personal el acceso a sus modelos. Nvidia y Meta, cerca de −2% al mediodía.",
+    "Petróleo WTI −2,3% (~77 USD) por una suba de inventarios mayor a la esperada."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,06%",
+      "note": "alto, casi plano"
+    },
+    {
+      "name": "VIX",
+      "value": "~16,9",
+      "note": "sube, cautela"
+    }
+  ],
+  "alerts": [
+    "Último día del año: el rebalanceo de cartera y la poca liquidez pueden dar movimientos bruscos.",
+    "La ley de chips con China se hace ley alrededor del 2 de enero: hay riesgo de represalias chinas."
+  ],
+  "sources": [
+    {
+      "title": "investingLive - Cierre y minutas de la Fed",
+      "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/"
+    },
+    {
+      "title": "Yahoo Finance - Minutas, tasas y VIX",
+      "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    },
+    {
+      "title": "Investing Muse - Agenda de la semana",
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    }
+  ]
+}
