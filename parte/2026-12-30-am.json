@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-30",
+  "slot": "am",
+  "createdAt": "2026-12-30T06:52:22Z",
+  "bias": "NEUTRO",
+  "biasNote": "Día de espera a las minutas de la Fed (20:00). Futuros apenas arriba tras dos días en rojo, pero los chips siguen flojos por la ley de controles a China que arranca el viernes y la Fed viene de subir tasas con más subas en la mesa. Mercado con poca liquidez de fin de año. Contexto, no señal.",
+  "events": [
+    {
+      "time": "15:45",
+      "title": "PMI de Chicago dic. (est. 56,1; previo 57,4)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    },
+    {
+      "time": "20:00",
+      "title": "Fed: minutas de la reunión del 8 y 9 de diciembre",
+      "impact": "high",
+      "confirmed": false,
+      "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Ayer: Nasdaq −0,6%, S&P 500 −0,3%; Nvidia −1,2%, Alphabet −1,6%.",
+    "Asia mixta: Nikkei +0,4%, Kospi −1,6% (SK Hynix −3,8%, Samsung −3%), Hang Seng +1,1%.",
+    "Futuros de EE. UU. levemente arriba.",
+    "Chips presionados antes de que el viernes entre en vigor la ley que restringe chips a China; petróleo −1,3% (WTI ~77,9)."
+  ],
+  "gauges": [],
+  "alerts": [
+    "Minutas de la Fed a las 20:00: tono de más subas puede pegarle al NQ.",
+    "Fin de año con poca liquidez: mañana Japón y Corea cerrados; el viernes 1 EE. UU. cerrado."
+  ],
+  "sources": [
+    {
+      "title": "AP - Asia mixta tras la baja de la tecnología",
+      "url": "https://www.wsls.com/business/2026/12/30/asian-shares-are-mixed-after-a-pullback-in-major-tech-stocks-drags-wall-st-lower/"
+    },
+    {
+      "title": "Fed - Calendario FOMC",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+      "title": "AP - Semana corta, dominan las minutas",
+      "url": "https://abcnews.com/Business/wireStory/federal-reserve-minutes-dominate-holiday-shortened-week-providing-139184244"
+    },
+    {
+      "title": "Regards of Wall Street - Hora de las minutas",
+      "url": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
+    }
+  ]
+}
