@@ -1,73 +1,80 @@
 {
   "date": "2026-12-31",
-  "slot": "am",
-  "createdAt": "2026-12-31T06:47:14Z",
+  "slot": "pm",
+  "createdAt": "2026-12-31T13:47:20Z",
   "bias": "EN_CONTRA",
-  "biasNote": "Último día del año con el NQ golpeado tras tres bajas seguidas y minutas de la Fed duras. En contra: el 10 años sigue arriba de 5% (~5,09%), el S&P marcó un 'death cross' y preocupan la IA y más subas de la Fed. A favor: futuros casi planos (NQ −0,1%) y poca agenda. Hoy el mercado abre normal (15:30–22:00 Italia); bonos cierran 20:00; mañana 1 de enero todo cerrado. Contexto, no señal.",
+  "biasNote": "Petróleo +5% por Irán y 10 años en ~5,14%: el último día del año arranca con presión bajista. Desde la mañana empeoró: el WSJ dijo que Trump evalúa nuevos ataques a Irán (Brent ~89 USD) y los futuros del Nasdaq-100 pasaron de −0,1% a ~−0,4%. Subsidios 188K, apenas arriba de lo esperado, no cambian el panorama; pesan las minutas duras de la Fed (casi todos esperan más subas en 2027). Hoy mercado normal hasta 22:00; bonos cierran 20:00; mañana 1 de enero cerrado. Contexto, no señal.",
   "events": [
     {
       "time": "14:30",
-      "title": "EE. UU.: pedidos de subsidio por desempleo (previo 181K)",
+      "title": "Subsidios por desempleo: 188K vs. 185K esperado (previo 182K); continuos 1,637M",
       "impact": "medium",
-      "confirmed": false,
-      "url": "https://www.financecalendar.com/event/us-initial-jobless-claims-december-31-2026/"
+      "confirmed": true,
+      "url": "https://tradingeconomics.com/united-states/jobless-claims"
+    },
+    {
+      "time": "15:30",
+      "title": "Apertura de Wall Street, última sesión de 2026",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://invezz.com/news/2026/12/31/dow-futures-crash-over-290-points-5-things-to-know-before-wall-street-opens/"
     },
     {
       "time": "20:00",
-      "title": "Bonos de EE. UU. cierran temprano (14:00 NY); mañana 1 de enero todo cerrado",
+      "title": "Cierre anticipado de bonos de EE. UU. (14:00 NY, recomendación SIFMA)",
       "impact": "medium",
-      "confirmed": false,
-      "url": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html"
+      "confirmed": true,
+      "url": "https://www.tipranks.com/news/investors-close-out-2026-on-edge-after-fed-minutes-as-jobless-claims-and-mortgage-rates-arrive-on-new-years-eve"
     }
   ],
   "earnings": [],
   "overnight": [
-    "Futuros del Nasdaq-100 −0,1%, S&P −0,08%: arranque plano el último día del año.",
-    "Ayer Nasdaq y S&P −0,8%, tercera baja seguida; Nvidia y Meta más de −2%.",
-    "Asia floja: Hang Seng −0,44%, ASX −0,9%; Japón y Corea cerrados.",
-    "Londres medio día (cierra 13:30 Italia) y Fráncfort cerrado: poca liquidez en Europa."
+    "Futuros Nasdaq-100 ~−0,4%, S&P ~−0,4%, Dow −290 pts tras tres bajas seguidas.",
+    "Petróleo vuela: Brent +5,5% (~89 USD), WTI +5,7% por posibles ataques de EE. UU. a Irán.",
+    "Arancel de 15% al cobre refinado desde el 1/1: Freeport +13% en premarket.",
+    "Europa mixta y fina: FTSE plano, CAC −0,6%; Fráncfort cerrado."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "~5,09%",
-      "note": "arriba de 5%"
+      "value": "~5,14%",
+      "note": "subiendo, arriba de 5%"
     },
     {
       "name": "DXY",
       "value": "~107",
-      "note": "firme, casi plano"
+      "note": "firme, plano"
     },
     {
       "name": "VIX",
-      "value": "~16,9",
-      "note": "cautela, sin pánico"
+      "value": "~17,6",
+      "note": "sube, más cautela"
     }
   ],
   "alerts": [
-    "Último día del año: rebalanceo y baja liquidez pueden dar movimientos bruscos.",
-    "Mañana 1 de enero feriado: mercado de EE. UU. cerrado, vuelve el lunes 4."
+    "Titulares sobre Irán pueden dar movimientos bruscos con poca liquidez de fin de año.",
+    "Mañana 1 de enero feriado: EE. UU. cerrado, vuelve el lunes 4."
   ],
   "sources": [
     {
-      "title": "Dimsum Daily - Futuros planos en el último día de 2026",
-      "url": "https://www.dimsumdaily.hk/us-stock-futures-flat-as-traders-enter-final-trading-day-of-2026/"
+      "title": "Invezz - 5 cosas antes de la apertura (31/12)",
+      "url": "https://invezz.com/news/2026/12/31/dow-futures-crash-over-290-points-5-things-to-know-before-wall-street-opens/"
     },
     {
-      "title": "Markets Unpacked - Horarios de fin de año",
-      "url": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html"
+      "title": "JournalArta - Futuros bajan por Fed e Irán",
+      "url": "https://journalarta.com/en/2026/12/31/stock-market-today-dow-and-nasdaq-futures-slipped-on-fed-concerns-and-iran-risks/"
     },
     {
-      "title": "Finance Calendar - Subsidios por desempleo 31/12",
-      "url": "https://www.financecalendar.com/event/us-initial-jobless-claims-december-31-2026/"
+      "title": "TipRanks - Cierre de 2026 tras minutas de la Fed",
+      "url": "https://www.tipranks.com/news/investors-close-out-2026-on-edge-after-fed-minutes-as-jobless-claims-and-mortgage-rates-arrive-on-new-years-eve"
     },
     {
-      "title": "Trading Economics - Bono 10 años EE. UU.",
-      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+      "title": "Trading Economics - Subsidios por desempleo",
+      "url": "https://tradingeconomics.com/united-states/jobless-claims"
     },
     {
-      "title": "DOL - Último informe de subsidios",
-      "url": "https://www.dol.gov/ui/data.pdf?os=vbkandrefapp"
+      "title": "PANews - Subsidios semana al 26/12: 188K",
+      "url": "https://panews.io/articles/01a2cc57-032b-717f-8b46-d455a5586d82"
     }
   ]
 }
