@@ -1,80 +1,44 @@
 {
   "date": "2026-12-31",
-  "slot": "pm",
-  "createdAt": "2026-12-31T13:47:20Z",
+  "slot": "asia",
+  "createdAt": "2026-12-31T22:55:00Z",
   "bias": "EN_CONTRA",
-  "biasNote": "Petróleo +5% por Irán y 10 años en ~5,14%: el último día del año arranca con presión bajista. Desde la mañana empeoró: el WSJ dijo que Trump evalúa nuevos ataques a Irán (Brent ~89 USD) y los futuros del Nasdaq-100 pasaron de −0,1% a ~−0,4%. Subsidios 188K, apenas arriba de lo esperado, no cambian el panorama; pesan las minutas duras de la Fed (casi todos esperan más subas en 2027). Hoy mercado normal hasta 22:00; bonos cierran 20:00; mañana 1 de enero cerrado. Contexto, no señal.",
+  "biasNote": "Mañana, viernes 1 de enero, es feriado: las bolsas de EE. UU. están cerradas y la próxima rueda es el lunes 4. El año cerró con cuatro bajas seguidas: el Nasdaq cayó 0,96% por el salto del petróleo (Brent +7%) ante el temor a ataques de EE. UU. a Irán. Pesan también el arancel de 15% al cobre y la ley de chips con China, que rigen desde el 1, y tasas en máximos. Contexto, no señal.",
   "events": [
     {
-      "time": "14:30",
-      "title": "Subsidios por desempleo: 188K vs. 185K esperado (previo 182K); continuos 1,637M",
+      "time": "00:00",
+      "title": "Viernes 1: feriado de Año Nuevo; NYSE y Nasdaq cerrados. Entran en vigor el arancel al cobre refinado y las restricciones de chips a China",
       "impact": "medium",
       "confirmed": true,
-      "url": "https://tradingeconomics.com/united-states/jobless-claims"
-    },
-    {
-      "time": "15:30",
-      "title": "Apertura de Wall Street, última sesión de 2026",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://invezz.com/news/2026/12/31/dow-futures-crash-over-290-points-5-things-to-know-before-wall-street-opens/"
-    },
-    {
-      "time": "20:00",
-      "title": "Cierre anticipado de bonos de EE. UU. (14:00 NY, recomendación SIFMA)",
-      "impact": "medium",
-      "confirmed": true,
-      "url": "https://www.tipranks.com/news/investors-close-out-2026-on-edge-after-fed-minutes-as-jobless-claims-and-mortgage-rates-arrive-on-new-years-eve"
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026"
     }
   ],
   "earnings": [],
   "overnight": [
-    "Futuros Nasdaq-100 ~−0,4%, S&P ~−0,4%, Dow −290 pts tras tres bajas seguidas.",
-    "Petróleo vuela: Brent +5,5% (~89 USD), WTI +5,7% por posibles ataques de EE. UU. a Irán.",
-    "Arancel de 15% al cobre refinado desde el 1/1: Freeport +13% en premarket.",
-    "Europa mixta y fina: FTSE plano, CAC −0,6%; Fráncfort cerrado."
+    "Último día del año en rojo: Nasdaq −0,96% (24.493), S&P 500 −0,90% (7.266) y Dow −0,88%. El S&P ganó 6,1% en 2026, pero diciembre fue su cuarto mes de baja seguido.",
+    "Petróleo: Brent +7,1% (~90,3 USD) por el temor a nuevos ataques de EE. UU. a Irán. Aerolíneas y cruceros en caída; JetBlue −13%.",
+    "Trump puso un arancel de 15% al cobre refinado desde el 1 de enero; Freeport +12,5%. Chips abajo antes de la ley que limita sus ventas a China.",
+    "Anthropic −5,7%; el 5 de enero se liberan hasta 303 M de acciones de su lockup. Pedidos de subsidio: 188K vs 190K est."
   ],
   "gauges": [
     {
       "name": "US10Y",
-      "value": "~5,14%",
-      "note": "subiendo, arriba de 5%"
-    },
-    {
-      "name": "DXY",
-      "value": "~107",
-      "note": "firme, plano"
-    },
-    {
-      "name": "VIX",
-      "value": "~17,6",
-      "note": "sube, más cautela"
+      "value": "~5,06%-5,21%",
+      "note": "alto, fuentes dispares"
     }
   ],
   "alerts": [
-    "Titulares sobre Irán pueden dar movimientos bruscos con poca liquidez de fin de año.",
-    "Mañana 1 de enero feriado: EE. UU. cerrado, vuelve el lunes 4."
+    "Irán: un ataque o una respuesta durante el feriado puede abrir los futuros con salto el domingo a la noche.",
+    "Lunes 4: primera rueda con la ley de chips vigente; ojo con represalias de China."
   ],
   "sources": [
     {
-      "title": "Invezz - 5 cosas antes de la apertura (31/12)",
-      "url": "https://invezz.com/news/2026/12/31/dow-futures-crash-over-290-points-5-things-to-know-before-wall-street-opens/"
+      "title": "StockTitan - Cierre del año",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026"
     },
     {
-      "title": "JournalArta - Futuros bajan por Fed e Irán",
-      "url": "https://journalarta.com/en/2026/12/31/stock-market-today-dow-and-nasdaq-futures-slipped-on-fed-concerns-and-iran-risks/"
-    },
-    {
-      "title": "TipRanks - Cierre de 2026 tras minutas de la Fed",
-      "url": "https://www.tipranks.com/news/investors-close-out-2026-on-edge-after-fed-minutes-as-jobless-claims-and-mortgage-rates-arrive-on-new-years-eve"
-    },
-    {
-      "title": "Trading Economics - Subsidios por desempleo",
-      "url": "https://tradingeconomics.com/united-states/jobless-claims"
-    },
-    {
-      "title": "PANews - Subsidios semana al 26/12: 188K",
-      "url": "https://panews.io/articles/01a2cc57-032b-717f-8b46-d455a5586d82"
+      "title": "Motley Fool - Petróleo y cobre",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
     }
   ]
 }

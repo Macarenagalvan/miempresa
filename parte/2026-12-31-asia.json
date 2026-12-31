@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-31",
+  "slot": "asia",
+  "createdAt": "2026-12-31T22:55:00Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Mañana, viernes 1 de enero, es feriado: las bolsas de EE. UU. están cerradas y la próxima rueda es el lunes 4. El año cerró con cuatro bajas seguidas: el Nasdaq cayó 0,96% por el salto del petróleo (Brent +7%) ante el temor a ataques de EE. UU. a Irán. Pesan también el arancel de 15% al cobre y la ley de chips con China, que rigen desde el 1, y tasas en máximos. Contexto, no señal.",
+  "events": [
+    {
+      "time": "00:00",
+      "title": "Viernes 1: feriado de Año Nuevo; NYSE y Nasdaq cerrados. Entran en vigor el arancel al cobre refinado y las restricciones de chips a China",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Último día del año en rojo: Nasdaq −0,96% (24.493), S&P 500 −0,90% (7.266) y Dow −0,88%. El S&P ganó 6,1% en 2026, pero diciembre fue su cuarto mes de baja seguido.",
+    "Petróleo: Brent +7,1% (~90,3 USD) por el temor a nuevos ataques de EE. UU. a Irán. Aerolíneas y cruceros en caída; JetBlue −13%.",
+    "Trump puso un arancel de 15% al cobre refinado desde el 1 de enero; Freeport +12,5%. Chips abajo antes de la ley que limita sus ventas a China.",
+    "Anthropic −5,7%; el 5 de enero se liberan hasta 303 M de acciones de su lockup. Pedidos de subsidio: 188K vs 190K est."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,06%-5,21%",
+      "note": "alto, fuentes dispares"
+    }
+  ],
+  "alerts": [
+    "Irán: un ataque o una respuesta durante el feriado puede abrir los futuros con salto el domingo a la noche.",
+    "Lunes 4: primera rueda con la ley de chips vigente; ojo con represalias de China."
+  ],
+  "sources": [
+    {
+      "title": "StockTitan - Cierre del año",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026"
+    },
+    {
+      "title": "Motley Fool - Petróleo y cobre",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+    }
+  ]
+}
