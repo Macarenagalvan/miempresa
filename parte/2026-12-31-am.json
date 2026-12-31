@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-31",
+  "slot": "am",
+  "createdAt": "2026-12-31T06:47:14Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Último día del año con el NQ golpeado tras tres bajas seguidas y minutas de la Fed duras. En contra: el 10 años sigue arriba de 5% (~5,09%), el S&P marcó un 'death cross' y preocupan la IA y más subas de la Fed. A favor: futuros casi planos (NQ −0,1%) y poca agenda. Hoy el mercado abre normal (15:30–22:00 Italia); bonos cierran 20:00; mañana 1 de enero todo cerrado. Contexto, no señal.",
+  "events": [
+    {
+      "time": "14:30",
+      "title": "EE. UU.: pedidos de subsidio por desempleo (previo 181K)",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.financecalendar.com/event/us-initial-jobless-claims-december-31-2026/"
+    },
+    {
+      "time": "20:00",
+      "title": "Bonos de EE. UU. cierran temprano (14:00 NY); mañana 1 de enero todo cerrado",
+      "impact": "medium",
+      "confirmed": false,
+      "url": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Futuros del Nasdaq-100 −0,1%, S&P −0,08%: arranque plano el último día del año.",
+    "Ayer Nasdaq y S&P −0,8%, tercera baja seguida; Nvidia y Meta más de −2%.",
+    "Asia floja: Hang Seng −0,44%, ASX −0,9%; Japón y Corea cerrados.",
+    "Londres medio día (cierra 13:30 Italia) y Fráncfort cerrado: poca liquidez en Europa."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,09%",
+      "note": "arriba de 5%"
+    },
+    {
+      "name": "DXY",
+      "value": "~107",
+      "note": "firme, casi plano"
+    },
+    {
+      "name": "VIX",
+      "value": "~16,9",
+      "note": "cautela, sin pánico"
+    }
+  ],
+  "alerts": [
+    "Último día del año: rebalanceo y baja liquidez pueden dar movimientos bruscos.",
+    "Mañana 1 de enero feriado: mercado de EE. UU. cerrado, vuelve el lunes 4."
+  ],
+  "sources": [
+    {
+      "title": "Dimsum Daily - Futuros planos en el último día de 2026",
+      "url": "https://www.dimsumdaily.hk/us-stock-futures-flat-as-traders-enter-final-trading-day-of-2026/"
+    },
+    {
+      "title": "Markets Unpacked - Horarios de fin de año",
+      "url": "https://www.marketsunpacked.com/2026/12/market-hours-christmas-new-year-2026.html"
+    },
+    {
+      "title": "Finance Calendar - Subsidios por desempleo 31/12",
+      "url": "https://www.financecalendar.com/event/us-initial-jobless-claims-december-31-2026/"
+    },
+    {
+      "title": "Trading Economics - Bono 10 años EE. UU.",
+      "url": "https://tradingeconomics.com/united-states/government-bond-yield"
+    },
+    {
+      "title": "DOL - Último informe de subsidios",
+      "url": "https://www.dol.gov/ui/data.pdf?os=vbkandrefapp"
+    }
+  ]
+}
