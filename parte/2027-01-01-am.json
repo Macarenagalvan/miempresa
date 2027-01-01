@@ -1,0 +1,57 @@
+{
+  "date": "2027-01-01",
+  "slot": "am",
+  "createdAt": "2027-01-01T06:55:00Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Hoy es feriado de Año Nuevo: NYSE y Nasdaq cerrados, y los futuros del CME no operan hasta el domingo 3 a la medianoche (hora de Italia). El contexto sigue pesado: petróleo arriba por el riesgo de ataques de EE. UU. a Irán, el 10Y cerca de 5,2% y cuatro bajas seguidas para cerrar 2026. Contexto, no señal.",
+  "events": [
+    {
+      "time": "00:00",
+      "title": "Feriado de Año Nuevo: bolsas de EE. UU. cerradas; primera rueda del año el lunes 4",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://financefeeds.com/stock-market-hours-new-year-2027/"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Sin operación en EE. UU. por el feriado; el CME reabre el domingo 3 a las 18:00 ET (00:00 del lunes en Italia).",
+    "Cierre del 31: Nasdaq −0,96% (24.493) y S&P −0,90%, cuarta baja seguida.",
+    "Brent +7,1% (~90,3 USD): EE. UU. evalúa nuevos ataques a Irán; Trump dice que no decidió, Teherán dice estar \"listo para la guerra\"."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,20%",
+      "note": "máximo de fin de año"
+    },
+    {
+      "name": "DXY",
+      "value": "~107,45",
+      "note": "dólar firme"
+    },
+    {
+      "name": "VIX",
+      "value": "~17-18",
+      "note": "tensión moderada"
+    }
+  ],
+  "alerts": [
+    "Irán: cualquier ataque en el fin de semana puede abrir los futuros con salto el domingo a la noche.",
+    "Semana próxima: ISM manufacturero y JOLTS el martes 5; NFP esperado el viernes 8."
+  ],
+  "sources": [
+    {
+      "title": "FinanceFeeds - Horarios de Año Nuevo 2027",
+      "url": "https://financefeeds.com/stock-market-hours-new-year-2027/"
+    },
+    {
+      "title": "TechFlow - Cierre del 31/12 e Irán",
+      "url": "https://www.techflowpost.com/en-US/article/36514/us-stocks-jan-1-iran-oil-spike-stocks-fall-fourth-day-sp500-up-6-percent-2026-freeport-jumps"
+    },
+    {
+      "title": "Schwab - Market Update y semana próxima",
+      "url": "https://www.schwab.com/learn/story/stock-market-update-open"
+    }
+  ]
+}
