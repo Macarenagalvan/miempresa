@@ -1,0 +1,68 @@
+{
+  "date": "2027-01-01",
+  "slot": "pm",
+  "createdAt": "2027-01-01T13:55:00Z",
+  "bias": "EN_CONTRA",
+  "biasNote": "Feriado de Año Nuevo: hoy no hay sesión de NY (NYSE y Nasdaq cerrados, CME sin Globex). Nada nuevo desde la mañana; el sesgo para la reapertura sigue pesado por Irán/petróleo, el 10Y cerca de 5,2% y cuatro bajas seguidas al cierre de 2026. Contexto, no señal.",
+  "events": [
+    {
+      "time": "00:00",
+      "title": "Feriado de Año Nuevo: bolsas de EE. UU. cerradas todo el día; primera rueda el lunes 4 (15:30 Italia)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.financecalendar.com/event/nyse-nasdaq-new-years-day-2027/"
+    },
+    {
+      "time": "00:00",
+      "title": "CME: futuros de índices reabren el domingo 3 a las 18:00 ET (00:00 del lunes 4 en Italia)",
+      "impact": "medium",
+      "confirmed": true,
+      "url": "https://www.financecalendar.com/event/cme-futures-new-year-s-day-2027/"
+    }
+  ],
+  "earnings": [],
+  "overnight": [
+    "Sin operación en EE. UU. ni en el CME por el feriado; Europa también cerrada.",
+    "Cierre del 31: Nasdaq −0,96% y S&P −0,90%, cuarta baja seguida.",
+    "Irán: legisladores advierten que nuevos ataques frenarían la producción de petróleo y gas de la región; el petróleo cerró 2026 con fuerte suba."
+  ],
+  "gauges": [
+    {
+      "name": "US10Y",
+      "value": "~5,20%",
+      "note": "sin cambio, feriado"
+    },
+    {
+      "name": "DXY",
+      "value": "~107,45",
+      "note": "dólar firme"
+    },
+    {
+      "name": "VIX",
+      "value": "~17-18",
+      "note": "tensión moderada"
+    }
+  ],
+  "alerts": [
+    "Irán: cualquier ataque en el fin de semana puede abrir los futuros con gap el domingo a la noche.",
+    "Semana próxima: ISM manufacturero y JOLTS el martes 5; NFP esperado el viernes 8."
+  ],
+  "sources": [
+    {
+      "title": "FinanceCalendar - NYSE/Nasdaq Año Nuevo 2027",
+      "url": "https://www.financecalendar.com/event/nyse-nasdaq-new-years-day-2027/"
+    },
+    {
+      "title": "FinanceCalendar - CME Año Nuevo 2027",
+      "url": "https://www.financecalendar.com/event/cme-futures-new-year-s-day-2027/"
+    },
+    {
+      "title": "Iran International - Advertencia sobre nuevos ataques",
+      "url": "https://www.iranintl.com/en/202612258358"
+    },
+    {
+      "title": "TechFlow - Cierre del 31/12 e Irán",
+      "url": "https://www.techflowpost.com/en-US/article/36514/us-stocks-jan-1-iran-oil-spike-stocks-fall-fourth-day-sp500-up-6-percent-2026-freeport-jumps"
+    }
+  ]
+}
